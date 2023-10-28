@@ -4,10 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.1.5</version>
+        <relativePath/>
+    </parent>
+
     <groupId>hbrs.inf.se2</groupId>
     <artifactId>inf_se2_wise23_teamname_not_found</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>inf_se2_wise23_teamname_not_found</name>
+    <name>inf_se2_wise23_Teamname_not_found</name>
     <packaging>war</packaging>
 
     <properties>
@@ -97,6 +104,9 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${springBoot.version}</version>
+                <configuration>
+                    <mainClass>de.hbrs.inf.inf_se2_wise23_teamname_not_found.InfSe2Wise23TeamnameNotFoundApplication</mainClass>
+                </configuration>
             </plugin>
 
             <plugin>
@@ -140,9 +150,6 @@
                                     <goal>prepare-frontend</goal>
                                     <goal>build-frontend</goal>
                                 </goals>
-                                <configuration>
-                                    <productionMode>true</productionMode>
-                                </configuration>
                             </execution>
                         </executions>
                     </plugin>
