@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_Teamname_not_found;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found;
 
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
