@@ -27,6 +27,7 @@
         <springBoot.version>2.7.17</springBoot.version>
         <postgresql.version>42.6.0</postgresql.version>
         <junit.version>5.7.0</junit.version>
+        <lombok.version>1.18.30</lombok.version>
 
         <maven.war.plugin.version>3.4.0</maven.war.plugin.version>
         <jetty.plugin.version>11.0.17</jetty.plugin.version>
@@ -41,10 +42,17 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
         <dependency>
             <groupId>com.vaadin</groupId>
             <artifactId>vaadin-spring-boot-starter</artifactId>
             <version>${vaadin.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+            <version>${springBoot.version}</version>
         </dependency>
 
         <dependency>
@@ -99,6 +107,14 @@
             <artifactId>postgresql</artifactId>
             <version>${postgresql.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
     </dependencies>
 
     <dependencyManagement>
@@ -159,9 +175,6 @@
                 <groupId>org.eclipse.jetty</groupId>
                 <artifactId>jetty-maven-plugin</artifactId>
                 <version>${jetty.plugin.version}</version>
-                <configuration>
-                    <scanIntervalSeconds>2</scanIntervalSeconds>
-                </configuration>
             </plugin>
         </plugins>
     </build>
