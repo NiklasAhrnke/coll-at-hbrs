@@ -2,34 +2,37 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
 
 import lombok.Data;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table
+@Table(schema = "dbs_SE2", name = "tab_studentProfile")
 @Data
 public class Student {
+    @Id
+    @GeneratedValue
+    @Column(nullable = false, unique = true)
+    private UUID studentID;
 
-    @Id @GeneratedValue
-    private UUID id;
-    private String username;
-    private String password;
+    @Column(nullable = false, length = 64)
     private String firstName;
+
+    @Column(nullable = false, length = 64)
     private String lastName;
-    private String degreeProgramm;
+
+    @Column(nullable = false, length = 256)
+    private String degreeProgram;
+
+    @Column(nullable = false)
     private Instant dateOfBirth;
+
+    @Column(nullable = false, unique = true)
     private int registrationNumber;
-    private String email;
-    private String phoneNumber;
-    private String description;
-    private String street;
-    private String postalCode;
-    private String town;
-    private byte[] picture;
+
+    @Column(nullable = false, unique = true)
+    private UUID userID;
+
+    @Column()
     private UUID cV;
-    private boolean deprecated;
 }
