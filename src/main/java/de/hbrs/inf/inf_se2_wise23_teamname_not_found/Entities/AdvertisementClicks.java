@@ -7,17 +7,28 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "dbs_SE2", name = "tab_advertisementClicks")
+@Table(
+        schema = "public",
+        name = "tab_advertisementClicks",
+        uniqueConstraints = {@UniqueConstraint(columnNames = {"studentID", "companyID", "advertisementID"})})
 @Data
 public class AdvertisementClicks {
-    @Column(nullable = false)
-    private UUID studentID;
+    @Id
+    @GeneratedValue
+    @Column(nullable = false, unique = true)
+    private UUID advertisementClicksID;
 
-    @Column(nullable = false)
-    private UUID companyID;
+    @OneToOne
+    @JoinColumn(nullable = false, name = "studentID", referencedColumnName = "studentID")
+    private Student student;
 
-    @Column(nullable = false)
-    private UUID advertisementID;
+    @OneToOne
+    @JoinColumn(nullable = false, name = "companyID", referencedColumnName = "companyID")
+    private Company company;
+
+    @OneToOne
+    @JoinColumn(nullable = false, name = "advertisementID", referencedColumnName = "advertisementID")
+    private Advertisement advertisement;
 
     @Column(nullable = false)
     private Instant clickDate;

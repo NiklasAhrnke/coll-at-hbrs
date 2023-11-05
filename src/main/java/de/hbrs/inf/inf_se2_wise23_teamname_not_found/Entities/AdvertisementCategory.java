@@ -6,7 +6,7 @@ import javax.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "dbs_SE2", name = "tab_advertisementCategory")
+@Table(schema = "public", name = "tab_advertisementCategory")
 @Data
 public class AdvertisementCategory {
     @Id

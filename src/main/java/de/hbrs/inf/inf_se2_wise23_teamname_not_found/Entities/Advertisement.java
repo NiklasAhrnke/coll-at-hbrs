@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "dbs_SE2", name = "tab_advertisement")
+@Table(schema = "public", name = "tab_advertisement")
 @Data
 public class Advertisement {
     @Id
@@ -16,7 +16,9 @@ public class Advertisement {
     private UUID advertisementID;
 
     @Column(nullable = false)
-    private UUID advertisementCategoryID;
+    @OneToOne
+    @JoinColumn(nullable = false, name = "advertisementCategoryID", referencedColumnName = "advertisementCategoryID")
+    private AdvertisementCategory advertisementCategory;
 
     @Column(nullable = false)
     private Instant creationDate;
@@ -24,8 +26,17 @@ public class Advertisement {
     @Column(nullable = false)
     private Instant startOffDate;
 
-    @Column(nullable = false)
-    private UUID companyID;
+    @OneToOne
+    @JoinColumn(nullable = false, name = "contactID", referencedColumnName = "contactID")
+    private Contact contact;
+
+    @OneToOne
+    @JoinColumn(nullable = false, name = "addressID", referencedColumnName = "addressID")
+    private Address address;
+
+    @OneToOne
+    @JoinColumn(nullable = false, name = "companyID", referencedColumnName = "companyID")
+    private Company company;
 
     @Column(nullable = false, length = 8192)
     private String qualifications;
@@ -39,12 +50,13 @@ public class Advertisement {
     @Column(nullable = false, length = 64)
     private String workHours;
 
-    @Column()
+    @Column
     private double minSalary;
 
-    @Column()
+    @Column
     private double maxSalary;
 
-    @Column(nullable = false)
-    private UUID employmentTypeID;
+    @OneToOne
+    @JoinColumn(nullable = false, name = "employementTypeID", referencedColumnName = "employementTypeID")
+    private EmploymentType employmentType;
 }

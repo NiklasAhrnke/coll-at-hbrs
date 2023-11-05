@@ -6,7 +6,7 @@ import javax.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "dbs_SE2", name = "tab_companyProfile")
+@Table(schema = "public", name = "tab_companyProfile")
 @Data
 public class Company {
     @Id
@@ -44,6 +44,7 @@ public class Company {
     @Column(nullable = false)
     private int ratingNumber;
 
-    @Column(nullable = false, unique = true)
-    private UUID userID;
+    @OneToOne
+    @JoinColumn(nullable = false, unique = true, name = "userID", referencedColumnName = "userID")
+    private User user;
 }

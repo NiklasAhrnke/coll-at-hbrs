@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "dbs_SE2", name = "tab_studentProfile")
+@Table(schema = "public", name = "tab_studentProfile")
 @Data
 public class Student {
     @Id
@@ -30,9 +30,11 @@ public class Student {
     @Column(nullable = false, unique = true)
     private int registrationNumber;
 
-    @Column(nullable = false, unique = true)
-    private UUID userID;
+    @OneToOne
+    @JoinColumn(nullable = false, unique = true, name = "userID", referencedColumnName = "userID")
+    private User user;
 
-    @Column()
-    private UUID cV;
+    @OneToOne
+    @JoinColumn(name = "cvID", referencedColumnName = "cVID")
+    private cV cV;
 }

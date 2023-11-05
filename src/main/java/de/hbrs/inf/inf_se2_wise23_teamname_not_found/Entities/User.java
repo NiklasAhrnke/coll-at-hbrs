@@ -6,7 +6,7 @@ import javax.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "dbs_SE2", name = "tab_user")
+@Table(schema = "public", name = "tab_user")
 @Data
 public class User {
     @Id
@@ -23,15 +23,17 @@ public class User {
     @Column(length = 4096)
     private String description;
 
-    @Column()
+    @Column
     private byte[] picture;
 
     @Column(nullable = false)
     private boolean deprecated;
 
-    @Column(nullable = false)
-    private UUID contactID;
+    @OneToOne
+    @JoinColumn(nullable = false, name = "contactID", referencedColumnName = "contactID")
+    private Contact contact;
 
-    @Column(nullable = false)
-    private UUID addressID;
+    @OneToOne
+    @JoinColumn(nullable = false, name = "addressID", referencedColumnName = "addressID")
+    private Address address;
 }
