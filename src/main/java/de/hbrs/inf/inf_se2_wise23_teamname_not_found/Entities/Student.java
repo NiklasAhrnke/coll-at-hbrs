@@ -1,18 +1,19 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
 
 import lombok.Data;
+import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "dbs_SE2", name = "tab_studentProfile")
 @Data
 public class Student {
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
+    @Type(type = "uuid-char")
     private UUID studentID;
 
     @Column(nullable = false, length = 64)
@@ -30,9 +31,11 @@ public class Student {
     @Column(nullable = false, unique = true)
     private int registrationNumber;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = true, unique = true)
+    @Type(type = "uuid-char")
     private UUID userID;
 
-    @Column()
+    @Column(nullable = true, unique = true)
+    @Type(type = "uuid-char")
     private UUID cV;
 }

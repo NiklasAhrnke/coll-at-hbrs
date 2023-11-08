@@ -1,25 +1,26 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
 
 import lombok.Data;
+import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "public", name = "tab_application")
 @Data
 public class Application {
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
+    @Type(type = "uuid-char")
     private UUID applicationID;
 
     @Column(nullable = false, length = 256)
     private String title;
 
     @OneToOne
-    @JoinColumn(name = "cVID", referencedColumnName = "cVID")
+    @JoinColumn(name = "curriculumVitaeID", referencedColumnName = "curriculumVitaeID")
     private CurriculumVitae CurriculumVitae;
 
     @Column(length = 8192)

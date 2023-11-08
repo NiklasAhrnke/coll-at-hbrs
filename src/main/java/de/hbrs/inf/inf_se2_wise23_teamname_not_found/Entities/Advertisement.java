@@ -1,22 +1,22 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
 
 import lombok.Data;
+import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "public", name = "tab_advertisement")
 @Data
 public class Advertisement {
 
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
+    @Type(type = "uuid-char")
     private UUID advertisementID;
 
-    @Column(nullable = false)
     @OneToOne
     @JoinColumn(nullable = false, name = "advertisementCategoryID", referencedColumnName = "advertisementCategoryID")
     private AdvertisementCategory advertisementCategory;
@@ -58,6 +58,6 @@ public class Advertisement {
     private double maxSalary;
 
     @OneToOne
-    @JoinColumn(nullable = false, name = "employementTypeID", referencedColumnName = "employementTypeID")
+    @JoinColumn(nullable = false, name = "employmentTypeID", referencedColumnName = "employmentTypeID")
     private EmploymentType employmentType;
 }
