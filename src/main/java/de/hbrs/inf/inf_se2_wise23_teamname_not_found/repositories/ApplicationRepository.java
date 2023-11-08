@@ -1,11 +1,11 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities.Advertisement;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Application;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
 @Component
-public interface AdvertisementRepository extends JpaRepository<Advertisement, UUID> {
+public interface ApplicationRepository extends JpaRepository<Application, UUID> {
 }

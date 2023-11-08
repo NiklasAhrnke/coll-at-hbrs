@@ -1,11 +1,13 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities.Application;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
 @Component
-public interface ApplicationRepository extends JpaRepository<Application, UUID> {
+public interface UserRepository extends JpaRepository<User, UUID> {
+
+    User findUserByUsername(String username);
 }

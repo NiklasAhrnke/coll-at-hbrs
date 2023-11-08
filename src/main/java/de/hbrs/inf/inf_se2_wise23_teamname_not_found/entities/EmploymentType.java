@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
 import lombok.Data;
 import org.hibernate.annotations.Type;
@@ -8,13 +8,12 @@ import java.util.UUID;
 
 @Entity
 @Data
-public class AdvertisementCategory {
-
+public class EmploymentType {
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID advertisementCategoryID;
+    private UUID employmentTypeID;
 
     @Column(nullable = false, length = 64)
     private String name;
