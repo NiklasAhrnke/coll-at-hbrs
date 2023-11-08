@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
 import lombok.Data;
 
@@ -6,9 +6,10 @@ import javax.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(schema = "public", name = "tab_companyProfile")
+@Table(schema = "dbs_SE2", name = "tab_companyProfile")
 @Data
 public class Company {
+
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
@@ -44,7 +45,6 @@ public class Company {
     @Column(nullable = false)
     private int ratingNumber;
 
-    @OneToOne
-    @JoinColumn(nullable = false, unique = true, name = "userID", referencedColumnName = "userID")
-    private User user;
+    @Column(nullable = false, unique = true)
+    private UUID userID;
 }

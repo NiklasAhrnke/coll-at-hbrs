@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
 import lombok.Data;
 
@@ -9,6 +9,7 @@ import java.util.UUID;
 @Table(schema = "public", name = "tab_address")
 @Data
 public class Address {
+
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)

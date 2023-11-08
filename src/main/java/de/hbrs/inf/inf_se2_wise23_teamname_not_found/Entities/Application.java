@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
 import lombok.Data;
 
@@ -20,7 +20,7 @@ public class Application {
 
     @OneToOne
     @JoinColumn(name = "cVID", referencedColumnName = "cVID")
-    private cV cV;
+    private CurriculumVitae CurriculumVitae;
 
     @Column(length = 8192)
     private String applicationLetter;
