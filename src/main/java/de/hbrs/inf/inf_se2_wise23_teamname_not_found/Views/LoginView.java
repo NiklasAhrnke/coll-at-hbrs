@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.login.LoginForm;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;

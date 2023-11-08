@@ -1,7 +1,10 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found;
 
 import com.vaadin.flow.spring.security.VaadinWebSecurity;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Views.LoginView;
+
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.DelegatingPasswordEncoderFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.LoginView;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -9,6 +12,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.provisioning.UserDetailsManager;
 
@@ -28,16 +32,22 @@ public class WebSecurityConfig extends VaadinWebSecurity {
                 .sessionFixation().migrateSession();
     }
 
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return DelegatingPasswordEncoderFactory.createDelegatingPasswordEncoder();
+    }
+
     @Bean
     public UserDetailsManager userDetailsManager() {
         UserDetails user =
-                User.withUsername("user")
-                        .password("{noop}user")
+                org.springframework.security.core.userdetails.User.withUsername("user")
+                        .password("{argon2}$argon2id$v=19$m=16384,t=2,p=1$HcrAFEPJm2yd7I0982cfNw$kdF1OEHG7mbyb+IMzqPrE1e4NTv7rwm9ybRzElMjIp4")
                         .roles("USER")
                         .build();
         UserDetails admin =
                 User.withUsername("admin")
-                        .password("{noop}admin")
+                        .password("{argon2}$argon2id$v=19$m=16384,t=2,p=1$HcrAFEPJm2yd7I0982cfNw$kdF1OEHG7mbyb+IMzqPrE1e4NTv7rwm9ybRzElMjIp4")
                         .roles("ADMIN")
                         .build();
         return new InMemoryUserDetailsManager(user, admin);
