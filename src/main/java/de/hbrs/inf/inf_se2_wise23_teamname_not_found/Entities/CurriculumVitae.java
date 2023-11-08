@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Entities;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
 import lombok.Data;
 import org.hibernate.annotations.Type;
@@ -20,5 +20,5 @@ public class CurriculumVitae {
     private String hash;
 
     @Column(nullable = false)
-    private byte[] curriculumVitae;
+    private byte[] data;
 }
