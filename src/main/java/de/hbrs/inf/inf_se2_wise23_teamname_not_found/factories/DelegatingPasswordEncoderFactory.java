@@ -1,5 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
 
+import lombok.NoArgsConstructor;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
