@@ -21,7 +21,7 @@ public class Application {
 
     @OneToOne
     @JoinColumn(name = "curriculumVitaeID", referencedColumnName = "curriculumVitaeID")
-    private CurriculumVitae CurriculumVitae;
+    private CurriculumVitae curriculumVitae;
 
     @Column(length = 8192)
     private String applicationLetter;

@@ -20,5 +20,5 @@ public class CurriculumVitae {
     private String hash;
 
     @Column(nullable = false)
-    private byte[] curriculumVitae;
+    private byte[] curriculumVitaeData;
 }
