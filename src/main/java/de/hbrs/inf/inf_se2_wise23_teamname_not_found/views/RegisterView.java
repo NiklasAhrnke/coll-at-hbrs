@@ -11,15 +11,19 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 
-@PageTitle("Register")
 @Route("register")
 @AnonymousAllowed
-public class RegisterView extends Composite<VerticalLayout> {
+public class RegisterView extends Composite<VerticalLayout> implements HasDynamicTitle {
+
+    @Override
+    public String getPageTitle() {
+        return this.getTranslation("view.register.title");
+    }
 
     public RegisterView() {
         VerticalLayout layoutColumn2 = new VerticalLayout();

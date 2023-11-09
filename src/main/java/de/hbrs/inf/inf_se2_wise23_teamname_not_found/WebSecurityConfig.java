@@ -34,7 +34,6 @@ public class WebSecurityConfig extends VaadinWebSecurity {
                 .sessionFixation().migrateSession();
     }
 
-
     @Bean
     public PasswordEncoder passwordEncoder() {
         return DelegatingPasswordEncoderFactory.createDelegatingPasswordEncoder();

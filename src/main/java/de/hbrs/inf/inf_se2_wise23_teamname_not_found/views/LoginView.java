@@ -4,14 +4,18 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.login.LoginForm;
 import com.vaadin.flow.component.login.LoginI18n;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 
-@PageTitle("")
 @Route("login")
 @AnonymousAllowed
-public class LoginView extends VerticalLayout {
+public class LoginView extends VerticalLayout implements HasDynamicTitle {
+
+    @Override
+    public String getPageTitle() {
+        return this.getTranslation("view.login.title");
+    }
 
     public LoginView() {
         LoginForm loginForm = new LoginForm();
@@ -23,14 +27,14 @@ public class LoginView extends VerticalLayout {
         setJustifyContentMode(JustifyContentMode.CENTER);
         setAlignItems(Alignment.CENTER);
 
-        form.setTitle(this.getTranslation("login.view.title"));
+        form.setTitle(this.getTranslation("view.login.title"));
 
-        form.setUsername(this.getTranslation("login.view.username"));
-        form.setPassword(this.getTranslation("login.view.password"));
+        form.setUsername(this.getTranslation("view.login.username"));
+        form.setPassword(this.getTranslation("view.login.password"));
 
-        form.setSubmit(this.getTranslation("login.view.submit"));
+        form.setSubmit(this.getTranslation("view.login.submit"));
 
-        form.setForgotPassword(this.getTranslation("login.view.register"));
+        form.setForgotPassword(this.getTranslation("view.login.register"));
 
         loginForm.setI18n(i18n);
 
