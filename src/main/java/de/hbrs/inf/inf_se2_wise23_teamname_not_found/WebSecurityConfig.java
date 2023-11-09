@@ -5,7 +5,6 @@ import com.vaadin.flow.spring.security.VaadinWebSecurity;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.DelegatingPasswordEncoderFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.TranslationProvider;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.LoginView;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,7 +26,7 @@ public class WebSecurityConfig extends VaadinWebSecurity {
         http.authorizeRequests().antMatchers("/static/images/**")
                 .permitAll();
         super.configure(http);
-        setLoginView(http, LoginView.class);
+        this.setLoginView(http, "/login");
 
         http.sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)

@@ -18,25 +18,30 @@ public class LoginView extends VerticalLayout implements HasDynamicTitle {
     }
 
     public LoginView() {
-        LoginForm loginForm = new LoginForm();
         LoginI18n i18n = LoginI18n.createDefault();
+
         LoginI18n.Form form = i18n.getForm();
+        form.setTitle(this.getTranslation("view.login.title"));
+        form.setUsername(this.getTranslation("view.login.username"));
+        form.setPassword(this.getTranslation("view.login.password"));
+        form.setSubmit(this.getTranslation("view.login.submit"));
+        form.setForgotPassword(this.getTranslation("view.login.register"));
+
+        i18n.setForm(form);
+
+        LoginI18n.ErrorMessage errorMessage = i18n.getErrorMessage();
+        errorMessage.setTitle(this.getTranslation("view.login.username_or_password_false.title"));
+        errorMessage.setMessage(this.getTranslation("view.login.username_or_password_false.message"));
+
+        i18n.setErrorMessage(errorMessage);
+
+        LoginForm loginForm = new LoginForm();
+        loginForm.setI18n(i18n);
 
         loginForm.getElement().getThemeList().add("dark");
 
         setJustifyContentMode(JustifyContentMode.CENTER);
         setAlignItems(Alignment.CENTER);
-
-        form.setTitle(this.getTranslation("view.login.title"));
-
-        form.setUsername(this.getTranslation("view.login.username"));
-        form.setPassword(this.getTranslation("view.login.password"));
-
-        form.setSubmit(this.getTranslation("view.login.submit"));
-
-        form.setForgotPassword(this.getTranslation("view.login.register"));
-
-        loginForm.setI18n(i18n);
 
         loginForm.setAction("login");
         loginForm.addForgotPasswordListener(event -> this.navigateToRegisterPage());
