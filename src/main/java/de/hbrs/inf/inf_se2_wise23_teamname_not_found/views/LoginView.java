@@ -23,8 +23,14 @@ public class LoginView extends VerticalLayout {
         setJustifyContentMode(JustifyContentMode.CENTER);
         setAlignItems(Alignment.CENTER);
 
-        form.setUsername("E-Mail");
-        form.setForgotPassword("Register User");
+        form.setTitle(this.getTranslation("login.view.title"));
+
+        form.setUsername(this.getTranslation("login.view.username"));
+        form.setPassword(this.getTranslation("login.view.password"));
+
+        form.setSubmit(this.getTranslation("login.view.submit"));
+
+        form.setForgotPassword(this.getTranslation("login.view.register"));
 
         loginForm.setI18n(i18n);
 

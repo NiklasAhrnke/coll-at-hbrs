@@ -1,8 +1,10 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found;
 
+import com.vaadin.flow.i18n.I18NProvider;
 import com.vaadin.flow.spring.security.VaadinWebSecurity;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.DelegatingPasswordEncoderFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.TranslationProvider;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.LoginView;
 
 import org.springframework.context.annotation.Bean;
@@ -36,6 +38,11 @@ public class WebSecurityConfig extends VaadinWebSecurity {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return DelegatingPasswordEncoderFactory.createDelegatingPasswordEncoder();
+    }
+
+    @Bean
+    public I18NProvider i18NProvider() {
+        return new TranslationProvider();
     }
 
     @Bean
