@@ -4,8 +4,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseU
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 
 public class RegistrationControl {
-
-    public void registerUser() throws DatabaseUserException {
+    public void registerUser() {
         User user = new User();
     }
 }
