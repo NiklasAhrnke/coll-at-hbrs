@@ -1,0 +1,26 @@
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
+
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
+
+public class AdvertisementFactory {
+    public static Advertisement createAdvertisement(AdvertisementDTO advertisementDTO) {
+        Advertisement advertisement = new Advertisement();
+        advertisement.setTitle(advertisementDTO.getTitle());
+        advertisement.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategory(advertisementDTO.getAdvertisementCategory()));
+        advertisement.setCreationDate(advertisementDTO.getCreationDate());
+        advertisement.setStartOffDate(advertisementDTO.getStartOffDate());
+        advertisement.setContact(ContactFactory.createContact(advertisementDTO.getContact()));
+        advertisement.setAddress(AddressFactory.createAddress(advertisementDTO.getAddress()));
+        advertisement.setCompany(CompanyFactory.createCompany(advertisementDTO.getCompany()));
+        advertisement.setQualifications(advertisementDTO.getQualifications());
+        advertisement.setWorkDescription(advertisementDTO.getWorkDescription());
+        advertisement.setBenefits(advertisementDTO.getBenefits());
+        advertisement.setWorkHours(advertisementDTO.getWorkHours());
+        advertisement.setMinSalary(advertisementDTO.getMinSalary());
+        advertisement.setMaxSalary(advertisement.getMaxSalary());
+        advertisement.setEmploymentType(EmploymentTypeFactory.createEmploymentType(advertisementDTO.getEmploymentType()));
+
+        return advertisement;
+    }
+}
