@@ -9,12 +9,11 @@ import java.util.UUID;
 @Entity
 @Data
 public class Company {
-
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID companyID;
+    private UUID companyId;
 
     @Column(nullable = false, length = 256)
     private String name;
@@ -41,12 +40,12 @@ public class Company {
     private String socialMediaTikTok;
 
     @Column(nullable = false)
-    private double rating;
+    private Double rating;
 
     @Column(nullable = false)
-    private int ratingNumber;
+    private Integer ratingNumber;
 
-    @Column(nullable = false, unique = true)
-    @Type(type = "uuid-char")
-    private UUID userID;
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private User user;
 }

@@ -14,7 +14,7 @@ public class Student {
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID studentID;
+    private UUID studentId;
 
     @Column(nullable = false, length = 64)
     private String firstName;
@@ -29,13 +29,13 @@ public class Student {
     private Instant dateOfBirth;
 
     @Column(nullable = false, unique = true)
-    private int registrationNumber;
+    private Integer registrationNumber;
 
-    @Column(nullable = true, unique = true)
-    @Type(type = "uuid-char")
-    private UUID userID;
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private User user;
 
-    @Column(nullable = true, unique = true)
-    @Type(type = "uuid-char")
-    private UUID cV;
+    @OneToOne
+    @JoinColumn(nullable = false)
+    private CurriculumVitae curriculumVitae;
 }

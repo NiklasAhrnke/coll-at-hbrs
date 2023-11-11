@@ -10,28 +10,27 @@ import java.util.UUID;
 @Entity
 @Data
 public class AdvertisementClicks {
-
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID advertisementClicksID;
+    private UUID advertisementClicksId;
 
-    @Column(nullable = false)
-    @Type(type = "uuid-char")
-    private UUID studentID;
+    @ManyToOne
+    @JoinColumn(nullable = false)
+    private Student student;
 
-    @Column(nullable = false)
-    @Type(type = "uuid-char")
-    private UUID companyID;
+    @ManyToOne
+    @JoinColumn(nullable = false)
+    private Company company;
 
-    @Column(nullable = false)
-    @Type(type = "uuid-char")
-    private UUID advertisementID;
+    @ManyToOne
+    @JoinColumn(nullable = false)
+    private Advertisement advertisement;
 
     @Column(nullable = false)
     private Instant clickDate;
 
     @Column(nullable = false)
-    private int clickCount;
+    private Integer clickCount;
 }

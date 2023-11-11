@@ -14,24 +14,24 @@ public class Application {
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID applicationID;
+    private UUID applicationId;
 
     @Column(nullable = false, length = 256)
     private String title;
 
-    @OneToOne
-    @JoinColumn(name = "curriculumVitaeID", referencedColumnName = "curriculumVitaeID")
+    @ManyToOne
+    @JoinColumn
     private CurriculumVitae curriculumVitae;
 
     @Column(length = 8192)
     private String applicationLetter;
 
-    @OneToOne
-    @JoinColumn(nullable = false, name = "advertisementID", referencedColumnName = "advertisementID")
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private Advertisement advertisement;
 
-    @OneToOne
-    @JoinColumn(nullable = false, name = "studentID", referencedColumnName = "studentID")
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private Student student;
 
     @Column(nullable = false)

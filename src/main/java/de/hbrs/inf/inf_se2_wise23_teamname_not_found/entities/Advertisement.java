@@ -10,15 +10,14 @@ import java.util.UUID;
 @Entity
 @Data
 public class Advertisement {
-
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID advertisementID;
+    private UUID advertisementId;
 
-    @OneToOne
-    @JoinColumn(nullable = false, name = "advertisementCategoryID", referencedColumnName = "advertisementCategoryID")
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private AdvertisementCategory advertisementCategory;
 
     @Column(nullable = false)
@@ -27,16 +26,16 @@ public class Advertisement {
     @Column(nullable = false)
     private Instant startOffDate;
 
-    @OneToOne
-    @JoinColumn(nullable = false, name = "contactID", referencedColumnName = "contactID")
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private Contact contact;
 
-    @OneToOne
-    @JoinColumn(nullable = false, name = "addressID", referencedColumnName = "addressID")
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private Address address;
 
-    @OneToOne
-    @JoinColumn(nullable = false, name = "companyID", referencedColumnName = "companyID")
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private Company company;
 
     @Column(nullable = false, length = 8192)
@@ -52,12 +51,12 @@ public class Advertisement {
     private String workHours;
 
     @Column
-    private double minSalary;
+    private Double minSalary;
 
     @Column
-    private double maxSalary;
+    private Double maxSalary;
 
-    @OneToOne
-    @JoinColumn(nullable = false, name = "employmentTypeID", referencedColumnName = "employmentTypeID")
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private EmploymentType employmentType;
 }
