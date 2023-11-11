@@ -1,11 +1,10 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFoundException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
-
 import lombok.NonNull;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -19,13 +18,14 @@ public class LoginControl {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public boolean authenticate(@NonNull String username, @NonNull String password) throws DatabaseUserNotFoundException {
+    public boolean authenticate(@NonNull String username, @NonNull String password) throws DatabaseUserNotFoundException, UserDeprecatedException {
         return this.passwordEncoder.matches(password, this.getUserWithJPA(username).getPassword());
     }
 
-    private User getUserWithJPA(String username) throws DatabaseUserNotFoundException {
+    private User getUserWithJPA(String username) throws DatabaseUserNotFoundException, UserDeprecatedException {
         User user = this.repository.findUserByUsername(username);
         if(user == null) throw new DatabaseUserNotFoundException();
+        if(user.getDeprecated()) throw new UserDeprecatedException();
         return user;
     }
 }
