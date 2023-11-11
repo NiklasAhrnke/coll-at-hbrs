@@ -2,7 +2,9 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFoundException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.UserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.UserFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +25,8 @@ public class LoginControl {
     }
 
     private User getUserWithJPA(String username) throws DatabaseUserNotFoundException, UserDeprecatedException {
-        User user = this.repository.findUserByUsername(username);
+        UserDTO userDTO = this.repository.findUserByUsername(username);
+        User user = UserFactory.createUser(userDTO);
         if(user == null) throw new DatabaseUserNotFoundException();
         if(user.getDeprecated()) throw new UserDeprecatedException();
         return user;
