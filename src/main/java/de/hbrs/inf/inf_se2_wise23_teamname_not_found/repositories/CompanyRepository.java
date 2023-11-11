@@ -9,7 +9,5 @@ import java.util.UUID;
 
 @Component
 public interface CompanyRepository extends JpaRepository<Company, UUID> {
-    void saveCompany(Company company);
     CompanyDTO findCompanyByCompanyId(UUID companyId);
-    void updateCompanyByCompanyId(UUID companyId, Company company);
 }

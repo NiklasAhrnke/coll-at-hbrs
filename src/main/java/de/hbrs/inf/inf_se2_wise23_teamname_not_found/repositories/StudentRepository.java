@@ -9,7 +9,5 @@ import java.util.UUID;
 
 @Component
 public interface StudentRepository extends JpaRepository<Student, UUID> {
-    void saveStudent(Student student);
     StudentDTO findStudentByStudentId(UUID studentId);
-    void updateStudentByStudentId(UUID studentId, Student student);
 }

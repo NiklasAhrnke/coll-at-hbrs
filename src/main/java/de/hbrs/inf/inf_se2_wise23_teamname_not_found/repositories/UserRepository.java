@@ -9,8 +9,6 @@ import java.util.UUID;
 
 @Component
 public interface UserRepository extends JpaRepository<User, UUID> {
-    void saveUser(User user);
     UserDTO findUserByUserId(UUID userId);
     UserDTO findUserByUsername(String username);
-    void updateUserByUserId(UUID userId, User user);
 }

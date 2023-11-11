@@ -10,10 +10,9 @@ import java.util.UUID;
 
 @Component
 public interface ApplicationRepository extends JpaRepository<Application, UUID> {
-    void saveApplication(Application application);
     List<ApplicationDTO> findApplicationsByAdvertisement_Company_CompanyId(UUID companyId);
     List<ApplicationDTO> findApplicationsByAdvertisement_AdvertisementId(UUID advertisementId);
     List<ApplicationDTO> findApplicationsByStudent_StudentId(UUID studentId);
-    ApplicationDTO findApplicationBy(UUID applicationId);
+    ApplicationDTO findApplicationByApplicationId(UUID applicationId);
     void deleteApplicationByApplicationId(UUID applicationId);
 }

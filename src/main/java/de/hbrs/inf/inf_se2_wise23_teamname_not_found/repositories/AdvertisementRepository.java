@@ -12,12 +12,10 @@ import java.util.UUID;
 
 @Component
 public interface AdvertisementRepository extends JpaRepository<Advertisement, UUID> {
-    void saveAdvertisement(Advertisement advertisement);
     List<AdvertisementDTO> findAdvertisementsByTitleContains(String title);
     List<AdvertisementDTO> findAdvertisementsByAdvertisementCategory_AdvertisementCategoryId(UUID advertisementCategoryId);
     List<AdvertisementDTO> findAdvertisementsByAddress_Town(String town);
     List<AdvertisementDTO> findAdvertisementsByCompany_CompanyId(UUID companyId);
     List<AdvertisementDTO> findAdvertisementsByEmploymentType_EmploymentTypeId(UUID employmentTypeId);
-    AdvertisementDTO findAdvertisementBy(UUID advertisementId);
-    void updateAdvertisementByAdvertisementId(UUID advertisementId, Advertisement advertisement);
+    AdvertisementDTO findAdvertisementByAdvertisementId(UUID advertisementId);
 }
