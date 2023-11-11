@@ -13,7 +13,7 @@ public class EmploymentType {
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID employmentTypeID;
+    private UUID employmentTypeId;
 
     @Column(nullable = false, length = 64)
     private String name;

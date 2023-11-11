@@ -9,12 +9,11 @@ import java.util.UUID;
 @Entity
 @Data
 public class Address {
-
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID addressID;
+    private UUID addressId;
 
     @Column(nullable = false, length = 256)
     private String street;

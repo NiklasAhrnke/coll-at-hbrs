@@ -9,12 +9,11 @@ import java.util.UUID;
 @Entity
 @Data
 public class CurriculumVitae {
-
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID curriculumVitaeID;
+    private UUID curriculumVitaeId;
 
     @Column(nullable = false, length = 1024)
     private String hash;

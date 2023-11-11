@@ -7,14 +7,13 @@ import javax.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(name = "users")
 @Data
 public class User {
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID userID;
+    private UUID userId;
 
     @Column(nullable = false, unique = true, length = 128)
     private String username;
@@ -29,13 +28,13 @@ public class User {
     private byte[] picture;
 
     @Column(nullable = false)
-    private boolean deprecated;
+    private Boolean deprecated;
 
     @OneToOne
-    @JoinColumn(nullable = false, name = "contactID", referencedColumnName = "contactID")
+    @JoinColumn(nullable = false)
     private Contact contact;
 
     @OneToOne
-    @JoinColumn(nullable = false, name = "addressID", referencedColumnName = "addressID")
+    @JoinColumn(nullable = false)
     private Address address;
 }

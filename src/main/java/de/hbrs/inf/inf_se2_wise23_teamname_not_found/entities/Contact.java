@@ -13,7 +13,7 @@ public class Contact {
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID contactID;
+    private UUID contactId;
 
     @Column(nullable = false, length = 256)
     private String email;

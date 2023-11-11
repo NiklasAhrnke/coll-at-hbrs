@@ -9,12 +9,11 @@ import java.util.UUID;
 @Entity
 @Data
 public class AdvertisementCategory {
-
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
-    private UUID advertisementCategoryID;
+    private UUID advertisementCategoryId;
 
     @Column(nullable = false, length = 64)
     private String name;
