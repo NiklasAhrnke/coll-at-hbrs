@@ -16,6 +16,9 @@ public class Advertisement {
     @Type(type = "uuid-char")
     private UUID advertisementId;
 
+    @Column(nullable = false)
+    private String title;
+
     @ManyToOne
     @JoinColumn(nullable = false)
     private AdvertisementCategory advertisementCategory;
