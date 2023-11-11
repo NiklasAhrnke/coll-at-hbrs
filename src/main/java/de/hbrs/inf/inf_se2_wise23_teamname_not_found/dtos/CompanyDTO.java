@@ -1,0 +1,18 @@
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos;
+
+import lombok.Data;
+
+@Data
+public class CompanyDTO {
+    private String name;
+    private String industry;
+    private String socialMediaLinkedIn;
+    private String socialMediaXing;
+    private String socialMediaX;
+    private String socialMediaInstagram;
+    private String socialMediaFacebook;
+    private String socialMediaTikTok;
+    private Double rating;
+    private Integer ratingNumber;
+    private UserDTO user;
+}
