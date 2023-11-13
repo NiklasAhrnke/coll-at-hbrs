@@ -1,6 +1,9 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
@@ -8,7 +11,10 @@ import java.util.UUID;
 
 @Entity
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class User {
+
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
@@ -30,11 +36,11 @@ public class User {
     @Column(nullable = false)
     private Boolean deprecated;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(nullable = false)
     private Contact contact;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(nullable = false)
     private Address address;
 }

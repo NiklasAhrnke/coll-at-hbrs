@@ -1,24 +1,27 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
-import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.formlayout.FormLayout;
-import com.vaadin.flow.component.html.H3;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
-import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
-import com.vaadin.flow.theme.lumo.LumoUtility;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils.RegistrationError;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.EnumSet;
 
 @Route("register")
 @AnonymousAllowed
-public class RegisterView extends Composite<VerticalLayout> implements HasDynamicTitle {
+public class RegisterView extends VerticalLayout implements HasDynamicTitle {
+
+    @Autowired
+    private RegistrationControl registrationControl;
 
     @Override
     public String getPageTitle() {
@@ -26,53 +29,79 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
     }
 
     public RegisterView() {
-        VerticalLayout layoutColumn2 = new VerticalLayout();
-        H3 h3 = new H3();
-        FormLayout formLayout2Col = new FormLayout();
-        TextField textField = new TextField();
-        TextField textField2 = new TextField();
-        DatePicker datePicker = new DatePicker();
-        TextField textField3 = new TextField();
-        EmailField emailField = new EmailField();
-        TextField textField4 = new TextField();
-        HorizontalLayout layoutRow = new HorizontalLayout();
-        Button buttonPrimary = new Button();
-        Button buttonSecondary = new Button();
-        getContent().setWidth("100%");
-        getContent().getStyle().set("flex-grow", "1");
-        getContent().setJustifyContentMode(FlexComponent.JustifyContentMode.START);
-        getContent().setAlignItems(FlexComponent.Alignment.CENTER);
-        layoutColumn2.setWidth("100%");
-        layoutColumn2.setMaxWidth("800px");
-        layoutColumn2.setHeight("min-content");
-        h3.setText("Personal Information");
-        h3.setWidth("100%");
-        formLayout2Col.setWidth("100%");
-        textField.setLabel("First Name");
-        textField2.setLabel("Last Name");
-        datePicker.setLabel("Birthday");
-        textField3.setLabel("Phone Number");
-        emailField.setLabel("Email");
-        textField4.setLabel("Occupation");
-        layoutRow.addClassName(LumoUtility.Gap.MEDIUM);
-        layoutRow.setWidth("100%");
-        layoutRow.getStyle().set("flex-grow", "1");
-        buttonPrimary.setText("Save");
-        buttonPrimary.setWidth("min-content");
-        buttonPrimary.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        buttonSecondary.setText("Cancel");
-        buttonSecondary.setWidth("min-content");
-        getContent().add(layoutColumn2);
-        layoutColumn2.add(h3);
-        layoutColumn2.add(formLayout2Col);
-        formLayout2Col.add(textField);
-        formLayout2Col.add(textField2);
-        formLayout2Col.add(datePicker);
-        formLayout2Col.add(textField3);
-        formLayout2Col.add(emailField);
-        formLayout2Col.add(textField4);
-        layoutColumn2.add(layoutRow);
-        layoutRow.add(buttonPrimary);
-        layoutRow.add(buttonSecondary);
+        this.setId("registrationView");
+
+        EmailField username = new EmailField(this.getTranslation("view.register.username.label"));
+        username.setErrorMessage(this.getTranslation("view.register.username.errorMessage"));
+        username.setClearButtonVisible(true);
+        username.setRequiredIndicatorVisible(true);
+
+        PasswordField password = new PasswordField();
+        password.setRequired(true);
+        password.setLabel(this.getTranslation("view.register.password.label"));
+        password.setPattern(this.getTranslation("view.register.password.pattern.regexp"));
+        password.setHelperText(this.getTranslation("view.register.password.helperText"));
+        password.setErrorMessage(this.getTranslation("view.register.password.errorMessage"));
+
+        PasswordField confirmPassword = new PasswordField();
+        confirmPassword.setRequired(true);
+        confirmPassword.setLabel(this.getTranslation("view.register.confirmPassword.label"));
+        password.setHelperText(this.getTranslation("view.register.password.helperText"));
+        password.setErrorMessage(this.getTranslation("view.register.confirmPassword.errorMessage"));
+
+        HorizontalLayout horizontalLayout = new HorizontalLayout();
+
+        Button cancel = new Button();
+        cancel.setText("Cancel");
+        cancel.addClickListener(event -> this.navigateToLogin());
+
+        Button submit = new Button();
+        submit.setText("Register");
+        submit.addClickListener(event -> {
+            EnumSet<RegistrationError> errors = this.registrationControl.registerUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.password.pattern.regexp"));
+
+            for (RegistrationError error : errors) {
+
+                switch (error) {
+
+                    case NAME_ALREADY_EXISTS ->
+                        {
+                            username.setErrorMessage(this.getTranslation("view.register.username.userAlreadyExists"));
+                            username.setInvalid(true);
+                        }
+
+                    case PASSWORD_DOES_NOT_MATCH_REGEX ->
+                        {
+                            password.setErrorMessage(this.getTranslation("view.register.password.errorMessage"));
+                            password.setInvalid(true);
+                        }
+
+                    case PASSWORD_DOES_NOT_MATCH ->
+                        {
+                            confirmPassword.setErrorMessage(this.getTranslation("view.register.confirmPassword.passwordDoesNotMatch"));
+                            confirmPassword.setInvalid(true);
+                        }
+                }
+            }
+
+            if (errors.isEmpty()) {
+                this.navigateToMain();
+            }
+        }
+        );
+
+        horizontalLayout.add(cancel, submit);
+
+        FormLayout formLayout = new FormLayout();
+        formLayout.add(username, password, confirmPassword, horizontalLayout);
+        add(formLayout);
+    }
+
+    private void navigateToMain() {
+        UI.getCurrent().navigate(MainView.class);
+    }
+
+    private void navigateToLogin() {
+        UI.getCurrent().navigate(LoginView.class);
     }
 }
