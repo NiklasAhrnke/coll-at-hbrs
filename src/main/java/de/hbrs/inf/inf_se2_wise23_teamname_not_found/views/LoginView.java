@@ -7,10 +7,18 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 @Route("login")
 @AnonymousAllowed
 public class LoginView extends VerticalLayout implements HasDynamicTitle {
+
+    @Autowired
+    private LoginControl loginControl;
 
     @Override
     public String getPageTitle() {
@@ -43,12 +51,26 @@ public class LoginView extends VerticalLayout implements HasDynamicTitle {
         setJustifyContentMode(JustifyContentMode.CENTER);
         setAlignItems(Alignment.CENTER);
 
-        loginForm.setAction("login");
-        loginForm.addForgotPasswordListener(event -> this.navigateToRegisterPage());
+        loginForm.addLoginListener(event ->
+                {
+                    try {
+                        this.loginControl.authenticate(event.getUsername(), event.getPassword());
+                        navigateToMainPage();
+
+                    } catch (DatabaseUserNotFound | PasswordDoesNotMatch | UserDeprecatedException ex) {
+                        loginForm.setError(true);
+                    }
+                }
+        );
+        loginForm.addForgotPasswordListener(event -> navigateToRegisterPage());
         add(loginForm);
     }
 
+    private void navigateToMainPage() {
+        UI.getCurrent().navigate(MainView.class);
+    }
+
     private void navigateToRegisterPage() {
-        UI.getCurrent().navigate("register");
+        UI.getCurrent().navigate(RegisterView.class);
     }
 }
