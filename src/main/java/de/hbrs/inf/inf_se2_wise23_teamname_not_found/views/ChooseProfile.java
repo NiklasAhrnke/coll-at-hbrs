@@ -26,7 +26,7 @@ public class ChooseProfile extends Composite<VerticalLayout> implements HasDynam
 
     public ChooseProfile() {
         HorizontalLayout header = new HorizontalLayout(); //Header
-        Image image = new Image("/static/images/Logo.png", "Logo");
+        Image image = new Image("static/images/Logo.png", "Logo");
         image.setHeight("100px");
         image.setWidth("100px");
         header.add(image);
