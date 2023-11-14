@@ -7,3 +7,7 @@ html {
 vaadin-login-form-wrapper::part(form-title) {
     color: #0BA1E2;
 }
+
+h2 {
+    color: #0BA1E2;
+}
