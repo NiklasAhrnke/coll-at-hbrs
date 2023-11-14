@@ -1,21 +1,25 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
+import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.login.LoginForm;
 import com.vaadin.flow.component.login.LoginI18n;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
+import com.vaadin.flow.theme.Theme;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import org.springframework.beans.factory.annotation.Autowired;
 
+//@Theme("my-theme")
 @Route("login")
 @AnonymousAllowed
-public class LoginView extends VerticalLayout implements HasDynamicTitle {
+public class LoginView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     @Autowired
     private LoginControl loginControl;
@@ -26,6 +30,7 @@ public class LoginView extends VerticalLayout implements HasDynamicTitle {
     }
 
     public LoginView() {
+
         LoginI18n i18n = LoginI18n.createDefault();
 
         LoginI18n.Form form = i18n.getForm();
@@ -34,22 +39,21 @@ public class LoginView extends VerticalLayout implements HasDynamicTitle {
         form.setPassword(this.getTranslation("view.login.password"));
         form.setSubmit(this.getTranslation("view.login.submit"));
         form.setForgotPassword(this.getTranslation("view.login.register"));
-
         i18n.setForm(form);
 
         LoginI18n.ErrorMessage errorMessage = i18n.getErrorMessage();
         errorMessage.setTitle(this.getTranslation("view.login.username_or_password_false.title"));
         errorMessage.setMessage(this.getTranslation("view.login.username_or_password_false.message"));
-
         i18n.setErrorMessage(errorMessage);
 
         LoginForm loginForm = new LoginForm();
         loginForm.setI18n(i18n);
 
-        loginForm.getElement().getThemeList().add("dark");
-
-        setJustifyContentMode(JustifyContentMode.CENTER);
-        setAlignItems(Alignment.CENTER);
+        VerticalLayout layout = getContent();
+        layout.add(loginForm);
+        layout.setSizeFull();
+        layout.setAlignItems(FlexComponent.Alignment.CENTER);
+        layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
         loginForm.addLoginListener(event ->
                 {
@@ -63,7 +67,6 @@ public class LoginView extends VerticalLayout implements HasDynamicTitle {
                 }
         );
         loginForm.addForgotPasswordListener(event -> navigateToRegisterPage());
-        add(loginForm);
     }
 
     private void navigateToMainPage() {
