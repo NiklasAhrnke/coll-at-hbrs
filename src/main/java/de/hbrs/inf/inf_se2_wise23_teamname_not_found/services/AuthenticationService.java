@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class AuthenticationService {
 
-    private static final String LOGOUT_SUCCESS_URL = "/";
+    private static final String LOGOUT_SUCCESS_URL = "login";
 
     public void logout() {
         UI.getCurrent().getPage().setLocation(LOGOUT_SUCCESS_URL);
