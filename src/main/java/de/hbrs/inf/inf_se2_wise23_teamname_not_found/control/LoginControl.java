@@ -1,11 +1,17 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import com.vaadin.flow.component.UI;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils.LoginState;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserHasTwoProfilesException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -24,9 +30,15 @@ public class LoginControl {
     private UserRepository repository;
 
     @Autowired
+    private CompanyRepository companyRepository;
+
+    @Autowired
+    private StudentRepository studentRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public void authenticate(String username, String password) throws DatabaseUserNotFound, PasswordDoesNotMatch, UserDeprecatedException {
+    public LoginState authenticate(String username, String password) throws DatabaseUserNotFound, PasswordDoesNotMatch, UserDeprecatedException, UserHasTwoProfilesException {
         if(!this.repository.existsByUsername(username)) {
             throw new DatabaseUserNotFound();
         }
@@ -41,17 +53,37 @@ public class LoginControl {
             throw new UserDeprecatedException();
         }
 
-        Authentication authentication = new UsernamePasswordAuthenticationToken(user, this.passwordEncoder.encode(password), Collections.singleton(new SimpleGrantedAuthority("ROLE_USER")));
-        SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
-        securityContext.setAuthentication(authentication);
-        SecurityContextHolder.setContext(securityContext);
+        boolean isStudent = this.studentRepository.existsByUserUserId(user.getUserId());
+        boolean isCompany = this.companyRepository.existsByUserUserId(user.getUserId());
+
+        //Check if has Profile | If not send to Profile creation View
+        if(isCompany && isStudent) {
+            //User has two Profiles WHAT???
+            throw new UserHasTwoProfilesException();
+        }
 
         UI.getCurrent().getSession().setAttribute("current_user", user);
+
+        if(isStudent || isCompany) {
+            this.grantRoles(username, password, Roles.USER);
+            return LoginState.LOGIN_SUCCESS;
+        }
+
+        this.grantRoles(username, password, Roles.CREATE_PROFILE);
+
+        return LoginState.PROFILE_CREATE;
     }
 
     private User getUserWithJPA(String username) throws DatabaseUserNotFound {
         User user = this.repository.findUserByUsername(username);
         if(user == null) throw new DatabaseUserNotFound();
         return user;
+    }
+
+    private void grantRoles(String username, String password, String role) {
+        Authentication authentication = new UsernamePasswordAuthenticationToken(username, this.passwordEncoder.encode(password), Collections.singleton(new SimpleGrantedAuthority("ROLE_" + role)));
+        SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
+        securityContext.setAuthentication(authentication);
+        SecurityContextHolder.setContext(securityContext);
     }
 }
