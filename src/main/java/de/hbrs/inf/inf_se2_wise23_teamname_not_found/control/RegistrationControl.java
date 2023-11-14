@@ -1,6 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils.RegistrationError;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.RegistrationError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Address;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Contact;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
@@ -21,7 +21,7 @@ public class RegistrationControl {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public EnumSet<RegistrationError> registerUser(String username, String password, String confirmPassword, String regexPattern) {
+    public Set<RegistrationError> registerUser(String username, String password, String confirmPassword, String regexPattern) {
         Set<RegistrationError> errors = new HashSet<>();
 
         if(this.userRepository.existsByUsername(username)) {

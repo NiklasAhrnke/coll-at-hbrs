@@ -1,17 +1,20 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
+import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.html.Main;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
+
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 
 import javax.annotation.security.RolesAllowed;
 
 @Route("")
-@RolesAllowed({"USER", "ADMIN"})
-public class MainView extends Main implements HasDynamicTitle {
+@RolesAllowed({Roles.USER, Roles.COMPANY})
+public class MainView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     private final AuthenticationService authenticationService;
 
@@ -24,10 +27,10 @@ public class MainView extends Main implements HasDynamicTitle {
         this.authenticationService = authenticationService;
 
         Text button = new Text("Logged in");
-        add(button);
+        this.getContent().add(button);
 
         Button button1 = new Button("Log out");
-        add(button1);
+        this.getContent().add(button1);
 
         button1.addClickListener(event -> this.authenticationService.logout());
     }

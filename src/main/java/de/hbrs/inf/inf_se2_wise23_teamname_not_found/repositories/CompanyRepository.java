@@ -10,4 +10,6 @@ import java.util.UUID;
 @Component
 public interface CompanyRepository extends JpaRepository<Company, UUID> {
     CompanyDTO findCompanyByCompanyId(UUID companyId);
+
+    boolean existsByUserUserId(UUID userId);
 }

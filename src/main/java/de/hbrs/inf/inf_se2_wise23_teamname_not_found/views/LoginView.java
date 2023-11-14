@@ -13,9 +13,9 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserHasTwoProfilesException;
 import org.springframework.beans.factory.annotation.Autowired;
 
-//@Theme("my-theme")
 @Route("login")
 @AnonymousAllowed
 public class LoginView extends Composite<VerticalLayout> implements HasDynamicTitle {
@@ -57,10 +57,19 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
         loginForm.addLoginListener(event ->
                 {
                     try {
-                        this.loginControl.authenticate(event.getUsername(), event.getPassword());
-                        navigateToMainPage();
+                        switch (this.loginControl.authenticate(event.getUsername(), event.getPassword())) {
+
+                            case PROFILE_CREATE -> this.navigateToChooseProfile();
+
+                            case LOGIN_SUCCESS -> this.navigateToMainPage();
+                        }
 
                     } catch (DatabaseUserNotFound | PasswordDoesNotMatch | UserDeprecatedException ex) {
+                        loginForm.setError(true);
+
+                    } catch (UserHasTwoProfilesException ex) {
+                        i18n.getErrorMessage().setTitle(this.getTranslation("view.login.error.twoProfiles.title"));
+                        i18n.getErrorMessage().setMessage(this.getTranslation("view.login.error.twoProfiles.message"));
                         loginForm.setError(true);
                     }
                 }
@@ -70,6 +79,10 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
 
     private void navigateToMainPage() {
         UI.getCurrent().navigate(MainView.class);
+    }
+
+    private void navigateToChooseProfile() {
+        UI.getCurrent().navigate(ChooseProfile.class);
     }
 
     private void navigateToRegisterPage() {

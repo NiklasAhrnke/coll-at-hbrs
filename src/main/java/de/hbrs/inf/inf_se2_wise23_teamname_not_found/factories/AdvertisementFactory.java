@@ -2,7 +2,9 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
 public class AdvertisementFactory {
     public static Advertisement createAdvertisement(AdvertisementDTO advertisementDTO) {
         Advertisement advertisement = new Advertisement();

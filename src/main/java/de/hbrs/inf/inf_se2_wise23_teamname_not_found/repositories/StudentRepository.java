@@ -10,4 +10,6 @@ import java.util.UUID;
 @Component
 public interface StudentRepository extends JpaRepository<Student, UUID> {
     StudentDTO findStudentByStudentId(UUID studentId);
+
+    boolean existsByUserUserId(UUID userId);
 }

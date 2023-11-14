@@ -10,10 +10,10 @@ public class TranslationProvider implements I18NProvider {
 
     public static final String BUNDLE_PREFIX = "translate";
 
-    public final Locale LOCALE_EN = new Locale.Builder().setLanguage("en").build();
-    public final Locale LOCALE_DE = new Locale.Builder().setLanguage("de").build();
+    public final Locale localeEN = new Locale.Builder().setLanguage("en").build();
+    public final Locale localeDE = new Locale.Builder().setLanguage("de").build();
 
-    private final List<Locale> locales = List.of(LOCALE_EN, LOCALE_DE);
+    private final List<Locale> locales = List.of(localeEN, localeDE);
 
     @Override
     public List<Locale> getProvidedLocales() {

@@ -1,6 +1,8 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
@@ -9,7 +11,10 @@ import java.util.UUID;
 
 @Entity
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Student {
+
     @Id
     @GeneratedValue
     @Column(nullable = false, unique = true)
@@ -35,7 +40,7 @@ public class Student {
     @JoinColumn(nullable = false)
     private User user;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(nullable = false)
     private CurriculumVitae curriculumVitae;
 }
