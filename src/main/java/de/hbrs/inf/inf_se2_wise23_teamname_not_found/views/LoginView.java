@@ -9,7 +9,6 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
-import com.vaadin.flow.theme.Theme;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
