@@ -1,0 +1,9 @@
+/* Global style values */
+html {
+    --lumo-primary-color: #0BA1E2;
+    --lumo-primary-text-color: #0BA1E2;
+}
+
+vaadin-login-form-wrapper::part(form-title) {
+    color: #0BA1E2;
+}
