@@ -1,5 +1,8 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils;
 
+import lombok.NoArgsConstructor;
+
+@NoArgsConstructor
 public class Roles {
 
     public static final String USER = "USER";

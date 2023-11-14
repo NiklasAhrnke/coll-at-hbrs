@@ -1,9 +1,10 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.UserDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Address;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
 public class UserFactory {
     public static User createUser(UserDTO userDTO) {
         User user = new User();

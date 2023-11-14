@@ -1,8 +1,8 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import com.vaadin.flow.component.UI;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils.LoginState;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.LoginState;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;

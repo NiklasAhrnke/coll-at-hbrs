@@ -11,11 +11,11 @@ import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.Utils.RegistrationError;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.RegistrationError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.util.EnumSet;
+import java.util.Set;
 
 @Route("register")
 @AnonymousAllowed
@@ -59,7 +59,7 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         Button submit = new Button();
         submit.setText("Register");
         submit.addClickListener(event -> {
-            EnumSet<RegistrationError> errors = this.registrationControl.registerUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.password.pattern.regexp"));
+            Set<RegistrationError> errors = this.registrationControl.registerUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.password.pattern.regexp"));
 
             for (RegistrationError error : errors) {
 

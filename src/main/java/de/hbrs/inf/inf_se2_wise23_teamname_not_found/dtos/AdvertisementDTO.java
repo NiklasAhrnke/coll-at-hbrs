@@ -1,10 +1,14 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class AdvertisementDTO {
     private String title;
     private AdvertisementCategoryDTO advertisementCategory;
