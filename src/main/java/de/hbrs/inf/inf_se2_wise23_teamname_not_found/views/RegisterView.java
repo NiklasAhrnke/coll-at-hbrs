@@ -1,5 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
+import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.formlayout.FormLayout;
@@ -18,7 +19,7 @@ import java.util.EnumSet;
 
 @Route("register")
 @AnonymousAllowed
-public class RegisterView extends VerticalLayout implements HasDynamicTitle {
+public class RegisterView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     @Autowired
     private RegistrationControl registrationControl;
@@ -94,11 +95,11 @@ public class RegisterView extends VerticalLayout implements HasDynamicTitle {
 
         FormLayout formLayout = new FormLayout();
         formLayout.add(username, password, confirmPassword, horizontalLayout);
-        add(formLayout);
+        this.getContent().add(formLayout);
     }
 
     private void navigateToMain() {
-        UI.getCurrent().navigate(MainView.class);
+        UI.getCurrent().navigate(ChooseProfile.class);
     }
 
     private void navigateToLogin() {
