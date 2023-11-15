@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 public class StudentFactory {
     public static Student createStudent(StudentDTO studentDTO) {
         Student student = new Student();
+        student.setStudentId(studentDTO.getStudentId());
         student.setFirstName(studentDTO.getFirstName());
         student.setLastName(studentDTO.getLastName());
         student.setDegreeProgram(studentDTO.getDegreeProgram());
@@ -17,5 +18,17 @@ public class StudentFactory {
         student.setCurriculumVitae(CurriculumVitaeFactory.createCurriculumVitae(studentDTO.getCurriculumVitae()));
 
         return student;
+    }
+    public static StudentDTO createStudentDTO(Student student){
+        StudentDTO studentDTO = new StudentDTO();
+        studentDTO.setStudentId(student.getStudentId());
+        studentDTO.setFirstName(student.getFirstName());
+        studentDTO.setLastName(student.getLastName());
+        studentDTO.setDegreeProgram(student.getDegreeProgram());
+        studentDTO.setDateOfBirth(student.getDateOfBirth());
+        studentDTO.setRegistrationNumber(student.getRegistrationNumber());
+        studentDTO.setUser(UserFactory.createUserDTO(student.getUser()));
+        studentDTO.setCurriculumVitae(CurriculumVitaeFactory.createCurriculumVitaeDTO(student.getCurriculumVitae()));
+        return studentDTO;
     }
 }

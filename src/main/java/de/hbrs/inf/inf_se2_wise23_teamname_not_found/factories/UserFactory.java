@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 public class UserFactory {
     public static User createUser(UserDTO userDTO) {
         User user = new User();
+        user.setUserId(userDTO.getUserId());
         user.setUsername(userDTO.getUsername());
         user.setPassword(userDTO.getPassword());
         user.setDescription(userDTO.getDescription());
@@ -17,5 +18,17 @@ public class UserFactory {
         user.setAddress(AddressFactory.createAddress(userDTO.getAddress()));
 
         return user;
+    }
+    public static UserDTO createUserDTO(User user){
+        UserDTO userDTO = new UserDTO();
+        userDTO.setUserId(user.getUserId());
+        userDTO.setUsername(user.getUsername());
+        userDTO.setPassword(user.getPassword());
+        userDTO.setDescription(user.getDescription());
+        userDTO.setPicture(user.getPicture());
+        userDTO.setDeprecated(user.getDeprecated());
+        userDTO.setContact(ContactFactory.createContactDTO(user.getContact()));
+        userDTO.setAddress(AddressFactory.createAddressDTO(user.getAddress()));
+        return userDTO;
     }
 }

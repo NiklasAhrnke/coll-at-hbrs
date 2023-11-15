@@ -13,4 +13,12 @@ public class CurriculumVitaeFactory {
 
         return curriculumVitae;
     }
+
+    public static CurriculumVitaeDTO createCurriculumVitaeDTO(CurriculumVitae curriculumVitae) {
+        CurriculumVitaeDTO curriculumVitaeDTO = new CurriculumVitaeDTO();
+        curriculumVitaeDTO.setHash(curriculumVitae.getHash());
+        curriculumVitaeDTO.setCurriculumVitaeData(curriculumVitae.getCurriculumVitaeData());
+
+        return curriculumVitaeDTO;
+    }
 }

@@ -13,4 +13,11 @@ public class ContactFactory {
 
         return contact;
     }
+
+    public static ContactDTO createContactDTO(Contact contact) {
+        ContactDTO contactDTO = new ContactDTO();
+        contactDTO.setEmail(contact.getEmail());
+        contactDTO.setPhoneNumber(contact.getPhoneNumber());
+        return contactDTO;
+    }
 }

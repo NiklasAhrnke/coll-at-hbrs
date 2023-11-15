@@ -1,10 +1,14 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExists;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.CurriculumVitae;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.CompanyFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 
@@ -52,6 +56,20 @@ public class ProfileControl {
 
         this.companyRepository.save(company);
     }
+    public StudentDTO getStudentByUser(User user){
+        StudentDTO studentDTO = StudentFactory.createStudentDTO(studentRepository.findStudentByUser(user));
+        return studentDTO;
+    }
+
+    public void updateProfile(StudentDTO studentDTO) {
+        Student student = StudentFactory.createStudent(studentDTO);
+        studentRepository.save(student);
+    }
+
+    public void updateProfile(CompanyDTO companyDTO){
+        Company company = CompanyFactory.createCompany(companyDTO);
+        companyRepository.save(company);
+    }
 
     private void checkUser(User user) throws ProfileAlreadyExists {
         boolean isCompany = this.companyRepository.existsByUserUserId(user.getUserId());
@@ -59,6 +77,8 @@ public class ProfileControl {
 
         if(isCompany || isStudent) throw new ProfileAlreadyExists();
     }
+
+
 
     private void updateRole(SecurityContext securityContext) {
         SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_USER");

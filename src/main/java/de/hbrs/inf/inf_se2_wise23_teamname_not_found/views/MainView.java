@@ -13,7 +13,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationServ
 import javax.annotation.security.RolesAllowed;
 
 @Route("")
-@RolesAllowed({Roles.USER, Roles.COMPANY})
+@RolesAllowed({Roles.USER, Roles.COMPANY,Roles.STUDENT})
 public class MainView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     private final AuthenticationService authenticationService;

@@ -12,6 +12,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyReposit
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -62,10 +63,16 @@ public class LoginControl {
             throw new UserHasTwoProfilesException();
         }
 
-        UI.getCurrent().getSession().setAttribute("current_user", user);
+        UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, user);
 
         if(isStudent || isCompany) {
-            this.grantRoles(username, password, Roles.USER);
+            if(isStudent){
+                this.grantRoles(username, password, Roles.STUDENT);
+                UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
+            } else {
+                this.grantRoles(username, password, Roles.COMPANY);
+                UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
+            }
             return LoginState.LOGIN_SUCCESS;
         }
 

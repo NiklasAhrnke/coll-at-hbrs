@@ -15,4 +15,14 @@ public class AddressFactory {
 
         return address;
     }
+
+    public static AddressDTO createAddressDTO(Address address) {
+        AddressDTO addressDTO = new AddressDTO();
+        addressDTO.setStreet(address.getStreet());
+        addressDTO.setHouseNumber(address.getHouseNumber());
+        addressDTO.setPostalCode(address.getPostalCode());
+        addressDTO.setTown(address.getTown());
+
+        return addressDTO;
+    }
 }

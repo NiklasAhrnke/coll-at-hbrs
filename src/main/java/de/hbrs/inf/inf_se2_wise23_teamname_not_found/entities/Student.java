@@ -36,7 +36,7 @@ public class Student {
     @Column(nullable = false, unique = true)
     private Integer registrationNumber;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(nullable = false)
     private User user;
 

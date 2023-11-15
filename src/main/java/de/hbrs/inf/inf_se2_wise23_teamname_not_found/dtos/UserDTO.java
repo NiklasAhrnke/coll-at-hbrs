@@ -1,15 +1,16 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+
+import java.util.UUID;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserDTO {
     @Setter
+    @Getter
+    private UUID userId;
     private String username;
     private String password;
     private String description;
