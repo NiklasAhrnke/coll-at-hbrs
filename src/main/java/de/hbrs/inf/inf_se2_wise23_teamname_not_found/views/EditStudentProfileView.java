@@ -21,16 +21,16 @@ import javax.annotation.security.RolesAllowed;
 @RolesAllowed({Roles.STUDENT})
 public class EditStudentProfileView extends VerticalLayout {
     //DatePicker date_of_birth = new DatePicker("Date of birth");
-    TextField degree_program = new TextField("Degree Program");
+    TextField degreeProgram = new TextField("Degree Program");
 
-    TextField first_name = new TextField("First Name");
-    TextField last_name = new TextField("Last Name");
-    TextField registration_number = new TextField("Registration Number");
+    TextField firstName = new TextField("First Name");
+    TextField lastName = new TextField("Last Name");
+    TextField registrationNumber = new TextField("Registration Number");
     Button saveButton = new Button("Save");
     private final Binder<StudentDTO> studentDTOBinder = new Binder<>(StudentDTO.class);
 
     public EditStudentProfileView(ProfileControl profileControl) {
-        registration_number.setReadOnly(true);
+        registrationNumber.setReadOnly(true);
         studentDTOBinder.bindInstanceFields(this);
 
         saveButton.addClickListener(e -> {
@@ -42,7 +42,7 @@ public class EditStudentProfileView extends VerticalLayout {
         User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
         studentDTOBinder.setBean(profileControl.getStudentByUser(currentUser));
 
-        add(first_name, last_name, registration_number, /*date_of_birth,*/ degree_program, saveButton);
+        add(firstName, lastName, registrationNumber, /*date_of_birth,*/ degreeProgram, saveButton);
     }
 
 

@@ -22,18 +22,18 @@ public class EditCompanyProfileView extends VerticalLayout {
     TextField industry = new TextField("Indurstry");
     TextField name = new TextField("Company Name");
     TextField rating = new TextField("Current Rating");
-    TextField rating_number = new TextField("Amount of Ratings");
-    TextField social_media_facebook = new TextField("Facebook (Meta)");
+    TextField ratingNumber = new TextField("Amount of Ratings");
+    TextField socialMediaFacebook = new TextField("Facebook (Meta)");
     TextField social_media_instagram = new TextField("Instagram");
-    TextField social_media_linked_in = new TextField("Linked In");
-    TextField social_media_tik_tok = new TextField("Tik Tok");
-    TextField social_media_x = new TextField("Facebook Link (Meta)");
-    TextField social_media_xing = new TextField("Facebook Link (Meta)");
+    TextField socialMediaLinkedIn = new TextField("Linked In");
+    TextField socialMediaTikTok = new TextField("Tik Tok");
+    TextField socialMediaX = new TextField("Facebook Link (Meta)");
+    TextField socialMediaXing = new TextField("Facebook Link (Meta)");
     Button saveButton = new Button("Save");
 
     private final Binder<CompanyDTO> companyDTOBinder = new Binder<>(CompanyDTO.class);
     public EditCompanyProfileView(ProfileControl profileControl){
-        rating_number.setReadOnly(true);
+        ratingNumber.setReadOnly(true);
         rating.setReadOnly(true);
 
         saveButton.addClickListener(e -> {
@@ -51,6 +51,6 @@ public class EditCompanyProfileView extends VerticalLayout {
         User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
         companyDTOBinder.setBean(profileControl.getCompanyByUser(currentUser));
         companyDTOBinder.bindInstanceFields(this);
-        add(name, industry, rating, rating_number, social_media_facebook, social_media_instagram, social_media_x, social_media_xing, social_media_linked_in, social_media_tik_tok, saveButton);
+        add(name, industry, rating, ratingNumber, socialMediaFacebook, social_media_instagram, socialMediaX, socialMediaXing, socialMediaLinkedIn, socialMediaTikTok, saveButton);
     }
 }

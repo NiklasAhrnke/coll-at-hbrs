@@ -57,13 +57,11 @@ public class ProfileControl {
         this.companyRepository.save(company);
     }
     public StudentDTO getStudentByUser(User user){
-        StudentDTO studentDTO = StudentFactory.createStudentDTO(studentRepository.findStudentByUser(user));
-        return studentDTO;
+        return StudentFactory.createStudentDTO(studentRepository.findStudentByUser(user));
     }
 
     public CompanyDTO getCompanyByUser(User user) {
-        CompanyDTO companyDTO = CompanyFactory.createCompanyDTO(companyRepository.findCompanyByUser(user));
-        return companyDTO;
+        return CompanyFactory.createCompanyDTO(companyRepository.findCompanyByUser(user));
     }
 
     public void updateProfile(StudentDTO studentDTO) {
