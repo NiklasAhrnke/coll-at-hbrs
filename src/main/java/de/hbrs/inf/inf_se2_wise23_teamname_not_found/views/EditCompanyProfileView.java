@@ -3,7 +3,6 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.NumberField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.Route;
@@ -16,7 +15,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import javax.annotation.security.RolesAllowed;
 
 @Route("editCompanyProfile")
-@RolesAllowed({Roles.USER, Roles.COMPANY,Roles.STUDENT})
+@RolesAllowed({Roles.COMPANY, Roles.STUDENT})
 public class EditCompanyProfileView extends VerticalLayout {
 
     TextField industry = new TextField("Indurstry");
