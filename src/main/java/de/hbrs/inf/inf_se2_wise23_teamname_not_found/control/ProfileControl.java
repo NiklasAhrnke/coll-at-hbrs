@@ -61,6 +61,11 @@ public class ProfileControl {
         return studentDTO;
     }
 
+    public CompanyDTO getCompanyByUser(User user) {
+        CompanyDTO companyDTO = CompanyFactory.createCompanyDTO(companyRepository.findCompanyByUser(user));
+        return companyDTO;
+    }
+
     public void updateProfile(StudentDTO studentDTO) {
         Student student = StudentFactory.createStudent(studentDTO);
         studentRepository.save(student);
@@ -92,4 +97,6 @@ public class ProfileControl {
                         updatedAuthorities)
         );
     }
+
+
 }

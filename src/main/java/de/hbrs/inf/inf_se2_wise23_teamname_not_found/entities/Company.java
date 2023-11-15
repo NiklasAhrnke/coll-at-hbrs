@@ -53,4 +53,5 @@ public class Company {
     @OneToOne
     @JoinColumn(nullable = false)
     private User user;
+
 }
