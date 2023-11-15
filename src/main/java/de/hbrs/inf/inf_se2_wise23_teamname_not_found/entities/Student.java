@@ -36,11 +36,11 @@ public class Student {
     @Column(nullable = false, unique = true)
     private Integer registrationNumber;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
     @JoinColumn(nullable = false)
     private User user;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(nullable = false)
     private CurriculumVitae curriculumVitae;
 }
