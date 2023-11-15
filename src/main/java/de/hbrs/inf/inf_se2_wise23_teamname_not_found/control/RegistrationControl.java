@@ -5,7 +5,9 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Address;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Contact;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import lombok.AllArgsConstructor;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -13,12 +15,10 @@ import java.util.*;
 import java.util.regex.Pattern;
 
 @Component
+@AllArgsConstructor
 public class RegistrationControl {
 
-    @Autowired
     private UserRepository userRepository;
-
-    @Autowired
     private PasswordEncoder passwordEncoder;
 
     public Set<RegistrationError> registerUser(String username, String password, String confirmPassword, String regexPattern) {
@@ -29,9 +29,9 @@ public class RegistrationControl {
         }
 
         Pattern pattern = Pattern.compile(regexPattern);
-        if(!pattern.matcher(password).matches()) {
+        /*if(!pattern.matcher(password).matches()) {
             errors.add(RegistrationError.PASSWORD_DOES_NOT_MATCH_REGEX);
-        }
+        }*/
 
         if(!password.equals(confirmPassword)) {
             errors.add(RegistrationError.PASSWORD_DOES_NOT_MATCH);

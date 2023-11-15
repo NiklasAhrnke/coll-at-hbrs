@@ -1,6 +1,7 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import com.vaadin.flow.component.UI;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.LoginState;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
@@ -11,9 +12,10 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
-
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import lombok.AllArgsConstructor;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -25,18 +27,12 @@ import org.springframework.stereotype.Component;
 import java.util.Collections;
 
 @Component
+@AllArgsConstructor
 public class LoginControl {
 
-    @Autowired
     private UserRepository repository;
-
-    @Autowired
     private CompanyRepository companyRepository;
-
-    @Autowired
     private StudentRepository studentRepository;
-
-    @Autowired
     private PasswordEncoder passwordEncoder;
 
     public LoginState authenticate(String username, String password) throws DatabaseUserNotFound, PasswordDoesNotMatch, UserDeprecatedException, UserHasTwoProfilesException {

@@ -12,36 +12,87 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ProfileCreationError;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import lombok.AllArgsConstructor;
+
+import org.bouncycastle.util.encoders.Hex;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.*;
+import java.util.regex.Pattern;
 
 @Component
+@AllArgsConstructor
 public class ProfileControl {
 
-    @Autowired
-    private StudentRepository studentRepository;
+    private final UserRepository userRepository;
+    private final StudentRepository studentRepository;
+    private final CompanyRepository companyRepository;
 
-    @Autowired
-    private CompanyRepository companyRepository;
-
-    public void createStudentProfile(User user) throws ProfileAlreadyExists {
+    public Set<ProfileCreationError> createStudentProfile(User user, String firstname, String lastname, String DegreeOrgramm, LocalDate DateOfBirth, String matricalnumber, byte[] picture, byte[] cV) throws ProfileAlreadyExists {
+        Set<ProfileCreationError> errors = new HashSet<>();
         this.checkUser(user);
 
-        CurriculumVitae curriculumVitae = new CurriculumVitae(null, "", new byte[(byte) 0]);
-        Student student = new Student(null, "Firstname", "LastName", "DegreeProgramm", Instant.now(), 1, user, curriculumVitae);
+        Pattern pattern = Pattern.compile("^[a-zA-Z]+$");
+        if(!pattern.matcher(firstname).matches()) {
+            errors.add(ProfileCreationError.FIRSTNAME_NOT_REGEX);
+        }
+
+        if(!pattern.matcher(lastname).matches()) {
+            errors.add(ProfileCreationError.LASTNAME_NOT_REGEX);
+        }
+
+        if(DateOfBirth == null) {
+            errors.add(ProfileCreationError.DATE_IS_NULL);
+        }
+
+        Pattern patternMatricalNumber = Pattern.compile("^[0-9]{7}$");
+        if(!patternMatricalNumber.matcher(matricalnumber).matches()) {
+            errors.add(ProfileCreationError.MATRICELNUMBER_NOT_REGEX);
+        }
+
+        String hash = "";
+
+        if(picture != null) {
+            try {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                byte[] byteHash = messageDigest.digest(picture);
+                hash = new String(Hex.encode(byteHash));
+
+            } catch (NoSuchAlgorithmException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        if(!errors.isEmpty()) {
+            return EnumSet.copyOf(errors);
+        }
+
+        Instant dateOfBirth = DateOfBirth.atStartOfDay(ZoneId.systemDefault()).toInstant();
+
+        CurriculumVitae curriculumVitae = new CurriculumVitae(null, hash, cV);
+        Student student = new Student(null, firstname, lastname, DegreeOrgramm, dateOfBirth, Integer.parseInt(matricalnumber), user, curriculumVitae);
+
+        user.setPicture(picture);
 
         SecurityContext securityContext = SecurityContextHolder.getContext();
-        this.updateRole(securityContext);
+        this.updateRole(securityContext, Roles.STUDENT);
 
         this.studentRepository.save(student);
+        this.userRepository.save(user);
+
+        return EnumSet.noneOf(ProfileCreationError.class);
     }
 
     public void createCompanyProfile(User user) throws ProfileAlreadyExists {
@@ -52,7 +103,7 @@ public class ProfileControl {
                 null, null, 0.0D, 0, user);
 
         SecurityContext securityContext = SecurityContextHolder.getContext();
-        this.updateRole(securityContext);
+        this.updateRole(securityContext, Roles.COMPANY);
 
         this.companyRepository.save(company);
     }
@@ -81,10 +132,8 @@ public class ProfileControl {
         if(isCompany || isStudent) throw new ProfileAlreadyExists();
     }
 
-
-
-    private void updateRole(SecurityContext securityContext) {
-        SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_USER");
+    private void updateRole(SecurityContext securityContext, String role) {
+        SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);
         List<SimpleGrantedAuthority> updatedAuthorities = new ArrayList<>();
         updatedAuthorities.add(authority);
 
