@@ -1,11 +1,13 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.HtmlComponent;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
@@ -97,8 +99,11 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
                 }
         );
 
+        Label space = new Label("");
+        space.setHeight("1em");
+
         FormLayout formLayout = new FormLayout();
-        formLayout.add(title, accounttype, username, password, confirmPassword, register);
+        formLayout.add(title, accounttype, username, password, confirmPassword,space, register);
         formLayout.setColspan(title, 2);
         formLayout.setColspan(accounttype, 2);
         formLayout.setColspan(username, 2);
