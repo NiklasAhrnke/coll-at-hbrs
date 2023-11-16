@@ -43,33 +43,33 @@ public class CreateStudentProfile extends Composite<VerticalLayout> implements H
 
     public CreateStudentProfile(ProfileControl profileControl) {
         H2 title = new H2();
-        title.setText(this.getTranslation("view.editStudentProfile.title"));
+        title.setText(this.getTranslation("view.createStudentProfile.title"));
 
         TextField firstname = new TextField();
-        firstname.setLabel(this.getTranslation("view.editStudentProfile.firstname.label"));
+        firstname.setLabel(this.getTranslation("view.createStudentProfile.firstname.label"));
         firstname.setRequired(true);
 
         TextField lastname = new TextField();
-        lastname.setLabel(this.getTranslation("view.editStudentProfile.lastname.label"));
+        lastname.setLabel(this.getTranslation("view.createStudentProfile.lastname.label"));
         lastname.setRequired(true);
 
         TextField studyProgramme = new TextField();
-        studyProgramme.setLabel(this.getTranslation("view.editStudentProfile.studyProgramme.label"));
+        studyProgramme.setLabel(this.getTranslation("view.createStudentProfile.studyProgramme.label"));
 
         DatePicker dateOfBirth = new DatePicker();
-        dateOfBirth.setLabel(this.getTranslation("view.editStudentProfile.dateOfBirth.label"));
+        dateOfBirth.setLabel(this.getTranslation("view.createStudentProfile.dateOfBirth.label"));
 
         TextField matriculationNumber = new TextField();
-        matriculationNumber.setLabel(this.getTranslation("view.editStudentProfile.matriculationNumber.label"));
+        matriculationNumber.setLabel(this.getTranslation("view.createStudentProfile.matriculationNumber.label"));
         matriculationNumber.setRequired(true);
         matriculationNumber.setPattern("^[0-9]{7}$");
 
         EmailField email = new EmailField();
-        email.setLabel(this.getTranslation("view.editStudentProfile.email.label"));
+        email.setLabel(this.getTranslation("view.createStudentProfile.email.label"));
         email.setRequiredIndicatorVisible(true);
 
         TextField telephone = new TextField();
-        telephone.setLabel(this.getTranslation("view.editStudentProfile.telephone.label"));
+        telephone.setLabel(this.getTranslation("view.createStudentProfile.telephone.label"));
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
@@ -86,7 +86,7 @@ public class CreateStudentProfile extends Composite<VerticalLayout> implements H
         });
 
         Button save = new Button();
-        save.setText(this.getTranslation("view.editStudentProfile.save.text"));
+        save.setText(this.getTranslation("view.createStudentProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
         Label space1 = new Label("");
