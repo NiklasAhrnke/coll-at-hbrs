@@ -1,7 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
-import com.vaadin.flow.component.HtmlComponent;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -11,8 +10,8 @@ import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
-import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.PasswordField;
+import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
@@ -20,7 +19,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.RegistrationError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.util.EnumSet;
 import java.util.Set;
 
 @Route("register")
@@ -45,11 +43,9 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         accounttype.setItems(this.getTranslation("view.register.accounttype.student"), this.getTranslation("view.register.accounttype.company"));
         accounttype.setRequiredIndicatorVisible(true);
 
-        EmailField username = new EmailField();
+        TextField username = new TextField();
         username.setLabel(this.getTranslation("view.register.username.label"));
-        username.setErrorMessage(this.getTranslation("view.register.username.errorMessage"));
-        username.setClearButtonVisible(true);
-        username.setRequiredIndicatorVisible(true);
+        username.setRequired(true);
 
         PasswordField password = new PasswordField();
         password.setLabel(this.getTranslation("view.register.password.label"));
