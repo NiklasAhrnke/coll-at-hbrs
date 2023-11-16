@@ -12,5 +12,6 @@ public interface StudentRepository extends JpaRepository<Student, UUID> {
     Student findStudentByStudentId(UUID studentId);
 
     boolean existsByUserUserId(UUID userId);
+
     Student findStudentByUser(User user);
 }

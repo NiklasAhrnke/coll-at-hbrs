@@ -1,9 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.AdvertisementCategory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
@@ -12,10 +9,10 @@ import java.util.UUID;
 
 @Component
 public interface AdvertisementRepository extends JpaRepository<Advertisement, UUID> {
-    List<AdvertisementDTO> findAdvertisementsByTitleContains(String title);
-    List<AdvertisementDTO> findAdvertisementsByAdvertisementCategory_AdvertisementCategoryId(UUID advertisementCategoryId);
-    List<AdvertisementDTO> findAdvertisementsByAddress_Town(String town);
-    List<AdvertisementDTO> findAdvertisementsByCompany_CompanyId(UUID companyId);
-    List<AdvertisementDTO> findAdvertisementsByEmploymentType_EmploymentTypeId(UUID employmentTypeId);
-    AdvertisementDTO findAdvertisementByAdvertisementId(UUID advertisementId);
+    List<Advertisement> findAdvertisementsByTitleContains(String title);
+    List<Advertisement> findAdvertisementsByAdvertisementCategory_AdvertisementCategoryId(UUID advertisementCategoryId);
+    List<Advertisement> findAdvertisementsByAddress_Town(String town);
+    List<Advertisement> findAdvertisementsByCompany_CompanyId(UUID companyId);
+    List<Advertisement> findAdvertisementsByEmploymentType_EmploymentTypeId(UUID employmentTypeId);
+    Advertisement findAdvertisementByAdvertisementId(UUID advertisementId);
 }
