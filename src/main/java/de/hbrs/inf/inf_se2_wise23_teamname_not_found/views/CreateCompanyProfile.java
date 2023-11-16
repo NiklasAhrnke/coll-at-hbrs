@@ -45,30 +45,39 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
 
         TextField companyName = new TextField();
         companyName.setLabel(this.getTranslation("view.createCompanyProfile.companyName.label"));
+        companyName.setRequired(true);
 
         TextField industry = new TextField();
         industry.setLabel(this.getTranslation("view.createCompanyProfile.industry.label"));
+        industry.setRequired(true);
 
         TextArea description = new TextArea();
         description.setLabel(this.getTranslation("view.createCompanyProfile.description.label"));
+        description.setRequired(true);
 
         TextField zipcode = new TextField();
         zipcode.setLabel(this.getTranslation("view.createCompanyProfile.zipcode.label"));
+        zipcode.setRequired(true);
 
         TextField city = new TextField();
         city.setLabel(this.getTranslation("view.createCompanyProfile.city.label"));
+        city.setRequired(true);
 
         TextField street = new TextField();
         street.setLabel(this.getTranslation("view.createCompanyProfile.street.label"));
+        street.setRequired(true);
 
         TextField houseNumber = new TextField();
         houseNumber.setLabel(this.getTranslation("view.createCompanyProfile.houseNumber.label"));
+        houseNumber.setRequired(true);
 
         EmailField email = new EmailField();
         email.setLabel(this.getTranslation("view.createCompanyProfile.email.label"));
+        email.setRequiredIndicatorVisible(true);
 
         TextField telephone = new TextField();
         telephone.setLabel(this.getTranslation("view.createCompanyProfile.telephone.label"));
+        telephone.setRequired(true);
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
