@@ -106,14 +106,24 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
 
         FormLayout formlayout = new FormLayout();
         formlayout.add(title, companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, space1, uploadProfilePicture, space2, save);
-        formlayout.setColspan(title, 2);
-        formlayout.setColspan(description, 2);
-        formlayout.setColspan(email, 2);
-        formlayout.setColspan(telephone, 2);
-        formlayout.setColspan(uploadProfilePicture, 2);
-        formlayout.setColspan(save, 2);
+        formlayout.setColspan(title, 4);
+        formlayout.setColspan(companyName, 2);
+        formlayout.setColspan(industry, 2);
+        formlayout.setColspan(description, 4);
+        formlayout.setColspan(zipcode, 1);
+        formlayout.setColspan(city, 3);
+        formlayout.setColspan(street, 3);
+        formlayout.setColspan(houseNumber, 1);
+        formlayout.setColspan(email, 4);
+        formlayout.setColspan(telephone, 4);
+        formlayout.setColspan(uploadProfilePicture, 4);
+        formlayout.setColspan(save, 4);
         formlayout.setMaxWidth("700px");
         formlayout.getStyle().set("align-self", "center");
+        formlayout.setResponsiveSteps(
+                // Use four columns, if the layout's width exceeds 500px
+                new FormLayout.ResponsiveStep("500px", 4));
+
 
         VerticalLayout layout = getContent();
         layout.add(formlayout);
