@@ -81,6 +81,15 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         Button save = new Button();
         save.setText(this.getTranslation("view.createCompanyProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        save.addClickListener(event -> {
+            try {
+                this.control.createCompanyProfile(this.getCurrentUser());
+                this.navigateToMain();
+
+            } catch (ProfileAlreadyExists ex) {
+                this.navigateToLogin();
+            }
+        });
 
         Label space1 = new Label("");
         space1.setHeight("1em");
@@ -103,28 +112,6 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
-
-        /*HorizontalLayout horizontalLayout = new HorizontalLayout();
-
-        Button submit = new Button();
-        submit.setText(this.getTranslation("view.createCompanyProfile.button.submit"));
-        submit.addClickListener(event -> {
-            try {
-                this.control.createCompanyProfile(this.getCurrentUser());
-                this.navigateToMain();
-
-            } catch (ProfileAlreadyExists ex) {
-                this.navigateToLogin();
-            }
-        });
-
-        Button cancel = new Button();
-        cancel.setText(this.getTranslation("view.createCompanyProfile.button.cancel"));
-        cancel.addClickListener(event -> this.navigateToCreateProfile());
-
-        horizontalLayout.add(submit, cancel);
-
-        this.getContent().add(horizontalLayout);*/
     }
 
     private User getCurrentUser() {
