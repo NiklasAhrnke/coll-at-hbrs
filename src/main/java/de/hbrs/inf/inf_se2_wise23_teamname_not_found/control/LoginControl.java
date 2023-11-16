@@ -60,7 +60,7 @@ public class LoginControl {
         }
 
         UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, user);
-
+        System.out.println("HAAAAAAALLLLO " + isCompany + " s " + isStudent);
         if(isStudent || isCompany) {
             if(isStudent){
                 this.grantRoles(username, password, Roles.STUDENT);

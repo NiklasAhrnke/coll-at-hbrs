@@ -10,12 +10,7 @@ import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.EmailField;
-import com.vaadin.flow.component.textfield.NumberField;
-import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.component.upload.Upload;
-import com.vaadin.flow.component.upload.receivers.MultiFileMemoryBuffer;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
@@ -25,40 +20,49 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import javax.annotation.security.RolesAllowed;
-import javax.validation.constraints.Email;
 
 @Route("EditStudentProfile")
 @RolesAllowed({Roles.STUDENT})
 public class EditStudentProfileView extends Composite<VerticalLayout> {
 
-    //private final Binder<StudentDTO> studentDTOBinder = new Binder<>(StudentDTO.class);
+    // For Binding the inialization of Vaadin UI Components need to be outside of the Constructor
+    private final Binder<StudentDTO> studentDTOBinder = new Binder<>(StudentDTO.class);
+    TextField first_name = new TextField();
+    TextField last_name = new TextField();
+    TextField degree_program = new TextField();
+    DatePicker dob = new DatePicker();
+    TextField registration_number = new TextField();
+
+    Button save = new Button();
 
     public EditStudentProfileView(ProfileControl profileControl) {
 
         H2 title = new H2();
         title.setText(this.getTranslation("view.editStudentProfile.title"));
 
-        TextField firstname = new TextField();
-        firstname.setLabel(this.getTranslation("view.editStudentProfile.firstname.label"));
-        firstname.setRequired(true);
 
-        TextField lastname = new TextField();
-        lastname.setLabel(this.getTranslation("view.editStudentProfile.lastname.label"));
-        lastname.setRequired(true);
+        first_name.setLabel(this.getTranslation("view.editStudentProfile.firstname.label"));
+        first_name.setRequired(true);
 
-        TextField studyProgramme = new TextField();
-        studyProgramme.setLabel(this.getTranslation("view.editStudentProfile.studyProgramme.label"));
 
-        DatePicker dateOfBith = new DatePicker();
-        dateOfBith.setLabel(this.getTranslation("view.editStudentProfile.dateOfBirth.label"));
+        last_name.setLabel(this.getTranslation("view.editStudentProfile.lastname.label"));
+        last_name.setRequired(true);
 
-        TextField matriculationNumber = new TextField();
-        matriculationNumber.setLabel(this.getTranslation("view.editStudentProfile.matriculationNumber.label"));
-        matriculationNumber.setRequired(true);
 
+        degree_program.setLabel(this.getTranslation("view.editStudentProfile.studyProgramme.label"));
+
+
+        dob.setLabel(this.getTranslation("view.editStudentProfile.dateOfBirth.label"));
+
+
+        registration_number.setLabel(this.getTranslation("view.editStudentProfile.matriculationNumber.label"));
+        registration_number.setRequired(true);
+        /*
         EmailField email = new EmailField();
         email.setLabel(this.getTranslation("view.editStudentProfile.email.label"));
         email.setRequiredIndicatorVisible(true);
+
+
 
         TextField telephone = new TextField();
         telephone.setLabel(this.getTranslation("view.editStudentProfile.telephone.label"));
@@ -69,7 +73,9 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
            //TODO
         });
 
-        Button save = new Button();
+         */
+
+
         save.setText(this.getTranslation("view.editStudentProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
@@ -80,13 +86,16 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
 
 
         FormLayout formLayout = new FormLayout();
-        formLayout.add(title, firstname, lastname, studyProgramme, dateOfBith, matriculationNumber, email, telephone, space1, uploadProfilePicture,space2, save);
+        formLayout.add(title, first_name, last_name, degree_program, dob, registration_number, /*email, telephone,*/ space1, /*uploadProfilePicture, */space2, save);
         formLayout.setColspan(title, 2);
-        formLayout.setColspan(studyProgramme, 2);
-        formLayout.setColspan(matriculationNumber, 2);
+        formLayout.setColspan(degree_program, 2);
+        formLayout.setColspan(registration_number, 2);
+        /*
         formLayout.setColspan(email, 2);
         formLayout.setColspan(telephone, 2);
         formLayout.setColspan(uploadProfilePicture, 2);
+
+         */
         formLayout.setColspan(save, 2);
         formLayout.setMaxWidth("700px");
         formLayout.getStyle().set("align-self", "center");
@@ -97,10 +106,11 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
-        /*registration_number.setReadOnly(true);
+        registration_number.setReadOnly(true);
         studentDTOBinder.bindInstanceFields(this);
+        studentDTOBinder.bind(dob,StudentDTO::getDateOfBirth,StudentDTO::setDateOfBirth);
 
-        saveButton.addClickListener(e -> {
+        save.addClickListener(e -> {
            StudentDTO studentData = studentDTOBinder.getBean();
            profileControl.updateProfile(studentData);
 
@@ -109,8 +119,9 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
         User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
         studentDTOBinder.setBean(profileControl.getStudentByUser(currentUser));
 
+
         //add(first_name, last_name, registration_number, /*date_of_birth, degree_program, saveButton);
-        */
+
     }
 
 

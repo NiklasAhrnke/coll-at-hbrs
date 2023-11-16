@@ -4,6 +4,7 @@ import lombok.*;
 import org.hibernate.annotations.Type;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Data
@@ -16,7 +17,7 @@ public class StudentDTO {
     private String firstName;
     private String lastName;
     private String degreeProgram;
-    private Instant dateOfBirth;
+    private LocalDate dateOfBirth;
     private Integer registrationNumber;
     private UserDTO user;
     private CurriculumVitaeDTO curriculumVitae;

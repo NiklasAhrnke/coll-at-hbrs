@@ -7,6 +7,7 @@ import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -31,7 +32,7 @@ public class Student {
     private String degreeProgram;
 
     @Column(nullable = false)
-    private Instant dateOfBirth;
+    private LocalDate dateOfBirth;
 
     @Column(nullable = false, unique = true)
     private Integer registrationNumber;

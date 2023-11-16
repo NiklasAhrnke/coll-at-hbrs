@@ -79,7 +79,7 @@ public class ProfileControl {
             return EnumSet.copyOf(errors);
         }
 
-        Instant dateOfBirth = DateOfBirth.atStartOfDay(ZoneId.systemDefault()).toInstant();
+        LocalDate dateOfBirth = LocalDate.ofInstant(DateOfBirth.atStartOfDay(ZoneId.systemDefault()).toInstant(),ZoneId.systemDefault());
 
         CurriculumVitae curriculumVitae = new CurriculumVitae(null, hash, cV);
         Student student = new Student(null, firstname, lastname, DegreeOrgramm, dateOfBirth, Integer.parseInt(matricalnumber), user, curriculumVitae);

@@ -15,7 +15,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import javax.annotation.security.RolesAllowed;
 
 @Route("editCompanyProfile")
-@RolesAllowed({Roles.COMPANY, Roles.STUDENT})
+@RolesAllowed({Roles.COMPANY})
 public class EditCompanyProfileView extends VerticalLayout {
 
     TextField industry = new TextField("Indurstry");
