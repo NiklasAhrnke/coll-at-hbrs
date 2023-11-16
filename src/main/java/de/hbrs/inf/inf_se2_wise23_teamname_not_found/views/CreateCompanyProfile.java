@@ -8,7 +8,6 @@ import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextArea;
@@ -120,10 +119,6 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
 
     private void navigateToMain() {
         UI.getCurrent().navigate(MainView.class);
-    }
-
-    private void navigateToCreateProfile() {
-        UI.getCurrent().navigate(ChooseProfile.class);
     }
 
     private void navigateToLogin() {
