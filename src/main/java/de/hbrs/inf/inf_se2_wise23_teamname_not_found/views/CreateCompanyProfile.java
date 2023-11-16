@@ -3,11 +3,18 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.EmailField;
+import com.vaadin.flow.component.textfield.TextArea;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.upload.Upload;
+import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExists;
@@ -18,6 +25,7 @@ import javax.annotation.security.RolesAllowed;
 
 @Route("profile/create/company")
 @RolesAllowed({Roles.CREATE_PROFILE})
+@AnonymousAllowed
 public class CreateCompanyProfile extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     @Autowired
@@ -29,7 +37,44 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
     }
 
     public CreateCompanyProfile() {
-        HorizontalLayout horizontalLayout = new HorizontalLayout();
+        H2 title = new H2();
+        title.setText(this.getTranslation("view.createCompanyProfile.title"));
+
+        TextField companyName = new TextField();
+        companyName.setLabel(this.getTranslation("view.createCompanyProfile.companyName.label"));
+
+        TextField industry = new TextField();
+        industry.setLabel(this.getTranslation("view.createCompanyProfile.industry.label"));
+
+        TextArea description = new TextArea();
+        description.setLabel(this.getTranslation("view.createCompanyProfile.description.label"));
+
+        TextField zipcode = new TextField();
+        zipcode.setLabel(this.getTranslation("view.createCompanyProfile.zipcode.label"));
+
+        TextField city = new TextField();
+        city.setLabel(this.getTranslation("view.createCompanyProfile.city.label"));
+
+        TextField street = new TextField();
+        street.setLabel(this.getTranslation("view.createCompanyProfile.street.label"));
+
+        TextField houseNumber = new TextField();
+        houseNumber.setLabel("view.createCompanyProfile.houseNumber.label");
+
+        EmailField email = new EmailField();
+        email.setLabel("view.createCompanyProfile.email.label");
+
+        TextField telephone = new TextField();
+        telephone.setLabel("view.createCompanyProfile.telephone.label");
+
+        MemoryBuffer buffer = new MemoryBuffer();
+        Upload uploadProfilePicture = new Upload(buffer);
+        uploadProfilePicture.setAcceptedFileTypes("image/jpeg", "image/png", "image/gif", "image/svg+xml");
+        uploadProfilePicture.addSucceededListener(event -> {
+            //TODO
+        });
+
+        /*HorizontalLayout horizontalLayout = new HorizontalLayout();
 
         Button submit = new Button();
         submit.setText(this.getTranslation("view.createCompanyProfile.button.submit"));
@@ -49,7 +94,7 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
 
         horizontalLayout.add(submit, cancel);
 
-        this.getContent().add(horizontalLayout);
+        this.getContent().add(horizontalLayout);*/
     }
 
     private User getCurrentUser() {
