@@ -6,6 +6,9 @@ import com.vaadin.flow.theme.Theme;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+import org.springframework.context.annotation.Bean;
+import java.sql.SQLException;
+import org.h2.tools.Server;
 
 @Theme("my-theme")
 @SpringBootApplication
@@ -13,6 +16,12 @@ public class InfSe2Wise23TeamnameNotFoundApplication extends SpringBootServletIn
 
     public static void main(String[] args) {
         SpringApplication.run(InfSe2Wise23TeamnameNotFoundApplication.class, args);
+    }
+
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    public Server inMemoryH2DatabaseaServer() throws SQLException {
+        return Server.createTcpServer(
+                "-tcp", "-tcpAllowOthers", "-tcpPort", "9090");
     }
 
     @Override
