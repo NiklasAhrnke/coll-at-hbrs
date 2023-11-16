@@ -11,8 +11,6 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class StudentDTO {
-    @Getter
-    @Setter
     private UUID studentId;
     private String firstName;
     private String lastName;
@@ -21,4 +19,12 @@ public class StudentDTO {
     private Integer registrationNumber;
     private UserDTO user;
     private CurriculumVitaeDTO curriculumVitae;
+    private UUID userId;
+    private String username;
+    private String password;
+    private String description;
+    private byte[] picture;
+    private Boolean deprecated;
+    private ContactDTO contact;
+    private AddressDTO address;
 }

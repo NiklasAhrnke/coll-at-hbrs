@@ -108,7 +108,7 @@ public class ProfileControl {
         this.companyRepository.save(company);
     }
     public StudentDTO getStudentByUser(User user){
-        return StudentFactory.createStudentDTO(studentRepository.findStudentByUser(user));
+        return StudentFactory.createStudentDTO(studentRepository.findStudentByUser(user), user);
     }
 
     public CompanyDTO getCompanyByUser(User user) {
