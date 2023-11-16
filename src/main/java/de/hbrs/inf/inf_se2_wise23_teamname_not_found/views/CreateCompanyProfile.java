@@ -3,7 +3,9 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
@@ -73,6 +75,15 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         uploadProfilePicture.addSucceededListener(event -> {
             //TODO
         });
+
+        Button save = new Button();
+        save.setText(this.getTranslation("view.editCompanyProfile.save.text"));
+        save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+
+        Label space1 = new Label("");
+        space1.setHeight("1em");
+        Label space2 = new Label("");
+        space2.setHeight("1em");
 
         /*HorizontalLayout horizontalLayout = new HorizontalLayout();
 
