@@ -4,6 +4,7 @@ import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -84,6 +85,17 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         space1.setHeight("1em");
         Label space2 = new Label("");
         space2.setHeight("1em");
+
+        FormLayout formlayout = new FormLayout();
+        formlayout.add(title, companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, uploadProfilePicture, save);
+        formlayout.setColspan(title, 2);
+        formlayout.setColspan(description, 2);
+        formlayout.setColspan(email, 2);
+        formlayout.setColspan(telephone, 2);
+        formlayout.setColspan(uploadProfilePicture, 2);
+        formlayout.setColspan(save, 2);
+        formlayout.setMaxWidth("700px");
+        formlayout.getStyle().set("align-self", "center");
 
         /*HorizontalLayout horizontalLayout = new HorizontalLayout();
 
