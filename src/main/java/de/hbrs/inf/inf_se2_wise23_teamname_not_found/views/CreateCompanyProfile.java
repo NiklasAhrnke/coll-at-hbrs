@@ -7,6 +7,7 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
@@ -62,13 +63,13 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         street.setLabel(this.getTranslation("view.createCompanyProfile.street.label"));
 
         TextField houseNumber = new TextField();
-        houseNumber.setLabel("view.createCompanyProfile.houseNumber.label");
+        houseNumber.setLabel(this.getTranslation("view.createCompanyProfile.houseNumber.label"));
 
         EmailField email = new EmailField();
-        email.setLabel("view.createCompanyProfile.email.label");
+        email.setLabel(this.getTranslation("view.createCompanyProfile.email.label"));
 
         TextField telephone = new TextField();
-        telephone.setLabel("view.createCompanyProfile.telephone.label");
+        telephone.setLabel(this.getTranslation("view.createCompanyProfile.telephone.label"));
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
@@ -78,7 +79,7 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         });
 
         Button save = new Button();
-        save.setText(this.getTranslation("view.editCompanyProfile.save.text"));
+        save.setText(this.getTranslation("view.createCompanyProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
         Label space1 = new Label("");
@@ -87,7 +88,7 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         space2.setHeight("1em");
 
         FormLayout formlayout = new FormLayout();
-        formlayout.add(title, companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, uploadProfilePicture, save);
+        formlayout.add(title, companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, space1, uploadProfilePicture, space2, save);
         formlayout.setColspan(title, 2);
         formlayout.setColspan(description, 2);
         formlayout.setColspan(email, 2);
@@ -96,6 +97,12 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         formlayout.setColspan(save, 2);
         formlayout.setMaxWidth("700px");
         formlayout.getStyle().set("align-self", "center");
+
+        VerticalLayout layout = getContent();
+        layout.add(formlayout);
+        layout.setSizeFull();
+        layout.setAlignItems(FlexComponent.Alignment.CENTER);
+        layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
         /*HorizontalLayout horizontalLayout = new HorizontalLayout();
 

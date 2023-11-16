@@ -17,6 +17,7 @@ import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ProfileCreationError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
@@ -30,6 +31,7 @@ import java.util.Set;
 
 @Route("profile/create/student")
 @RolesAllowed({Roles.CREATE_PROFILE})
+@AnonymousAllowed
 public class CreateStudentProfile extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     @Override
