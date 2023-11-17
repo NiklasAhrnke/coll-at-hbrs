@@ -3,16 +3,10 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Image;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainView;
 import com.vaadin.flow.component.applayout.AppLayout;
-import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.router.HighlightConditions;
-import com.vaadin.flow.router.RouterLink;
-import com.vaadin.flow.server.PWA;
 
 public class MainLayout extends AppLayout {
 
