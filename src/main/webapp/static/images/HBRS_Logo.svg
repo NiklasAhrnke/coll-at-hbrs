@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Ebene_1" x="0px" y="0px" width="44" height="44" viewBox="0 0 44 44" style="enable-background:new 0 0 44 44;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FFFFFF;}
+	.st1{fill:#009EE0;}
+	.st2{fill:none;}
+</style>
+<polygon class="st0" points="0,0 44,0 44,44 0,44 "/>
+<g>
+	<circle class="st1" cx="33.6" cy="22" r="8.3"/>
+	<path class="st1" d="M10.4,13.7c-4.6,0-8.3,3.7-8.3,8.3s3.7,8.3,8.3,8.3c4.6,0,8.3-3.7,8.3-8.3C18.7,17.4,15,13.7,10.4,13.7z    M10.5,26.9c-2.7,0-4.9-2.2-4.9-4.9s2.2-4.9,4.9-4.9c2.7,0,4.9,2.2,4.9,4.9C15.4,24.7,13.2,26.9,10.5,26.9z"/>
+	<circle class="st2" cx="10.5" cy="22" r="4.9"/>
+</g>
+</svg>
