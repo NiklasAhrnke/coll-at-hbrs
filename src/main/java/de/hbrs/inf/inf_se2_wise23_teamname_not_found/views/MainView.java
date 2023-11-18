@@ -20,7 +20,6 @@ import javax.annotation.security.RolesAllowed;
 
 @Route(value = "", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY,Roles.STUDENT})
-@AnonymousAllowed
 public class MainView extends Composite<VerticalLayout> implements HasDynamicTitle {
     public MainView() {
 
