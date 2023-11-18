@@ -13,7 +13,6 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
-import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 
 import javax.annotation.security.RolesAllowed;
@@ -24,17 +23,17 @@ public class MainView extends Composite<VerticalLayout> implements HasDynamicTit
     public MainView() {
 
         TextField searchInput = new TextField();
-        searchInput.setPrefixComponent(new Div(new Text("Was")));
+        searchInput.setPrefixComponent(new Div(new Text(this.getTranslation("view.main.search.input.prefix"))));
         searchInput.setSuffixComponent(VaadinIcon.SEARCH.create());
         searchInput.setWidth("20%");
 
         TextField locationInput = new TextField();
-        locationInput.setPrefixComponent(new Div(new Text("Wo")));
+        locationInput.setPrefixComponent(new Div(new Text(this.getTranslation("view.main.location.input.prefix"))));
         locationInput.setSuffixComponent(VaadinIcon.MAP_MARKER.create());
         locationInput.setWidth("20%");
 
         Button searchButton = new Button();
-        searchButton.setText("Suchen");
+        searchButton.setText(this.getTranslation("view.main.search.button.text"));
         searchButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         searchButton.setWidth("10%");
         searchButton.addClickListener(event -> {
