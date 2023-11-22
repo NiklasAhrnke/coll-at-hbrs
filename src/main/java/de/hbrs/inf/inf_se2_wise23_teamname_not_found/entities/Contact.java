@@ -24,5 +24,5 @@ public class Contact {
     private String email;
 
     @Column(length = 32)
-    private String phoneNumber;
+    private String phone_number;
 }

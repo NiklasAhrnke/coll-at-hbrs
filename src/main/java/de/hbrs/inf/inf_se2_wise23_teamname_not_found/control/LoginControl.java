@@ -65,6 +65,7 @@ public class LoginControl {
             if(isStudent){
                 this.grantRoles(username, password, Roles.STUDENT);
                 UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
+                System.out.println("is student");
             } else {
                 this.grantRoles(username, password, Roles.COMPANY);
                 UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);

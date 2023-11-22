@@ -4,10 +4,13 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class ContactDTO {
+    private UUID contactID;
     private String email;
-    private String phoneNumber;
+    private String phone_number;
 }

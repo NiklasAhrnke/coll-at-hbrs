@@ -3,13 +3,12 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExists;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.CurriculumVitae;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.CompanyFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ContactFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ContactRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
@@ -39,6 +38,7 @@ public class ProfileControl {
     private final UserRepository userRepository;
     private final StudentRepository studentRepository;
     private final CompanyRepository companyRepository;
+    private final ContactRepository contactRepository;
 
     public Set<ProfileCreationError> createStudentProfile(User user, String firstname, String lastname, String DegreeOrgramm, LocalDate DateOfBirth, String matricalnumber, byte[] picture, byte[] cV) throws ProfileAlreadyExists {
         Set<ProfileCreationError> errors = new HashSet<>();
@@ -117,7 +117,10 @@ public class ProfileControl {
 
     public void updateProfile(StudentDTO studentDTO) {
         Student student = StudentFactory.createStudent(studentDTO);
+        Contact contact = ContactFactory.createContact(studentDTO);
         studentRepository.save(student);
+        contactRepository.save(contact);
+
     }
 
     public void updateProfile(CompanyDTO companyDTO){

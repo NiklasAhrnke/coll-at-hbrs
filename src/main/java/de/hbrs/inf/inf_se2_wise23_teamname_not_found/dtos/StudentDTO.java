@@ -27,4 +27,6 @@ public class StudentDTO {
     private Boolean deprecated;
     private ContactDTO contact;
     private AddressDTO address;
+    private String phone_number;
+    private String email;
 }
