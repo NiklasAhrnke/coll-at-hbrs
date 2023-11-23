@@ -12,4 +12,11 @@ public class AdvertisementCategoryFactory {
 
         return advertisementCategory;
     }
+
+    public static AdvertisementCategoryDTO createAdvertisementCategoryDTO (AdvertisementCategory advertisementCategory){
+        AdvertisementCategoryDTO advertisementCategoryDTO = new AdvertisementCategoryDTO();
+        advertisementCategoryDTO.setName(advertisementCategory.getName());
+
+        return advertisementCategoryDTO;
+    }
 }
