@@ -15,7 +15,6 @@ import java.util.UUID;
 public class Contact {
 
     @Id
-    @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
     private UUID contactId;
