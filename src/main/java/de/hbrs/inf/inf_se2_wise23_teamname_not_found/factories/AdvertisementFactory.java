@@ -25,4 +25,24 @@ public class AdvertisementFactory {
 
         return advertisement;
     }
+
+    public static AdvertisementDTO createAdvertisementDTO(Advertisement advertisement){
+        AdvertisementDTO advertisementDTO = new AdvertisementDTO();
+        advertisementDTO.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategoryDTO(advertisement.getAdvertisementCategory()));
+        advertisementDTO.setAddress(AddressFactory.createAddressDTO(advertisement.getAddress()));
+        advertisementDTO.setBenefits(advertisement.getBenefits());
+        advertisementDTO.setCompany(CompanyFactory.createCompanyDTO(advertisement.getCompany()));
+        advertisementDTO.setContact(ContactFactory.createContactDTO(advertisement.getContact()));
+        advertisementDTO.setCreationDate(advertisement.getCreationDate());
+        advertisementDTO.setEmploymentType(EmploymentTypeFactory.createEmploymentTypeDTO(advertisement.getEmploymentType()));
+        advertisementDTO.setMaxSalary(advertisement.getMaxSalary());
+        advertisementDTO.setMinSalary(advertisement.getMinSalary());
+        advertisementDTO.setQualifications(advertisement.getQualifications());
+        advertisementDTO.setStartOffDate(advertisement.getStartOffDate());
+        advertisementDTO.setTitle(advertisement.getTitle());
+        advertisementDTO.setWorkDescription(advertisement.getWorkDescription());
+        advertisementDTO.setWorkHours(advertisement.getWorkHours());
+
+        return advertisementDTO;
+    }
 }
