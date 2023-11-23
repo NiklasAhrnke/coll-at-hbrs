@@ -1,43 +1,58 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Address;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Contact;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 public class CompanyFactory {
     public static Company createCompany(CompanyDTO companyDTO) {
-        Company company = new Company();
-        company.setCompanyId(companyDTO.getCompanyID());
-        company.setName(companyDTO.getName());
-        company.setIndustry(companyDTO.getIndustry());
-        company.setSocialMediaLinkedIn(companyDTO.getSocialMediaLinkedIn());
-        company.setSocialMediaXing(companyDTO.getSocialMediaXing());
-        company.setSocialMediaX(companyDTO.getSocialMediaX());
-        company.setSocialMediaInstagram(companyDTO.getSocialMediaInstagram());
-        company.setSocialMediaFacebook(companyDTO.getSocialMediaFacebook());
-        company.setSocialMediaTikTok(companyDTO.getSocialMediaTikTok());
-        company.setRating(companyDTO.getRating());
-        company.setRatingNumber(companyDTO.getRatingNumber());
-        company.setUser(UserFactory.createUser(companyDTO.getUser()));
-        return company;
+        return new Company(
+                companyDTO.getCompanyID(),
+                companyDTO.getName(),
+                companyDTO.getIndustry(),
+                companyDTO.getSocialMediaLinkedIn(),
+                companyDTO.getSocialMediaXing(),
+                companyDTO.getSocialMediaX(),
+                companyDTO.getSocialMediaInstagram(),
+                companyDTO.getSocialMediaFacebook(),
+                companyDTO.getSocialMediaTikTok(),
+                companyDTO.getRating(),
+                companyDTO.getRatingNumber(),
+                UserFactory.createUser(companyDTO)
+        );
     }
 
-    public static CompanyDTO createCompanyDTO(Company company) {
-        CompanyDTO companyDTO = new CompanyDTO();
-        companyDTO.setCompanyID(company.getCompanyId());
-        companyDTO.setName(company.getName());
-        companyDTO.setIndustry(company.getIndustry());
-        companyDTO.setSocialMediaLinkedIn(company.getSocialMediaLinkedIn());
-        companyDTO.setSocialMediaX(company.getSocialMediaX());
-        companyDTO.setSocialMediaInstagram(company.getSocialMediaInstagram());
-        companyDTO.setSocialMediaFacebook(company.getSocialMediaFacebook());
-        companyDTO.setSocialMediaTikTok(company.getSocialMediaTikTok());
-        companyDTO.setRating(company.getRating());
-        companyDTO.setRatingNumber(company.getRatingNumber());
-        companyDTO.setSocialMediaXing(company.getSocialMediaXing());
-        companyDTO.setUser(UserFactory.createUserDTO(company.getUser()));
-
-        return companyDTO;
+    public static CompanyDTO createCompanyDTO(Company company, User user, Contact contact, Address address) {
+        return new CompanyDTO(
+                company.getCompanyId(),
+                company.getName(),
+                company.getIndustry(),
+                company.getSocialMediaLinkedIn(),
+                company.getSocialMediaXing(),
+                company.getSocialMediaX(),
+                company.getSocialMediaInstagram(),
+                company.getSocialMediaFacebook(),
+                company.getSocialMediaTikTok(),
+                company.getRating(),
+                company.getRatingNumber(),
+                user.getUserId(),
+                user.getUsername(),
+                user.getPassword(),
+                user.getDescription(),
+                user.getPicture(),
+                user.getDeprecated(),
+                contact.getContactId(),
+                contact.getEmail(),
+                contact.getPhone_number(),
+                address.getAddressId(),
+                address.getStreet(),
+                address.getHouseNumber(),
+                address.getPostalCode(),
+                address.getTown()
+        );
     }
 }

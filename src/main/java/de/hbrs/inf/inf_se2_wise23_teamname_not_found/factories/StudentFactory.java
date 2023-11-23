@@ -1,43 +1,49 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 public class StudentFactory {
     public static Student createStudent(StudentDTO studentDTO) {
-        Student student = new Student();
-        student.setStudentId(studentDTO.getStudentId());
-        student.setFirstName(studentDTO.getFirstName());
-        student.setLastName(studentDTO.getLastName());
-        student.setDegreeProgram(studentDTO.getDegreeProgram());
-        student.setDateOfBirth(studentDTO.getDateOfBirth());
-        student.setRegistrationNumber(studentDTO.getRegistrationNumber());
-        student.setUser(UserFactory.createUser(studentDTO.getUser()));
-        student.setCurriculumVitae(CurriculumVitaeFactory.createCurriculumVitae(studentDTO.getCurriculumVitae()));
-
-        return student;
+        return new Student(
+                studentDTO.getStudentId(),
+                studentDTO.getFirstName(),
+                studentDTO.getLastName(),
+                studentDTO.getDegreeProgram(),
+                studentDTO.getDateOfBirth(),
+                studentDTO.getRegistrationNumber(),
+                UserFactory.createUser(studentDTO),
+                CurriculumVitaeFactory.createCurriculumVitae(studentDTO)
+        );
     }
-    public static StudentDTO createStudentDTO(Student student, User user){
-        StudentDTO studentDTO = new StudentDTO();
-        studentDTO.setStudentId(student.getStudentId());
-        studentDTO.setFirstName(student.getFirstName());
-        studentDTO.setLastName(student.getLastName());
-        studentDTO.setDegreeProgram(student.getDegreeProgram());
-        studentDTO.setDateOfBirth(student.getDateOfBirth());
-        studentDTO.setRegistrationNumber(student.getRegistrationNumber());
-        studentDTO.setUser(UserFactory.createUserDTO(student.getUser()));
-        studentDTO.setCurriculumVitae(CurriculumVitaeFactory.createCurriculumVitaeDTO(student.getCurriculumVitae()));
-        studentDTO.setUserId(user.getUserId());
-        studentDTO.setUsername(user.getUsername());
-        studentDTO.setPassword(user.getPassword());
-        studentDTO.setDescription(user.getDescription());
-        studentDTO.setPicture(user.getPicture());
-        studentDTO.setDeprecated(user.getDeprecated());
-        studentDTO.setContact(ContactFactory.createContactDTO(user.getContact()));
-        studentDTO.setAddress(AddressFactory.createAddressDTO(user.getAddress()));
-        return studentDTO;
+
+    public static StudentDTO createStudentDTO(Student student, User user, Contact contact, Address address, CurriculumVitae curriculumVitae) {
+        return new StudentDTO(
+                student.getStudentId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getDegreeProgram(),
+                student.getDateOfBirth(),
+                student.getRegistrationNumber(),
+                user.getUserId(),
+                user.getUsername(),
+                user.getPassword(),
+                user.getDescription(),
+                user.getPicture(),
+                user.getDeprecated(),
+                contact.getContactId(),
+                contact.getEmail(),
+                contact.getPhone_number(),
+                address.getAddressId(),
+                address.getStreet(),
+                address.getHouseNumber(),
+                address.getPostalCode(),
+                address.getTown(),
+                curriculumVitae.getCurriculumVitaeId(),
+                curriculumVitae.getHash(),
+                curriculumVitae.getCurriculumVitaeData()
+        );
     }
 }

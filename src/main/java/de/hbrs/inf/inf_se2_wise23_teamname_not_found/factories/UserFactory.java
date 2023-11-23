@@ -1,34 +1,35 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.UserDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 public class UserFactory {
-    public static User createUser(UserDTO userDTO) {
-        User user = new User();
-        user.setUserId(userDTO.getUserId());
-        user.setUsername(userDTO.getUsername());
-        user.setPassword(userDTO.getPassword());
-        user.setDescription(userDTO.getDescription());
-        user.setPicture(userDTO.getPicture());
-        user.setDeprecated(userDTO.getDeprecated());
-        user.setContact(ContactFactory.createContact(userDTO.getContact()));
-        user.setAddress(AddressFactory.createAddress(userDTO.getAddress()));
-
-        return user;
+    public static User createUser(CompanyDTO companyDTO) {
+        return new User(
+                companyDTO.getUserId(),
+                companyDTO.getUsername(),
+                companyDTO.getPassword(),
+                companyDTO.getDescription(),
+                companyDTO.getPicture(),
+                companyDTO.getDeprecated(),
+                ContactFactory.createContact(companyDTO),
+                AddressFactory.createAddress(companyDTO)
+        );
     }
-    public static UserDTO createUserDTO(User user){
-        UserDTO userDTO = new UserDTO();
-        userDTO.setUserId(user.getUserId());
-        userDTO.setUsername(user.getUsername());
-        userDTO.setPassword(user.getPassword());
-        userDTO.setDescription(user.getDescription());
-        userDTO.setPicture(user.getPicture());
-        userDTO.setDeprecated(user.getDeprecated());
-        userDTO.setContact(ContactFactory.createContactDTO(user.getContact()));
-        userDTO.setAddress(AddressFactory.createAddressDTO(user.getAddress()));
-        return userDTO;
+
+    public static User createUser(StudentDTO studentDTO) {
+        return new User(
+                studentDTO.getUserId(),
+                studentDTO.getUsername(),
+                studentDTO.getPassword(),
+                studentDTO.getDescription(),
+                studentDTO.getPicture(),
+                studentDTO.getDeprecated(),
+                ContactFactory.createContact(studentDTO),
+                AddressFactory.createAddress(studentDTO)
+        );
     }
 }
