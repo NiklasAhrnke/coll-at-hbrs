@@ -12,4 +12,11 @@ public class EmploymentTypeFactory {
 
         return employmentType;
     }
+
+    public static EmploymentTypeDTO createEmploymentTypeDTO(EmploymentType employmentType){
+        EmploymentTypeDTO employmentTypeDTO = new EmploymentTypeDTO();
+        employmentTypeDTO.setName(employmentType.getName());
+
+        return employmentTypeDTO;
+    }
 }
