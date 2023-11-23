@@ -104,12 +104,12 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
-        registration_number.setReadOnly(true);
+        /*registration_number.setReadOnly(true);
         studentDTOBinder.bindInstanceFields(this);
         studentDTOBinder.bind(dob,StudentDTO::getDateOfBirth, StudentDTO::setDateOfBirth);
         studentDTOBinder.bind(email, (studentDTO) -> {return studentDTO.getUser().getContact().getEmail();}, StudentDTO::setEmail);
         studentDTOBinder.bind(phone_number, (studentDTO) -> {return studentDTO.getUser().getContact().getPhone_number();}, StudentDTO::setPhone_number);
-
+*/
         save.addClickListener(e -> {
            StudentDTO studentData = studentDTOBinder.getBean();
            profileControl.updateProfile(studentData);
