@@ -25,7 +25,7 @@ public class SearchControl {
 
         // finde alle passenden Anzeigen
         advertisementDTOs = new ArrayList<AdvertisementDTO>();
-        advertisementEntities = advertisementRepository.findByWorkDescriptionOrTitleContaining(searchTerm);
+        advertisementEntities = advertisementRepository.findByWorkDescriptionContainingIgnoreCaseOrTitleContainingIgnoreCase(searchTerm, searchTerm);
 
         // wandel alle gefundenen Anzeigen in DTOs um
         if(advertisementEntities.size() != 0) {
