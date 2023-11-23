@@ -2,16 +2,16 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import com.vaadin.flow.component.UI;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.LoginState;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.CompanyFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserNotFoundException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserHasTwoProfilesException;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import lombok.AllArgsConstructor;
@@ -30,56 +30,47 @@ import java.util.Collections;
 @AllArgsConstructor
 public class LoginControl {
 
-    private UserRepository repository;
+    private UserRepository userRepository;
     private CompanyRepository companyRepository;
     private StudentRepository studentRepository;
+    private ContactRepository contactRepository;
+    private AddressRepository addressRepository;
+    private CurriculumVitaeRepository curriculumVitaeRepository;
     private PasswordEncoder passwordEncoder;
 
-    public LoginState authenticate(String username, String password) throws DatabaseUserNotFound, PasswordDoesNotMatch, UserDeprecatedException, UserHasTwoProfilesException {
-        if(!this.repository.existsByUsername(username)) {
-            throw new DatabaseUserNotFound();
+    public boolean authenticate(String username, String password) throws UserNotFoundException, PasswordDoesNotMatchException, UserDeprecatedException {
+        if(!userRepository.existsByUsername(username)) {
+            throw new UserNotFoundException();
         }
 
-        User user = this.getUserWithJPA(username);
+        User user = userRepository.findUserByUsername(username);
 
         if(!this.passwordEncoder.matches(password, user.getPassword())) {
-            throw new PasswordDoesNotMatch();
+            throw new PasswordDoesNotMatchException();
         }
 
         if(user.getDeprecated()) {
             throw new UserDeprecatedException();
         }
 
-        boolean isStudent = this.studentRepository.existsByUserUserId(user.getUserId());
-        boolean isCompany = this.companyRepository.existsByUserUserId(user.getUserId());
-
-        //Check if has Profile | If not send to Profile creation View
-        if(isCompany && isStudent) {
-            //User has two Profiles WHAT???
-            throw new UserHasTwoProfilesException();
+        Contact contact = contactRepository.findContactByContactId(user.getContact().getContactId());
+        Address address = addressRepository.findAddressByAddressId(user.getAddress().getAddressId());
+        if(this.studentRepository.existsByUserUserId(user.getUserId())) {
+            Student student = studentRepository.findStudentByUser_UserId(user.getUserId());
+            CurriculumVitae curriculumVitae = curriculumVitaeRepository.findCurriculumVitaeByCurriculumVitaeId(student.getCurriculumVitae().getCurriculumVitaeId());
+            StudentDTO studentDTO = StudentFactory.createStudentDTO(student, user, contact, address, curriculumVitae);
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
+            this.grantRoles(username, password, Roles.STUDENT);
+        } else {
+            Company company = companyRepository.findCompanyByUser(user);
+            CompanyDTO companyDTO = CompanyFactory.createCompanyDTO(company, user, contact, address);
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
+            this.grantRoles(username, password, Roles.COMPANY);
         }
 
-        UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, user);
-        if(isStudent || isCompany) {
-            if(isStudent){
-                this.grantRoles(username, password, Roles.STUDENT);
-                UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
-            } else {
-                this.grantRoles(username, password, Roles.COMPANY);
-                UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
-            }
-            return LoginState.LOGIN_SUCCESS;
-        }
-
-        this.grantRoles(username, password, Roles.CREATE_PROFILE);
-
-        return LoginState.PROFILE_CREATE;
-    }
-
-    private User getUserWithJPA(String username) throws DatabaseUserNotFound {
-        User user = this.repository.findUserByUsername(username);
-        if(user == null) throw new DatabaseUserNotFound();
-        return user;
+        return true;
     }
 
     private void grantRoles(String username, String password, String role) {
