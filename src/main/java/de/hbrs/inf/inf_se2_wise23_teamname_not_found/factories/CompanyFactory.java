@@ -20,7 +20,6 @@ public class CompanyFactory {
         company.setRating(companyDTO.getRating());
         company.setRatingNumber(companyDTO.getRatingNumber());
         company.setUser(UserFactory.createUser(companyDTO.getUser()));
-        System.out.println("Rating: " + company.getRating() + " " + company.getRatingNumber());
         return company;
     }
 

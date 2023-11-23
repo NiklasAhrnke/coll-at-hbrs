@@ -43,7 +43,6 @@ public class EditCompanyProfileView extends VerticalLayout {
            if(companydata.getRatingNumber() == null){
                companydata.setRatingNumber(0);
            }
-           System.out.println(companydata.getRating() + " " + companydata.getRatingNumber());
            profileControl.updateProfile(companydata);
         });
 
