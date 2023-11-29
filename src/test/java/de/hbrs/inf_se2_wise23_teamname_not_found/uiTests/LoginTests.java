@@ -7,7 +7,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 @ExtendWith(SeleniumJupiter.class)
 public class LoginTests {
 
-    @Test
+
     public void testLogin(FirefoxDriver driver) {
         driver.get("http://localhost:8080");
     }

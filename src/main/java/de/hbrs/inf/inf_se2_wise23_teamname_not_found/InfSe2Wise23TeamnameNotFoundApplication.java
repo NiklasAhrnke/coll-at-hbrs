@@ -9,6 +9,9 @@ import org.springframework.boot.web.servlet.support.SpringBootServletInitializer
 import org.springframework.context.annotation.Bean;
 import java.sql.SQLException;
 import org.h2.tools.Server;
+import org.springframework.context.annotation.Profile;
+
+import javax.print.attribute.standard.Severity;
 
 @Theme("my-theme")
 @SpringBootApplication
@@ -18,6 +21,7 @@ public class InfSe2Wise23TeamnameNotFoundApplication extends SpringBootServletIn
         SpringApplication.run(InfSe2Wise23TeamnameNotFoundApplication.class, args);
     }
 
+    @Profile("local")
     @Bean(initMethod = "start", destroyMethod = "stop")
     public Server inMemoryH2DatabaseaServer() throws SQLException {
         return Server.createTcpServer(

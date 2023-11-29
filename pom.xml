@@ -171,6 +171,11 @@
             <version>5.3.1</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>au.com.dius</groupId>
+            <artifactId>pact-jvm-provider-junit5-spring</artifactId>
+            <version>4.0.10</version>
+        </dependency>
 
     </dependencies>
 
@@ -263,6 +268,7 @@
                 <configuration>
                     <includes>
                         <include>**/uiTests/**/*</include>
+                        <include>**/it/**/*</include>
                     </includes>
                     <argLine>-Dspring.profiles.active=local</argLine>
                 </configuration>
