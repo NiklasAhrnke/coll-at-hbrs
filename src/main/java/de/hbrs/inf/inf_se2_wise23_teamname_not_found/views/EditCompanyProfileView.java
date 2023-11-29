@@ -46,8 +46,8 @@ public class EditCompanyProfileView extends VerticalLayout {
            profileControl.updateProfile(companydata);
         });
 
-        User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-        companyDTOBinder.setBean(profileControl.getCompanyByUser(currentUser));
+        CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+        companyDTOBinder.setBean(currentUser);
         companyDTOBinder.bindInstanceFields(this);
         add(name, industry, rating, ratingNumber, socialMediaFacebook, social_media_instagram, socialMediaX, socialMediaXing, socialMediaLinkedIn, socialMediaTikTok, saveButton);
     }

@@ -11,7 +11,10 @@ import com.vaadin.flow.data.binder.Binder;
 
 import com.vaadin.flow.router.Route;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.AdvertisementControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.AdvertisementCategory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.EmploymentType;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementCategoryRepository;
@@ -19,7 +22,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 
 
 import javax.annotation.security.RolesAllowed;
-
+import java.util.LinkedList;
 
 
 @Route("CreateAdvertisement")
@@ -34,14 +37,14 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> {
     DatePicker start_off_date = new DatePicker("Starting Date");
     TextField work_description = new TextField("Work Description");
     TextField work_hours = new TextField("Work Hours");
-    ComboBox<AdvertisementCategory> advertisement_category_id = new ComboBox<>("Category");
-    ComboBox<EmploymentType> employment_type = new ComboBox<>("Job Type");
+    ComboBox<String> advertisement_category_id = new ComboBox<>("Category");
+    ComboBox<String> employment_type = new ComboBox<>("Job Type");
 
 
-    private final Binder<ApplicationDTO> applicationDTOBinder = new Binder<>(ApplicationDTO.class);
+    private final Binder<AdvertisementDTO> applicationDTOBinder = new Binder<>(AdvertisementDTO.class);
 
     private AdvertisementCategoryRepository advertisementCategoryRepository;
-    public CreateAdvertisementView() {
+    public CreateAdvertisementView(AdvertisementControl advertisementControl) {
 
 
         benefits.setRequired(true);
@@ -56,11 +59,18 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> {
         work_hours.setRequired(true);
         advertisement_category_id.setRequired(true);
         employment_type.setRequired(true);
+        advertisement_category_id.setItems(advertisementControl.getNameList());
+        employment_type.setItems(advertisementControl.getEmployment());
 
-        advertisement_category_id.setItems(advertisementCategoryRepository.findAll());
-        advertisement_category_id.setItemLabelGenerator(AdvertisementCategory::getName);
+        //advertisement_category_id.setItemLabelGenerator();
 
         Button save = new Button("Save");
+
+        save.addClickListener(e -> {
+            AdvertisementDTO applicationData = applicationDTOBinder.getBean();
+            advertisementControl.createAdvertisement(applicationData);
+
+        });
 
         VerticalLayout layout = getContent();
         layout.add(title,work_description,employment_type,advertisement_category_id,qualifications,benefits,min_salary,max_salary,work_hours,start_off_date);

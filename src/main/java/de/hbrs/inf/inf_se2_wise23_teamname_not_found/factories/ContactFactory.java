@@ -8,29 +8,18 @@ import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 public class ContactFactory {
-    public static Contact createContact(CompanyDTO companyDTO) {
-        return new Contact(
-                companyDTO.getContactId(),
-                companyDTO.getEmail(),
-                companyDTO.getPhone_number()
-        );
-    }
-
-    public static Contact createContact(StudentDTO studentDTO) {
-        return new Contact(
-                studentDTO.getContactId(),
-                studentDTO.getEmail(),
-                studentDTO.getPhone_number()
-        );
-    }
-
-
-
-
-
     public static Contact createContact(ContactDTO contactDTO) {
         Contact contact = new Contact();
         contact.setContactId(contactDTO.getContactID());
+        contact.setEmail(contactDTO.getEmail());
+        contact.setPhone_number(contactDTO.getPhone_number());
+
+        return contact;
+    }
+
+    public static Contact createContact(StudentDTO contactDTO) {
+        Contact contact = new Contact();
+        contact.setContactId(contactDTO.getContactId());
         contact.setEmail(contactDTO.getEmail());
         contact.setPhone_number(contactDTO.getPhone_number());
 
@@ -43,5 +32,13 @@ public class ContactFactory {
         contactDTO.setEmail(contact.getEmail());
         contactDTO.setPhone_number(contact.getPhone_number());
         return contactDTO;
+    }
+
+    public static Contact createContact(CompanyDTO companyDTO) {
+        Contact contact = new Contact();
+        contact.setContactId(companyDTO.getContactId());
+        contact.setEmail(companyDTO.getEmail());
+        contact.setPhone_number(companyDTO.getPhone_number());
+        return contact;
     }
 }

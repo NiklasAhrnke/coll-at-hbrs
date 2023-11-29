@@ -26,6 +26,8 @@ public class AdvertisementFactory {
         return advertisement;
     }
 
+
+
     public static AdvertisementDTO createAdvertisementDTO(Advertisement advertisement){
         AdvertisementDTO advertisementDTO = new AdvertisementDTO();
         advertisementDTO.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategoryDTO(advertisement.getAdvertisementCategory()));
