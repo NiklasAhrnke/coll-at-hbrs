@@ -62,8 +62,8 @@ public class SearchControl {
         List<AdvertisementDTO> locationResults;
 
         // komplett leere Suche abfangen
-        if((searchTerm == null | searchTerm == "")
-            & (location == null | location == "")){
+        if((searchTerm == null | searchTerm.equals(""))
+            & (location == null | location.equals(""))){
             throw new EmptySearchException();
         }
 
