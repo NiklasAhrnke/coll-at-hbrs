@@ -26,11 +26,6 @@ public class SearchControlTests {
     @InjectMocks
     private SearchControl searchControl;
 
-    @BeforeEach
-    void setup() {
-        SearchControl searchControl = new SearchControl();
-    }
-
     @DisplayName("searchResults throws EmptySearchException when searchTerm is null or empty")
     @Test
     void testSearchResultsThrowException() {
