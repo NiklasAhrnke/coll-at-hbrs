@@ -1,5 +1,6 @@
 package de.hbrs.inf_se2_wise23_teamname_not_found.uiTests;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.InfSe2Wise23TeamnameNotFoundApplication;
 import io.github.bonigarcia.seljup.SeleniumJupiter;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -9,13 +10,22 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.time.Duration;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+
 @ExtendWith(SeleniumJupiter.class)
+@ActiveProfiles("local")
+@SpringBootTest(
+        classes = InfSe2Wise23TeamnameNotFoundApplication.class,
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
+)
 public class RegisterAndLoginTests {
     protected final String username = "testStudent" + new Random().nextInt(Integer.MAX_VALUE);
     protected final String password = "test"+ new Random().nextInt(Integer.MAX_VALUE) + "!";
@@ -26,11 +36,14 @@ public class RegisterAndLoginTests {
         this.driver = driver;
     }
 
+    @Value("${local.server.port}")
+    private Integer port;
 
     @Test
     @Order(1)
     public void testRegisterAndLoginStudent() {
-        driver.get("http://localhost:8080/register");
+        String host = "http://localhost:" + port;
+        driver.get(host+"/register");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         // wait until register form is loaded
@@ -87,6 +100,6 @@ public class RegisterAndLoginTests {
         // wait until login is completed
         wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-vertical-layout/vaadin-horizontal-layout[2]/vaadin-vertical-layout[1]")));
 
-        assertEquals("http://localhost:8080/profile/create", driver.getCurrentUrl());
+        assertEquals(host + "/profile/create", driver.getCurrentUrl());
     }
 }
