@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.UUID;
 
 public interface EmploymentTypeRepository extends JpaRepository<EmploymentType, UUID> {
-    EmploymentTypeDTO findEmploymentTypeByName(String name);
+    EmploymentType findEmploymentTypeByName(String name);
 }
