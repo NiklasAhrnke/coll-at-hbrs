@@ -15,11 +15,10 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.RegistrationError;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import java.util.Set;
 
 @Route("register")
 @AnonymousAllowed
@@ -38,10 +37,10 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         H2 title = new H2();
         title.setText(this.getTranslation("view.register.title"));
 
-        RadioButtonGroup<String> accounttype = new RadioButtonGroup<>();
-        accounttype.setLabel(this.getTranslation("view.register.accounttype.label"));
-        accounttype.setItems(this.getTranslation("view.register.accounttype.student"), this.getTranslation("view.register.accounttype.company"));
-        accounttype.setRequiredIndicatorVisible(true);
+        RadioButtonGroup<String> accountType = new RadioButtonGroup<>();
+        accountType.setLabel(this.getTranslation("view.register.accounttype.label"));
+        accountType.setItems(this.getTranslation("view.register.accounttype.student"), this.getTranslation("view.register.accounttype.company"));
+        accountType.setRequiredIndicatorVisible(true);
 
         TextField username = new TextField();
         username.setLabel(this.getTranslation("view.register.username.label"));
@@ -63,45 +62,35 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         register.setText(this.getTranslation("view.register.register.text"));
         register.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         register.addClickListener(event -> {
-                    Set<RegistrationError> errors = this.registrationControl.registerUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.password.pattern.regexp"));
-
-                    for (RegistrationError error : errors) {
-
-                        switch (error) {
-
-                            case NAME_ALREADY_EXISTS ->
-                            {
-                                username.setErrorMessage(this.getTranslation("view.register.username.userAlreadyExists"));
-                                username.setInvalid(true);
-                            }
-
-                            case PASSWORD_DOES_NOT_MATCH_REGEX ->
-                            {
-                                password.setErrorMessage(this.getTranslation("view.register.password.errorMessage"));
-                                password.setInvalid(true);
-                            }
-
-                            case PASSWORD_DOES_NOT_MATCH ->
-                            {
-                                confirmPassword.setErrorMessage(this.getTranslation("view.register.confirmPassword.passwordDoesNotMatch"));
-                                confirmPassword.setInvalid(true);
-                            }
+                    try {
+                        ProvisionalUserDTO provisionalUserDTO = this.registrationControl.registerProvisionalUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.password.pattern.regexp"));
+                        UI.getCurrent().getSession().setAttribute("provisionalUserDTO", provisionalUserDTO);
+                        if(accountType.getValue().equals(this.getTranslation("view.register.accounttype.student"))) {
+                            this.navigateToStudentProfile();
+                        } else {
+                            this.navigateToCreateCompanyProfile();
                         }
+                    } catch (UserAlreadyExistsException userAlreadyExistsException) {
+                        username.setErrorMessage(this.getTranslation("view.register.exception.text.userAlreadyExists"));
+                        username.setInvalid(true);
+                    } catch(PasswordDoesNotMatchRegexException passwordDoesNotMatchRegexException) {
+                        password.setErrorMessage(this.getTranslation("view.register.exception.text.passwordDoesNotMatchRegex"));
+                        password.setInvalid(true);
+                    } catch(PasswordDoesNotEqualConfirmException passwordDoesNotEqualConfirmException) {
+                        confirmPassword.setErrorMessage(this.getTranslation("view.register.exception.text.passwordDoesNotEqualConfirm"));
+                        confirmPassword.setInvalid(true);
+                    } catch(Exception e) {
+                        username.setErrorMessage(this.getTranslation("view.register.exception.text.default"));
                     }
-
-                    if (errors.isEmpty()) {
-                        this.navigateToMain();
-                    }
-                }
-        );
+        });
 
         Label space = new Label("");
         space.setHeight("1em");
 
         FormLayout formLayout = new FormLayout();
-        formLayout.add(title, accounttype, username, password, confirmPassword,space, register);
+        formLayout.add(title, accountType, username, password, confirmPassword,space, register);
         formLayout.setColspan(title, 2);
-        formLayout.setColspan(accounttype, 2);
+        formLayout.setColspan(accountType, 2);
         formLayout.setColspan(username, 2);
         formLayout.setColspan(register, 2);
         formLayout.setMaxWidth("700px");
@@ -113,25 +102,21 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
-
-
-        /*this.setId("registrationView");
-
         Button cancel = new Button();
-        cancel.setText("Cancel");
+        cancel.setText(this.getTranslation("view.register.cancel"));
         cancel.addClickListener(event -> this.navigateToLogin());
-
-        horizontalLayout.add(cancel, submit);
-
-        FormLayout formLayout = new FormLayout();
-        formLayout.add(username, password, confirmPassword, horizontalLayout); */
+        layout.add(cancel);
     }
 
-    private void navigateToMain() {
-        UI.getCurrent().navigate(MainView.class);
+    private void navigateToStudentProfile() {
+        UI.getCurrent().navigate(CreateStudentProfileView.class);
     }
 
-    /*private void navigateToLogin() {
+    private void navigateToCreateCompanyProfile() {
+        UI.getCurrent().navigate(CreateCompanyProfileView.class);
+    }
+
+    private void navigateToLogin() {
         UI.getCurrent().navigate(LoginView.class);
-    }*/
+    }
 }

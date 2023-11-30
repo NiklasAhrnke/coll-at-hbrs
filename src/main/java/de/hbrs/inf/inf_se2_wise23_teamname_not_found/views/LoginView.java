@@ -10,10 +10,9 @@ import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.DatabaseUserNotFound;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatch;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserHasTwoProfilesException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Route("login")
@@ -29,7 +28,6 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
     }
 
     public LoginView() {
-
         LoginI18n i18n = LoginI18n.createDefault();
 
         LoginI18n.Form form = i18n.getForm();
@@ -54,22 +52,21 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
-        loginForm.addLoginListener(event ->
-                {
+        loginForm.addLoginListener(event -> {
                     try {
-                        switch (this.loginControl.authenticate(event.getUsername(), event.getPassword())) {
-
-                            case PROFILE_CREATE -> this.navigateToChooseProfile();
-
-                            case LOGIN_SUCCESS -> this.navigateToMainPage();
+                        if(this.loginControl.authenticate(event.getUsername(), event.getPassword())) {
+                            this.navigateToMainPage();
                         }
-
-                    } catch (DatabaseUserNotFound | PasswordDoesNotMatch | UserDeprecatedException ex) {
-                        loginForm.setError(true);
-
-                    } catch (UserHasTwoProfilesException ex) {
-                        i18n.getErrorMessage().setTitle(this.getTranslation("view.login.error.twoProfiles.title"));
-                        i18n.getErrorMessage().setMessage(this.getTranslation("view.login.error.twoProfiles.message"));
+                    } catch (UserNotFoundException userNotFoundException) {
+                        i18n.getErrorMessage().setMessage(this.getTranslation("view.login.exception.text.userNotFound"));
+                    } catch(PasswordDoesNotMatchException passwordDoesNotMatchException) {
+                        i18n.getErrorMessage().setMessage(this.getTranslation("view.login.exception.text.passwordDoesNotMatch"));
+                    } catch(UserDeprecatedException userDeprecatedException) {
+                        i18n.getErrorMessage().setMessage(this.getTranslation("view.login.exception.text.userDeprecated"));
+                    } catch(Exception e) {
+                        i18n.getErrorMessage().setMessage(this.getTranslation("view.login.exception.text.default"));
+                    } finally {
+                        i18n.getErrorMessage().setTitle(this.getTranslation("view.login.exception.title"));
                         loginForm.setError(true);
                     }
                 }
@@ -79,10 +76,6 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
 
     private void navigateToMainPage() {
         UI.getCurrent().navigate(MainView.class);
-    }
-
-    private void navigateToChooseProfile() {
-        UI.getCurrent().navigate(ChooseProfile.class);
     }
 
     private void navigateToRegisterPage() {

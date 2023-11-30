@@ -11,8 +11,9 @@ import java.util.UUID;
 public interface AdvertisementRepository extends JpaRepository<Advertisement, UUID> {
     List<Advertisement> findAdvertisementsByTitleContains(String title);
     List<Advertisement> findAdvertisementsByAdvertisementCategory_AdvertisementCategoryId(UUID advertisementCategoryId);
-    List<Advertisement> findAdvertisementsByAddress_Town(String town);
+    List<Advertisement> findAdvertisementsByAddress_TownIgnoreCase(String town);
     List<Advertisement> findAdvertisementsByCompany_CompanyId(UUID companyId);
     List<Advertisement> findAdvertisementsByEmploymentType_EmploymentTypeId(UUID employmentTypeId);
     Advertisement findAdvertisementByAdvertisementId(UUID advertisementId);
+    List<Advertisement> findByWorkDescriptionContainingIgnoreCaseOrTitleContainingIgnoreCase(String termOne, String termTwo);
 }

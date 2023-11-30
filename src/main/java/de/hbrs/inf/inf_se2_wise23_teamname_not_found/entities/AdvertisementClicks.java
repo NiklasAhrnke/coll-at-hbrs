@@ -11,7 +11,6 @@ import java.util.UUID;
 @Data
 public class AdvertisementClicks {
     @Id
-    @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
     private UUID advertisementClicksId;

@@ -10,7 +10,6 @@ import java.util.UUID;
 @Data
 public class EmploymentType {
     @Id
-    @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
     private UUID employmentTypeId;

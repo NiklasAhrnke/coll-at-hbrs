@@ -18,10 +18,11 @@ import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
 import com.vaadin.flow.server.auth.AnonymousAllowed;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExists;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
@@ -29,17 +30,17 @@ import javax.annotation.security.RolesAllowed;
 @Route("profile/create/company")
 @RolesAllowed({Roles.CREATE_PROFILE})
 @AnonymousAllowed
-public class CreateCompanyProfile extends Composite<VerticalLayout> implements HasDynamicTitle {
+public class CreateCompanyProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     @Autowired
-    private ProfileControl control;
+    private RegistrationControl registrationControl;
 
     @Override
     public String getPageTitle() {
         return this.getTranslation("view.createCompanyProfile.title");
     }
 
-    public CreateCompanyProfile() {
+    public CreateCompanyProfileView() {
         H2 title = new H2();
         title.setText(this.getTranslation("view.createCompanyProfile.title"));
 
@@ -77,27 +78,72 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
 
         TextField telephone = new TextField();
         telephone.setLabel(this.getTranslation("view.createCompanyProfile.telephone.label"));
-        telephone.setRequired(true);
+        telephone.setRequired(false);
+
+        TextField socialMediaLinkedIn = new TextField();
+        socialMediaLinkedIn.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaLinkedIn.label"));
+        socialMediaLinkedIn.setRequired(false);
+
+        TextField socialMediaXing = new TextField();
+        socialMediaXing.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaXing.label"));
+        socialMediaXing.setRequired(false);
+
+        TextField socialMediaX = new TextField();
+        socialMediaX.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaX.label"));
+        socialMediaX.setRequired(false);
+
+        TextField socialMediaInstagram = new TextField();
+        socialMediaInstagram.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaInstagram.label"));
+        socialMediaInstagram.setRequired(false);
+
+        TextField socialMediaFacebook = new TextField();
+        socialMediaFacebook.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaFacebook.label"));
+        socialMediaFacebook.setRequired(false);
+
+        TextField socialMediaTikTok = new TextField();
+        socialMediaTikTok.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaTikTok.label"));
+        socialMediaTikTok.setRequired(false);
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
         uploadProfilePicture.setAcceptedFileTypes("image/jpeg", "image/png", "image/gif", "image/svg+xml");
-        uploadProfilePicture.addSucceededListener(event -> {
+/*        uploadProfilePicture.addSucceededListener(event -> {
             //TODO
-        });
+        });*/
 
         Button save = new Button();
         save.setText(this.getTranslation("view.createCompanyProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         save.addClickListener(event -> {
             try {
-                this.control.createCompanyProfile(this.getCurrentUser());
+                CompanyDTO companyDTO = this.registrationControl.registerCompany(
+                        (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
+                        companyName.getValue(),
+                        industry.getValue(),
+                        description.getValue(),
+                        zipcode.getValue(),
+                        city.getValue(),
+                        street.getValue(),
+                        houseNumber.getValue(),
+                        email.getValue(),
+                        telephone.getValue(),
+                        socialMediaLinkedIn.getValue(),
+                        socialMediaXing.getValue(),
+                        socialMediaX.getValue(),
+                        socialMediaInstagram.getValue(),
+                        socialMediaFacebook.getValue(),
+                        socialMediaTikTok.getValue(),
+                        IOUtils.toByteArray(buffer.getInputStream())
+                );
                 this.navigateToMain();
-
-            } catch (ProfileAlreadyExists ex) {
+            } catch (Exception e) {
                 this.navigateToLogin();
             }
         });
+
+        Button cancel = new Button();
+        cancel.setText(this.getTranslation("view.register.cancel"));
+        cancel.addClickListener(event -> this.navigateToLogin());
 
         Label space1 = new Label("");
         space1.setHeight("1em");
@@ -105,7 +151,7 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         space2.setHeight("1em");
 
         FormLayout formlayout = new FormLayout();
-        formlayout.add(title, companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, space1, uploadProfilePicture, space2, save);
+        formlayout.add(title, companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, socialMediaLinkedIn, socialMediaXing, socialMediaX, socialMediaInstagram, socialMediaFacebook, socialMediaTikTok, space1, uploadProfilePicture, space2, save, cancel);
         formlayout.setColspan(title, 4);
         formlayout.setColspan(companyName, 2);
         formlayout.setColspan(industry, 2);
@@ -117,23 +163,22 @@ public class CreateCompanyProfile extends Composite<VerticalLayout> implements H
         formlayout.setColspan(email, 4);
         formlayout.setColspan(telephone, 4);
         formlayout.setColspan(uploadProfilePicture, 4);
+        formlayout.setColspan(socialMediaLinkedIn, 4);
+        formlayout.setColspan(socialMediaXing, 4);
+        formlayout.setColspan(socialMediaX, 4);
+        formlayout.setColspan(socialMediaInstagram, 4);
+        formlayout.setColspan(socialMediaFacebook, 4);
+        formlayout.setColspan(socialMediaTikTok, 4);
         formlayout.setColspan(save, 4);
+        formlayout.setColspan(cancel, 4);
         formlayout.setMaxWidth("700px");
         formlayout.getStyle().set("align-self", "center");
-        formlayout.setResponsiveSteps(
-                // Use four columns, if the layout's width exceeds 500px
-                new FormLayout.ResponsiveStep("500px", 4));
-
+        formlayout.setResponsiveSteps(new FormLayout.ResponsiveStep("500px", 4));
 
         VerticalLayout layout = getContent();
         layout.add(formlayout);
-        layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
-    }
-
-    private User getCurrentUser() {
-        return (User) UI.getCurrent().getSession().getAttribute("current_user");
     }
 
     private void navigateToMain() {

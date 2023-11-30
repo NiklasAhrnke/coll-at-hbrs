@@ -1,19 +1,30 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.UserDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.UserFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.RegistrationError;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Address;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Contact;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
+import com.vaadin.flow.component.UI;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotEqualConfirmException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchRegexException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserAlreadyExistsException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import lombok.AllArgsConstructor;
 
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
 @Component
@@ -21,34 +32,150 @@ import java.util.regex.Pattern;
 public class RegistrationControl {
 
     private UserRepository userRepository;
+    private CompanyRepository companyRepository;
+    private StudentRepository studentRepository;
+    private ContactRepository contactRepository;
+    private AddressRepository addressRepository;
     private PasswordEncoder passwordEncoder;
 
-    public Set<RegistrationError> registerUser(String username, String password, String confirmPassword, String regexPattern) {
-        Set<RegistrationError> errors = new HashSet<>();
-
+    public ProvisionalUserDTO registerProvisionalUser(String username, String password, String confirmPassword, String regexPattern) throws UserAlreadyExistsException, PasswordDoesNotMatchRegexException, PasswordDoesNotEqualConfirmException {
         if(this.userRepository.existsByUsername(username)) {
-            errors.add(RegistrationError.NAME_ALREADY_EXISTS);
+            throw new UserAlreadyExistsException();
         }
 
-        Pattern pattern = Pattern.compile(regexPattern);
-        /*if(!pattern.matcher(password).matches()) {
-            errors.add(RegistrationError.PASSWORD_DOES_NOT_MATCH_REGEX);
+        Pattern passwordPattern = Pattern.compile(regexPattern);
+/*        if(!passwordPattern.matcher(password).matches()) {
+            throw new PasswordDoesNotMatchRegexException();
         }*/
 
         if(!password.equals(confirmPassword)) {
-            errors.add(RegistrationError.PASSWORD_DOES_NOT_MATCH);
+            throw new PasswordDoesNotEqualConfirmException();
         }
 
-        if(!errors.isEmpty()) {
-            return EnumSet.copyOf(errors);
+        return new ProvisionalUserDTO(username, password);
+    }
+
+    public CompanyDTO registerCompany(
+            ProvisionalUserDTO provisionalUserDTO,
+            String companyName,
+            String industry,
+            String description,
+            String zipCode,
+            String town,
+            String street,
+            String houseNumber,
+            String email,
+            String telephone,
+            String socialMediaLinkedIn,
+            String socialMediaXing,
+            String socialMediaX,
+            String socialMediaInstagram,
+            String socialMediaFacebook,
+            String socialMediaTikTok,
+            byte[] picture
+            ) {
+        CompanyDTO companyDTO = new CompanyDTO(
+                UUID.randomUUID(),
+                companyName,
+                industry,
+                socialMediaLinkedIn,
+                socialMediaXing,
+                socialMediaX,
+                socialMediaInstagram,
+                socialMediaFacebook,
+                socialMediaTikTok,
+                -1.0,
+                0,
+                UUID.randomUUID(),
+                provisionalUserDTO.getUsername(),
+                provisionalUserDTO.getPassword(),
+                description,
+                picture,
+                false,
+                UUID.randomUUID(),
+                email,
+                telephone,
+                UUID.randomUUID(),
+                street,
+                houseNumber,
+                zipCode,
+                town);
+        try {
+            contactRepository.save(ContactFactory.createContact(companyDTO));
+            addressRepository.save(AddressFactory.createAddress(companyDTO));
+            userRepository.save(UserFactory.createUser(companyDTO));
+            companyRepository.save(CompanyFactory.createCompany(companyDTO));
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
+            this.grantRoles(companyDTO.getUsername(), companyDTO.getPassword(), Roles.COMPANY);
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
+        } catch (Exception e) {
+            System.out.println("provisional exception printing");
         }
+        return companyDTO;
+    }
 
-        Address address = new Address(null, "", "","","");
-        Contact contact = new Contact(null, username, "");
-        User user = new User(null, username, this.passwordEncoder.encode(password), "", null, false, contact, address);
+    public StudentDTO registerStudent(
+            ProvisionalUserDTO provisionalUserDTO,
+            String firstName,
+            String lastName,
+            String degreeProgram,
+            LocalDate dateOfBirth,
+            Integer registrationNumber,
+            String description,
+            byte[] picture,
+            Boolean deprecated,
+            String email,
+            String phone_number,
+            String street,
+            String houseNumber,
+            String postalCode,
+            String town,
+            String hash,
+            byte[] curriculumVitaeData
+    ) {
+        StudentDTO studentDTO = new StudentDTO(
+                UUID.randomUUID(),
+                firstName,
+                lastName,
+                degreeProgram,
+                dateOfBirth,
+                registrationNumber,
+                UUID.randomUUID(),
+                provisionalUserDTO.getUsername(),
+                provisionalUserDTO.getPassword(),
+                description,
+                picture,
+                deprecated,
+                UUID.randomUUID(),
+                email,
+                phone_number,
+                UUID.randomUUID(),
+                street,
+                houseNumber,
+                postalCode,
+                town,
+                UUID.randomUUID(),
+                hash,
+                curriculumVitaeData
+        );
+        try {
+            contactRepository.save(ContactFactory.createContact(studentDTO));
+            addressRepository.save(AddressFactory.createAddress(studentDTO));
+            userRepository.save(UserFactory.createUser(studentDTO));
+            studentRepository.save(StudentFactory.createStudent(studentDTO));
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
+            this.grantRoles(studentDTO.getUsername(), studentDTO.getPassword(), Roles.STUDENT);
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
+        } catch (Exception e) {
+            System.out.println("provisional exception printing");
+        }
+        return studentDTO;
+    }
 
-        this.userRepository.save(user);
-
-        return EnumSet.noneOf(RegistrationError.class);
+    private void grantRoles(String username, String password, String role) {
+        Authentication authentication = new UsernamePasswordAuthenticationToken(username, this.passwordEncoder.encode(password), Collections.singleton(new SimpleGrantedAuthority("ROLE_" + role)));
+        SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
+        securityContext.setAuthentication(authentication);
+        SecurityContextHolder.setContext(securityContext);
     }
 }

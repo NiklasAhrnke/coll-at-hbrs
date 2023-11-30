@@ -9,7 +9,16 @@ public class AdvertisementCategoryFactory {
     public static AdvertisementCategory createAdvertisementCategory(AdvertisementCategoryDTO advertisementCategoryDTO) {
         AdvertisementCategory advertisementCategory = new AdvertisementCategory();
         advertisementCategory.setName(advertisementCategoryDTO.getName());
+        advertisementCategory.setAdvertisementCategoryId(advertisementCategoryDTO.getAdvertisement_category_id());
 
         return advertisementCategory;
+    }
+
+    public static AdvertisementCategoryDTO createAdvertisementCategoryDTO (AdvertisementCategory advertisementCategory){
+        AdvertisementCategoryDTO advertisementCategoryDTO = new AdvertisementCategoryDTO();
+        advertisementCategoryDTO.setName(advertisementCategory.getName());
+        advertisementCategoryDTO.setAdvertisement_category_id(advertisementCategory.getAdvertisementCategoryId());
+
+        return advertisementCategoryDTO;
     }
 }

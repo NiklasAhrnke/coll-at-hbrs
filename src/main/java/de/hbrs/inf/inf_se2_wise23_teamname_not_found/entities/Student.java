@@ -17,7 +17,6 @@ import java.util.UUID;
 public class Student {
 
     @Id
-    @GeneratedValue
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
     private UUID studentId;

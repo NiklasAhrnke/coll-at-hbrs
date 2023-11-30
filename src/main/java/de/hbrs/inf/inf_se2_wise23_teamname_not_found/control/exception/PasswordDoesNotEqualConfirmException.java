@@ -1,3 +1,3 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception;
 
-public class DatabaseUserNotFound extends Exception { }
+public class PasswordDoesNotEqualConfirmException extends Exception { }

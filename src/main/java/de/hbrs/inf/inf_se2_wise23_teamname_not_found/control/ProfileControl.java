@@ -1,15 +1,15 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExists;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExistsException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.CurriculumVitae;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.CompanyFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ContactFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ContactRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
@@ -26,7 +26,6 @@ import org.springframework.stereotype.Component;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
@@ -39,8 +38,9 @@ public class ProfileControl {
     private final UserRepository userRepository;
     private final StudentRepository studentRepository;
     private final CompanyRepository companyRepository;
+    private final ContactRepository contactRepository;
 
-    public Set<ProfileCreationError> createStudentProfile(User user, String firstname, String lastname, String DegreeOrgramm, LocalDate DateOfBirth, String matricalnumber, byte[] picture, byte[] cV) throws ProfileAlreadyExists {
+    public Set<ProfileCreationError> createStudentProfile(User user, String firstname, String lastname, String DegreeOrgramm, LocalDate DateOfBirth, String matricalnumber, byte[] picture, byte[] cV) throws ProfileAlreadyExistsException {
         Set<ProfileCreationError> errors = new HashSet<>();
         this.checkUser(user);
 
@@ -95,7 +95,7 @@ public class ProfileControl {
         return EnumSet.noneOf(ProfileCreationError.class);
     }
 
-    public void createCompanyProfile(User user) throws ProfileAlreadyExists {
+    public void createCompanyProfile(User user) throws ProfileAlreadyExistsException {
         this.checkUser(user);
 
         Company company = new Company(null, "Company", "Indutry",
@@ -108,16 +108,21 @@ public class ProfileControl {
         this.companyRepository.save(company);
     }
     public StudentDTO getStudentByUser(User user){
-        return StudentFactory.createStudentDTO(studentRepository.findStudentByUser(user), user);
+        return new StudentDTO();
+/*        return StudentFactory.createStudentDTO(studentRepository.findStudentByUser(user), user);*/
     }
 
     public CompanyDTO getCompanyByUser(User user) {
-        return CompanyFactory.createCompanyDTO(companyRepository.findCompanyByUser(user));
+        return new CompanyDTO();
+/*        return CompanyFactory.createCompanyDTO(companyRepository.findCompanyByUser(user));*/
     }
 
     public void updateProfile(StudentDTO studentDTO) {
         Student student = StudentFactory.createStudent(studentDTO);
+        Contact contact = ContactFactory.createContact(studentDTO);
         studentRepository.save(student);
+        contactRepository.save(contact);
+
     }
 
     public void updateProfile(CompanyDTO companyDTO){
@@ -125,11 +130,24 @@ public class ProfileControl {
         companyRepository.save(company);
     }
 
-    private void checkUser(User user) throws ProfileAlreadyExists {
+    public void deprecateUser() throws UserDeprecatedException {
+        String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+        User currentUser = userRepository.findUserByUsername(userName);
+        System.out.println(currentUser.getUserId() + currentUser.getUsername());
+        // check if user is already deprecated
+        if(currentUser.getDeprecated()){
+            throw new UserDeprecatedException();
+        }
+        // change users status to inactive
+        currentUser.setDeprecated(true);
+        userRepository.save(currentUser);
+    }
+
+    private void checkUser(User user) throws ProfileAlreadyExistsException {
         boolean isCompany = this.companyRepository.existsByUserUserId(user.getUserId());
         boolean isStudent = this.studentRepository.existsByUserUserId(user.getUserId());
 
-        if(isCompany || isStudent) throw new ProfileAlreadyExists();
+        if(isCompany || isStudent) throw new ProfileAlreadyExistsException();
     }
 
     private void updateRole(SecurityContext securityContext, String role) {
