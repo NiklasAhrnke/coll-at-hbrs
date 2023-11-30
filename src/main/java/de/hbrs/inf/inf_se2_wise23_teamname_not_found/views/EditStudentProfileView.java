@@ -17,8 +17,10 @@ import com.vaadin.flow.component.upload.receivers.MultiFileMemoryBuffer;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.UserFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
@@ -104,20 +106,21 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
-        /*registration_number.setReadOnly(true);
+        registration_number.setReadOnly(true);
         studentDTOBinder.bindInstanceFields(this);
         studentDTOBinder.bind(dob,StudentDTO::getDateOfBirth, StudentDTO::setDateOfBirth);
-        studentDTOBinder.bind(email, (studentDTO) -> {return studentDTO.getUser().getContact().getEmail();}, StudentDTO::setEmail);
-        studentDTOBinder.bind(phone_number, (studentDTO) -> {return studentDTO.getUser().getContact().getPhone_number();}, StudentDTO::setPhone_number);
-*/
+        studentDTOBinder.bind(email, StudentDTO::getEmail, StudentDTO::setEmail);
+        studentDTOBinder.bind(phone_number, StudentDTO::getPhone_number, StudentDTO::setPhone_number);
+
         save.addClickListener(e -> {
            StudentDTO studentData = studentDTOBinder.getBean();
            profileControl.updateProfile(studentData);
 
         });
-
-        User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-        studentDTOBinder.setBean(profileControl.getStudentByUser(currentUser));
+        StudentDTO currentUser =  (StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+        System.out.println(currentUser);
+        studentDTOBinder.setBean(currentUser);
+        System.out.println("BEAN " + studentDTOBinder.getBean());
 
 
 
