@@ -7,10 +7,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserAlrea
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.AddressFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.CompanyFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ContactFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.UserFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
@@ -25,6 +22,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -116,8 +114,62 @@ public class RegistrationControl {
         return companyDTO;
     }
 
-    public StudentDTO registerStudent() {
-        return null;
+    public StudentDTO registerStudent(
+            ProvisionalUserDTO provisionalUserDTO,
+            String firstName,
+            String lastName,
+            String degreeProgram,
+            LocalDate dateOfBirth,
+            Integer registrationNumber,
+            String description,
+            byte[] picture,
+            Boolean deprecated,
+            String email,
+            String phone_number,
+            String street,
+            String houseNumber,
+            String postalCode,
+            String town,
+            String hash,
+            byte[] curriculumVitaeData
+    ) {
+        StudentDTO studentDTO = new StudentDTO(
+                UUID.randomUUID(),
+                firstName,
+                lastName,
+                degreeProgram,
+                dateOfBirth,
+                registrationNumber,
+                UUID.randomUUID(),
+                provisionalUserDTO.getUsername(),
+                provisionalUserDTO.getPassword(),
+                description,
+                picture,
+                deprecated,
+                UUID.randomUUID(),
+                email,
+                phone_number,
+                UUID.randomUUID(),
+                street,
+                houseNumber,
+                postalCode,
+                town,
+                UUID.randomUUID(),
+                hash,
+                curriculumVitaeData
+        );
+        try {
+            contactRepository.save(ContactFactory.createContact(studentDTO));
+            addressRepository.save(AddressFactory.createAddress(studentDTO));
+            userRepository.save(UserFactory.createUser(studentDTO));
+            studentRepository.save(StudentFactory.createStudent(studentDTO));
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
+            this.grantRoles(studentDTO.getUsername(), studentDTO.getPassword(), Roles.STUDENT);
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
+        } catch (Exception e) {
+            System.out.println("provisional exception printing");
+        }
+        return studentDTO;
     }
 
     private void grantRoles(String username, String password, String role) {

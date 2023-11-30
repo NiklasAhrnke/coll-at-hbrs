@@ -109,7 +109,7 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
     }
 
     private void navigateToStudentProfile() {
-        UI.getCurrent().navigate(CreateStudentProfile.class);
+        UI.getCurrent().navigate(CreateStudentProfileView.class);
     }
 
     private void navigateToCreateCompanyProfile() {
