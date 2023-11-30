@@ -39,10 +39,14 @@ public class RegisterAndLoginTests {
     @Value("${local.server.port}")
     private Integer port;
 
+    protected String getHost() {
+        return "http://localhost:" + port;
+    }
+
     @Test
     @Order(1)
     public void testRegisterAndLoginStudent() {
-        String host = "http://localhost:" + port;
+        String host = getHost();
         driver.get(host+"/register");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
