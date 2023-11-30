@@ -22,8 +22,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -139,7 +137,6 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                 );
                 this.navigateToMain();
             } catch (Exception e) {
-                System.out.println("Exception: " + e);
                 this.navigateToLogin();
             }
         });
@@ -176,9 +173,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
         formlayout.setColspan(cancel, 4);
         formlayout.setMaxWidth("700px");
         formlayout.getStyle().set("align-self", "center");
-        formlayout.setResponsiveSteps(
-        // Use four columns, if the layout's width exceeds 500px
-        new FormLayout.ResponsiveStep("500px", 4));
+        formlayout.setResponsiveSteps(new FormLayout.ResponsiveStep("500px", 4));
 
         VerticalLayout layout = getContent();
         layout.add(formlayout);
