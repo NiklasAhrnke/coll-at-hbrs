@@ -28,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 )
 public class RegisterAndLoginTests {
     protected final String username = "testStudent" + new Random().nextInt(Integer.MAX_VALUE);
+    protected final String email = username + "@inf.h-brs.de";
     protected final String password = "test"+ new Random().nextInt(Integer.MAX_VALUE) + "!";
 
     protected final WebDriver driver;
@@ -85,7 +86,7 @@ public class RegisterAndLoginTests {
         // enter house number
         driver.findElement(By.xpath("//vaadin-text-field[8]/input")).sendKeys("1");
         // enter email
-        driver.findElement(By.xpath("//vaadin-text-field[9]/input")).sendKeys("test.student@inf.h-brs.de");
+        driver.findElement(By.xpath("//vaadin-text-field[9]/input")).sendKeys(email);
         // press submit button
         driver.findElement(By.xpath("//vaadin-button[1]")).click();
 
