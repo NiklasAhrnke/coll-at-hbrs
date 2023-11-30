@@ -105,6 +105,58 @@ public class RegisterAndLoginTests {
         // wait until login is completed
         wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-vertical-layout/vaadin-horizontal-layout[2]/vaadin-vertical-layout[1]")));
 
-        assertEquals(host + "/profile/create", driver.getCurrentUrl());
+        assertEquals(host + "/", driver.getCurrentUrl());
+    }
+
+    @Test
+    @Order(2)
+    public void testRegisterAndLoginUnternehmen() {
+        String host = getHost();
+        driver.get(host+"/register");
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+        // wait until register form is loaded
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-password-field[2]/input")));
+
+        // enter username
+        driver.findElement(By.xpath("//vaadin-radio-group/vaadin-radio-button[2]/input")).click();
+
+        // enter username
+        driver.findElement(By.xpath("//vaadin-text-field/input")).sendKeys(username);
+
+        // enter password
+        driver.findElement(By.xpath("//vaadin-password-field[1]/input")).sendKeys(password);
+
+        // enter password again
+        driver.findElement(By.xpath("//vaadin-password-field[2]/input")).sendKeys(password);
+
+        // click register button
+        driver.findElement(By.xpath("//vaadin-vertical-layout/vaadin-form-layout/vaadin-button")).click();
+
+        // wait until student information form is loaded
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-text-field[9]/input")));
+
+        // fill in student information (first name, last name, email, address)
+        // enter first name
+        driver.findElement(By.xpath("//vaadin-text-field[1]/input")).sendKeys("Test");
+        // enter last name
+        driver.findElement(By.xpath("//vaadin-text-field[2]/input")).sendKeys("Student");
+        // enter PLZ
+        driver.findElement(By.xpath("//vaadin-text-field[5]/input")).sendKeys("12345");
+        // enter city
+        driver.findElement(By.xpath("//vaadin-text-field[6]/input")).sendKeys("TestCity");
+        // enter street
+        driver.findElement(By.xpath("//vaadin-text-field[7]/input")).sendKeys("TestStreet");
+        // enter house number
+        driver.findElement(By.xpath("//vaadin-text-field[8]/input")).sendKeys("1");
+        // enter email
+        driver.findElement(By.xpath("//vaadin-text-field[9]/input")).sendKeys(email);
+        // press submit button
+        driver.findElement(By.xpath("//vaadin-button[1]")).click();
+
+        // wait until main page is loaded
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("vaadin-icon[icon=\"lumo:bell\"]")));
+
+        assertEquals(host + "/", driver.getCurrentUrl());
     }
 }
