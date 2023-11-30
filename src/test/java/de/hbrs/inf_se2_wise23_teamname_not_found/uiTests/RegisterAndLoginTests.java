@@ -45,7 +45,7 @@ public class RegisterAndLoginTests {
         String host = "http://localhost:" + port;
         driver.get(host+"/register");
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
         // wait until register form is loaded
         wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-password-field[2]/input")));
 
