@@ -11,6 +11,7 @@ import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
+import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
@@ -18,21 +19,22 @@ import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
 import com.vaadin.flow.server.auth.AnonymousAllowed;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ProfileCreationError;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExistsException;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
-import java.util.Set;
 
 @Route("profile/create/student")
 @RolesAllowed({Roles.CREATE_PROFILE})
 @AnonymousAllowed
-public class CreateStudentProfile extends Composite<VerticalLayout> implements HasDynamicTitle {
+public class CreateStudentProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
+
+    @Autowired
+    private RegistrationControl registrationControl;
 
     @Override
     public String getPageTitle() {
@@ -41,7 +43,7 @@ public class CreateStudentProfile extends Composite<VerticalLayout> implements H
 
     private byte[] picture;
 
-    public CreateStudentProfile(ProfileControl profileControl) {
+    public CreateStudentProfileView() {
         H2 title = new H2();
         title.setText(this.getTranslation("view.createStudentProfile.title"));
 
@@ -64,6 +66,26 @@ public class CreateStudentProfile extends Composite<VerticalLayout> implements H
         matriculationNumber.setRequired(true);
         matriculationNumber.setPattern("^[0-9]{7}$");
 
+        TextArea description = new TextArea();
+        description.setLabel(this.getTranslation("view.createStudentProfile.description.label"));
+        description.setRequired(true);
+
+        TextField zipcode = new TextField();
+        zipcode.setLabel(this.getTranslation("view.createStudentProfile.zipcode.label"));
+        zipcode.setRequired(true);
+
+        TextField city = new TextField();
+        city.setLabel(this.getTranslation("view.createStudentProfile.city.label"));
+        city.setRequired(true);
+
+        TextField street = new TextField();
+        street.setLabel(this.getTranslation("view.createStudentProfile.street.label"));
+        street.setRequired(true);
+
+        TextField houseNumber = new TextField();
+        houseNumber.setLabel(this.getTranslation("view.createStudentProfile.houseNumber.label"));
+        houseNumber.setRequired(true);
+
         EmailField email = new EmailField();
         email.setLabel(this.getTranslation("view.createStudentProfile.email.label"));
         email.setRequiredIndicatorVisible(true);
@@ -76,10 +98,9 @@ public class CreateStudentProfile extends Composite<VerticalLayout> implements H
         uploadProfilePicture.setAcceptedFileTypes("image/jpeg", "image/png", "image/gif", "image/svg+xml");
         uploadProfilePicture.addSucceededListener(event -> {
             try {
-                if(buffer != null && buffer.getInputStream() != null && buffer.getInputStream().available() > 0) {
+                if(buffer.getInputStream() != null && buffer.getInputStream().available() > 0) {
                     this.picture = buffer.getInputStream().readAllBytes();
                 }
-
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
@@ -88,6 +109,36 @@ public class CreateStudentProfile extends Composite<VerticalLayout> implements H
         Button save = new Button();
         save.setText(this.getTranslation("view.createStudentProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        save.addClickListener(event -> {
+                    try {
+                        StudentDTO studentDTO = this.registrationControl.registerStudent(
+                                (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
+                                firstname.getValue(),
+                                lastname.getValue(),
+                                studyProgramme.getValue(),
+                                dateOfBirth.getValue(),
+                                Integer.parseInt(matriculationNumber.getValue()),
+                                description.getValue(),
+                                null,
+                                false,
+                                email.getValue(),
+                                telephone.getValue(),
+                                street.getValue(),
+                                houseNumber.getValue(),
+                                zipcode.getValue(),
+                                city.getValue(),
+                                "",
+                                null
+                        );
+                        this.navigateToMain();
+                    } catch (Exception e) {
+                        this.navigateToLogin();
+                    }
+        });
+
+        Button cancel = new Button();
+        cancel.setText(this.getTranslation("view.register.cancel"));
+        cancel.addClickListener(event -> this.navigateToLogin());
 
         Label space1 = new Label("");
         space1.setHeight("1em");
@@ -95,68 +146,31 @@ public class CreateStudentProfile extends Composite<VerticalLayout> implements H
         space2.setHeight("1em");
 
         FormLayout formLayout = new FormLayout();
-        formLayout.add(title, firstname, lastname, studyProgramme, dateOfBirth, matriculationNumber, email, telephone, space1, uploadProfilePicture,space2, save);
-        formLayout.setColspan(title, 2);
-        formLayout.setColspan(studyProgramme, 2);
+        formLayout.add(title, firstname, lastname, studyProgramme, dateOfBirth, matriculationNumber, description, zipcode, city, street, houseNumber, email, telephone, space1, uploadProfilePicture,space2, save, cancel);
+        formLayout.setColspan(title, 4);
+        formLayout.setColspan(firstname, 4);
+        formLayout.setColspan(lastname, 4);
+        formLayout.setColspan(studyProgramme, 4);
+        formLayout.setColspan(dateOfBirth, 2);
         formLayout.setColspan(matriculationNumber, 2);
-        formLayout.setColspan(email, 2);
-        formLayout.setColspan(telephone, 2);
-        formLayout.setColspan(uploadProfilePicture, 2);
-        formLayout.setColspan(save, 2);
+        formLayout.setColspan(description, 4);
+        formLayout.setColspan(zipcode, 1);
+        formLayout.setColspan(city, 3);
+        formLayout.setColspan(street, 3);
+        formLayout.setColspan(houseNumber, 1);
+        formLayout.setColspan(email, 4);
+        formLayout.setColspan(telephone, 4);
+        formLayout.setColspan(uploadProfilePicture, 4);
+        formLayout.setColspan(save, 4);
+        formLayout.setColspan(cancel, 4);
         formLayout.setMaxWidth("700px");
         formLayout.getStyle().set("align-self", "center");
+        formLayout.setResponsiveSteps(new FormLayout.ResponsiveStep("500px", 4));
 
         VerticalLayout layout = getContent();
         layout.add(formLayout);
-        layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
-
-        save.addClickListener(event -> {
-
-            try {
-                Set<ProfileCreationError> result = profileControl.createStudentProfile(this.getCurrentUser(), firstname.getValue(), lastname.getValue(), studyProgramme.getValue(),
-                        dateOfBirth.getValue(), matriculationNumber.getValue(), picture, new byte[]{0});
-
-                for (ProfileCreationError error : result) {
-
-                    switch (error) {
-
-                        case FIRSTNAME_NOT_REGEX -> {
-                            firstname.setErrorMessage("Not Firstname Regex");
-                            firstname.setInvalid(true);
-                        }
-
-                        case LASTNAME_NOT_REGEX -> {
-                            lastname.setErrorMessage("Not Lastname Regex");
-                            lastname.setInvalid(true);
-                        }
-                        case DATE_IS_NULL -> {
-                            dateOfBirth.setErrorMessage("Date is null");
-                            dateOfBirth.setInvalid(true);
-                        }
-
-                        case MATRICELNUMBER_NOT_REGEX -> {
-                            matriculationNumber.setErrorMessage("Not Matrikelnummer Regex");
-                            matriculationNumber.setInvalid(true);
-                        }
-                    }
-                }
-
-                if(result.isEmpty()) {
-                    this.navigateToMain();
-                }
-
-            } catch (ProfileAlreadyExistsException ex) {
-                this.navigateToLogin();
-            }
-        });
-
-        this.getContent().add(formLayout);
-    }
-
-    private User getCurrentUser() {
-        return (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
     }
 
     private void navigateToMain() {
