@@ -36,6 +36,7 @@ public class RegistrationControl {
     private StudentRepository studentRepository;
     private ContactRepository contactRepository;
     private AddressRepository addressRepository;
+    private CurriculumVitaeRepository curriculumVitaeRepository;
     private PasswordEncoder passwordEncoder;
 
     public ProvisionalUserDTO registerProvisionalUser(String username, String password, String confirmPassword, String regexPattern) throws UserAlreadyExistsException, PasswordDoesNotMatchRegexException, PasswordDoesNotEqualConfirmException {
@@ -155,12 +156,13 @@ public class RegistrationControl {
                 postalCode,
                 town,
                 UUID.randomUUID(),
-                hash,
-                curriculumVitaeData
+                "",
+                null
         );
         try {
             contactRepository.save(ContactFactory.createContact(studentDTO));
             addressRepository.save(AddressFactory.createAddress(studentDTO));
+            curriculumVitaeRepository.save(CurriculumVitaeFactory.createCurriculumVitae(studentDTO));
             userRepository.save(UserFactory.createUser(studentDTO));
             studentRepository.save(StudentFactory.createStudent(studentDTO));
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
@@ -168,6 +170,8 @@ public class RegistrationControl {
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
         } catch (Exception e) {
             System.out.println("provisional exception printing");
+            System.out.println(e.toString());
+            System.out.println(e.getMessage());
         }
         return studentDTO;
     }
