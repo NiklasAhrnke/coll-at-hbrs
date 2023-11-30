@@ -1,6 +1,7 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.ProfileAlreadyExistsException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
@@ -127,6 +128,19 @@ public class ProfileControl {
     public void updateProfile(CompanyDTO companyDTO){
         Company company = CompanyFactory.createCompany(companyDTO);
         companyRepository.save(company);
+    }
+
+    public void deprecateUser() throws UserDeprecatedException {
+        String userName = SecurityContextHolder.getContext().getAuthentication().getName();
+        User currentUser = userRepository.findUserByUsername(userName);
+        System.out.println(currentUser.getUserId() + currentUser.getUsername());
+        // check if user is already deprecated
+        if(currentUser.getDeprecated()){
+            throw new UserDeprecatedException();
+        }
+        // change users status to inactive
+        currentUser.setDeprecated(true);
+        userRepository.save(currentUser);
     }
 
     private void checkUser(User user) throws ProfileAlreadyExistsException {
