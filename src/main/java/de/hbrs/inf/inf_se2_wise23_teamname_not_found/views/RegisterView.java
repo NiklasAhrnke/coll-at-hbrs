@@ -15,31 +15,31 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
-import org.springframework.beans.factory.annotation.Autowired;
 
 @Route("register")
 @AnonymousAllowed
 public class RegisterView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    @Autowired
-    private RegistrationControl registrationControl;
+    private final RegistrationControl registrationControl;
 
     @Override
     public String getPageTitle() {
         return this.getTranslation("view.register.title");
     }
 
-    public RegisterView() {
+    public RegisterView(RegistrationControl registrationControl) {
+        this.registrationControl = registrationControl;
 
         H2 title = new H2();
         title.setText(this.getTranslation("view.register.title"));
 
         RadioButtonGroup<String> accountType = new RadioButtonGroup<>();
-        accountType.setLabel(this.getTranslation("view.register.accounttype.label"));
-        accountType.setItems(this.getTranslation("view.register.accounttype.student"), this.getTranslation("view.register.accounttype.company"));
+        accountType.setLabel(this.getTranslation("view.register.account-type.label"));
+        accountType.setItems(this.getTranslation("view.register.account-type.student"), this.getTranslation("view.register.account-type.company"));
         accountType.setRequiredIndicatorVisible(true);
 
         TextField username = new TextField();
@@ -65,7 +65,7 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
                     try {
                         ProvisionalUserDTO provisionalUserDTO = this.registrationControl.registerProvisionalUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.password.pattern.regexp"));
                         UI.getCurrent().getSession().setAttribute("provisionalUserDTO", provisionalUserDTO);
-                        if(accountType.getValue().equals(this.getTranslation("view.register.accounttype.student"))) {
+                        if(accountType.getValue().equals(this.getTranslation("view.register.account-type.student"))) {
                             this.navigateToStudentProfile();
                         } else {
                             this.navigateToCreateCompanyProfile();

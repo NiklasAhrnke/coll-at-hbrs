@@ -22,8 +22,8 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+
 import org.apache.commons.io.IOUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 
@@ -32,15 +32,16 @@ import javax.annotation.security.RolesAllowed;
 @AnonymousAllowed
 public class CreateCompanyProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    @Autowired
-    private RegistrationControl registrationControl;
+    private final RegistrationControl registrationControl;
 
     @Override
     public String getPageTitle() {
         return this.getTranslation("view.createCompanyProfile.title");
     }
 
-    public CreateCompanyProfileView() {
+    public CreateCompanyProfileView(RegistrationControl registrationControl) {
+        this.registrationControl = registrationControl;
+
         H2 title = new H2();
         title.setText(this.getTranslation("view.createCompanyProfile.title"));
 

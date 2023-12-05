@@ -15,12 +15,11 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MultiFileMemoryBuffer;
 import com.vaadin.flow.data.binder.Binder;
+import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.UserFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
@@ -28,11 +27,10 @@ import javax.annotation.security.RolesAllowed;
 
 @Route("EditStudentProfile")
 @RolesAllowed({Roles.STUDENT})
-public class EditStudentProfileView extends Composite<VerticalLayout> {
+public class EditStudentProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     private final Binder<StudentDTO> studentDTOBinder = new Binder<>(StudentDTO.class);
 
-    H2 title = new H2();
     TextField first_name = new TextField();
     TextField last_name = new TextField();
     TextField degree_program = new TextField();
@@ -42,8 +40,13 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
     TextField phone_number = new TextField();
     MultiFileMemoryBuffer buffer = new MultiFileMemoryBuffer();
     Upload uploadProfilePicture = new Upload(buffer);
-    public EditStudentProfileView(ProfileControl profileControl) {
 
+    @Override
+    public String getPageTitle() {
+        return this.getTranslation("view.editStudentProfile.title");
+    }
+
+    public EditStudentProfileView(ProfileControl profileControl) {
         H2 title = new H2();
         title.setText(this.getTranslation("view.editStudentProfile.title"));
 
@@ -51,28 +54,20 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
         first_name.setLabel(this.getTranslation("view.editStudentProfile.firstname.label"));
         first_name.setRequired(true);
 
-
         last_name.setLabel(this.getTranslation("view.editStudentProfile.lastname.label"));
         last_name.setRequired(true);
 
-
         degree_program.setLabel(this.getTranslation("view.editStudentProfile.studyProgramme.label"));
 
-
         dob.setLabel(this.getTranslation("view.editStudentProfile.dateOfBirth.label"));
-
 
         registration_number.setLabel(this.getTranslation("view.editStudentProfile.matriculationNumber.label"));
         registration_number.setRequired(true);
 
-
         email.setLabel(this.getTranslation("view.editStudentProfile.email.label"));
         email.setRequiredIndicatorVisible(true);
 
-
         phone_number.setLabel(this.getTranslation("view.editStudentProfile.telephone.label"));
-
-
 
         uploadProfilePicture.addSucceededListener(event -> {
            //TODO
@@ -86,7 +81,6 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
         space1.setHeight("1em");
         Label space2 = new Label("");
         space2.setHeight("1em");
-
 
         FormLayout formLayout = new FormLayout();
         formLayout.add(title, first_name, last_name, degree_program, dob, registration_number, email, phone_number, space1, uploadProfilePicture,space2, save);
@@ -121,10 +115,5 @@ public class EditStudentProfileView extends Composite<VerticalLayout> {
         System.out.println(currentUser);
         studentDTOBinder.setBean(currentUser);
         System.out.println("BEAN " + studentDTOBinder.getBean());
-
-
-
     }
-
-
 }

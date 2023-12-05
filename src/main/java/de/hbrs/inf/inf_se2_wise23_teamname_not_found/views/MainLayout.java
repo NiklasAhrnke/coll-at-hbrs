@@ -18,7 +18,6 @@ public class MainLayout extends AppLayout {
     }
 
     private void createHeader() {
-
         H1 logo = new H1("Vaadin CRM");
         logo.addClassNames("text-l", "m-m");
 
@@ -59,6 +58,5 @@ public class MainLayout extends AppLayout {
         header.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
 
         addToNavbar(header);
-
     }
 }

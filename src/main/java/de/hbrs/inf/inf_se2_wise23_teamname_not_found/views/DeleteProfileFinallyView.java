@@ -4,28 +4,35 @@ import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
+
 import com.vaadin.flow.router.Route;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 
 @Route("profile/delete_finally")
 @RolesAllowed({Roles.COMPANY,Roles.STUDENT})
-
 public class DeleteProfileFinallyView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    @Autowired
-    private ProfileControl profileControl;
+    private final ProfileControl profileControl;
 
-    public DeleteProfileFinallyView () {
-        Button delete = new Button("Endgültig löschen?");
+    @Override
+    public String getPageTitle() {
+        return this.getTranslation("view.deleteProfileFinallyView.title");
+    }
+
+    public DeleteProfileFinallyView (ProfileControl profileControl) {
+        this.profileControl = profileControl;
+
+        Button delete = new Button(this.getTranslation("view.deleteProfileFinallyView.delete-finally"));
         delete.addClickListener( event -> {
             try {
-                profileControl.deprecateUser();
+                this.profileControl.deprecateUser();
                 System.out.println("User Status: gelöscht");
+
             } catch (UserDeprecatedException e) {
                 System.out.println("User already deprecated");
             }
@@ -34,10 +41,5 @@ public class DeleteProfileFinallyView extends Composite<VerticalLayout> implemen
         VerticalLayout layout = getContent();
         layout.add(delete);
         layout.setSizeFull();
-    }
-
-    @Override
-    public String getPageTitle() {
-        return null;
     }
 }

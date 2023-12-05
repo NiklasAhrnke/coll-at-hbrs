@@ -17,14 +17,12 @@ import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
-
 import com.vaadin.flow.server.auth.AnonymousAllowed;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-
-import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 
@@ -33,8 +31,7 @@ import javax.annotation.security.RolesAllowed;
 @AnonymousAllowed
 public class CreateStudentProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    @Autowired
-    private RegistrationControl registrationControl;
+    private final RegistrationControl registrationControl;
 
     @Override
     public String getPageTitle() {
@@ -43,7 +40,9 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
 
     private byte[] picture;
 
-    public CreateStudentProfileView() {
+    public CreateStudentProfileView(RegistrationControl registrationControl) {
+        this.registrationControl = registrationControl;
+
         H2 title = new H2();
         title.setText(this.getTranslation("view.createStudentProfile.title"));
 
@@ -137,7 +136,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         });
 
         Button cancel = new Button();
-        cancel.setText(this.getTranslation("view.register.cancel"));
+        cancel.setText(this.getTranslation("view.createStudentProfile.cancel"));
         cancel.addClickListener(event -> this.navigateToLogin());
 
         Label space1 = new Label("");
