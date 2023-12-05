@@ -15,9 +15,11 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentReposit
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ProfileCreationError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+
 import lombok.AllArgsConstructor;
 
 import org.bouncycastle.util.encoders.Hex;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;

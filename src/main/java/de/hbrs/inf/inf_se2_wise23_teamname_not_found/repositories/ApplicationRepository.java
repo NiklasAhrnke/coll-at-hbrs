@@ -14,4 +14,6 @@ public interface ApplicationRepository extends JpaRepository<Application, UUID> 
     List<Application> findApplicationsByStudent_StudentId(UUID studentId);
     Application findApplicationByApplicationId(UUID applicationId);
     void deleteApplicationByApplicationId(UUID applicationId);
+
+    boolean existsByAdvertisement_AdvertisementIdAndStudent_StudentId(UUID advertisementID, UUID studentID);
 }
