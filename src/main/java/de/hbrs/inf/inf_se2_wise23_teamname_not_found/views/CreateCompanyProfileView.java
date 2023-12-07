@@ -14,6 +14,8 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
@@ -23,6 +25,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import org.apache.commons.io.IOUtils;
 
 import javax.annotation.security.RolesAllowed;
@@ -30,7 +33,7 @@ import javax.annotation.security.RolesAllowed;
 @Route("profile/create/company")
 @RolesAllowed({Roles.CREATE_PROFILE})
 @AnonymousAllowed
-public class CreateCompanyProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
+public class CreateCompanyProfileView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
 
     private final RegistrationControl registrationControl;
 
@@ -188,5 +191,13 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
 
     private void navigateToLogin() {
         UI.getCurrent().navigate(LoginView.class);
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent beforeEnterEvent) {
+        String role =(String) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE);
+        if(role != null){
+            beforeEnterEvent.rerouteTo(MainView.class);
+        }
     }
 }
