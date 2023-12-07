@@ -26,7 +26,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
-import org.apache.commons.io.IOUtils;
 
 import javax.annotation.security.RolesAllowed;
 
