@@ -2,44 +2,38 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AddressRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementCategoryRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.EmploymentTypeRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import lombok.AllArgsConstructor;
+
 import org.springframework.stereotype.Component;
 
-import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
 
 @Component
+@AllArgsConstructor
 public class AdvertisementControl {
-    @Autowired
-    AdvertisementCategoryRepository repo;
-    @Autowired
-    EmploymentTypeRepository employmentRepo;
-    @Autowired
-    CompanyRepository companyRepo;
 
+    private final AdvertisementCategoryRepository repo;
+    private final EmploymentTypeRepository employmentRepo;
+    private final CompanyRepository companyRepo;
 
     public List<AdvertisementCategory> getAll(){
         return repo.findAll();
     }
-    public LinkedList<String> getNameList() {
 
+    public LinkedList<String> getNameList() {
         List<AdvertisementCategory> category = repo.findAll();
 
         LinkedList<String> list = new LinkedList<>();
         for(int i = 0; i < category.size(); i++){
             list.add(category.get(i).getName());
-
         }
-
 
         return list;
     }
@@ -47,9 +41,11 @@ public class AdvertisementControl {
     public LinkedList<String> getEmployment() {
         List<EmploymentType> employmentTypes = employmentRepo.findAll();
         LinkedList<String> list = new LinkedList<>();
+
         for(int i = 0; i< employmentTypes.size(); i++){
             list.add(employmentTypes.get(i).getName());
         }
+
         return list;
     }
 
@@ -62,9 +58,5 @@ public class AdvertisementControl {
         add.setAddress(AddressFactory.createAddressDTO(add.getCompany()));
 
         Advertisement advertisement = AdvertisementFactory.createAdvertisement(add);
-
-
-
     }
-
 }

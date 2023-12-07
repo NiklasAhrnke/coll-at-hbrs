@@ -9,25 +9,26 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserNotFoundException;
-import org.springframework.beans.factory.annotation.Autowired;
 
 @Route("login")
 @AnonymousAllowed
 public class LoginView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    @Autowired
-    private LoginControl loginControl;
+    private final LoginControl loginControl;
 
     @Override
     public String getPageTitle() {
         return this.getTranslation("view.login.title");
     }
 
-    public LoginView() {
+    public LoginView(LoginControl loginControl) {
+        this.loginControl = loginControl;
+
         LoginI18n i18n = LoginI18n.createDefault();
 
         LoginI18n.Form form = i18n.getForm();

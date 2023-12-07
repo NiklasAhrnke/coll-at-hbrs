@@ -9,48 +9,40 @@ import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
-
+import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.AdvertisementControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.AdvertisementCategory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.EmploymentType;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementCategoryRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
-
 import javax.annotation.security.RolesAllowed;
-import java.util.LinkedList;
-
 
 @Route("CreateAdvertisement")
 @RolesAllowed({Roles.COMPANY})
-public class CreateAdvertisementView extends Composite<VerticalLayout> {
+public class CreateAdvertisementView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    TextField benefits = new TextField("Benefits");
-    TextField title = new TextField("Job Title");
-    TextField max_salary = new TextField("Maximum Salary");
-    TextField min_salary = new TextField("Minimum Salary");
-    TextField qualifications = new TextField("Qualifications");
-    DatePicker start_off_date = new DatePicker("Starting Date");
-    TextField work_description = new TextField("Work Description");
-    TextField work_hours = new TextField("Work Hours");
-    ComboBox<String> advertisement_category_name= new ComboBox<>("Category");
-    ComboBox<String> employment_type_name = new ComboBox<>("Job Type");
-
+    TextField benefits = new TextField(this.getTranslation("view.CreateAdvertisementView.benefits"));
+    TextField title = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title"));
+    TextField max_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.max-salary"));
+    TextField min_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.min-salary"));
+    TextField qualifications = new TextField(this.getTranslation("view.CreateAdvertisementView.qualifications"));
+    DatePicker start_off_date = new DatePicker(this.getTranslation("view.CreateAdvertisementView.start-off-date"));
+    TextField work_description = new TextField(this.getTranslation("view.CreateAdvertisementView.work-description"));
+    TextField work_hours = new TextField(this.getTranslation("view.CreateAdvertisementView.work-hours"));
+    ComboBox<String> advertisement_category_name= new ComboBox<>(this.getTranslation("view.CreateAdvertisementView.category"));
+    ComboBox<String> employment_type_name = new ComboBox<>(this.getTranslation("view.CreateAdvertisementView.employment-type"));
 
     private final Binder<AdvertisementDTO> applicationDTOBinder = new Binder<>(AdvertisementDTO.class);
 
-    private AdvertisementCategoryRepository advertisementCategoryRepository;
+    @Override
+    public String getPageTitle() {
+        return this.getTranslation("view.CreateAdvertisementView.title");
+    }
+
     public CreateAdvertisementView(AdvertisementControl advertisementControl) {
-
-
         benefits.setRequired(true);
         title.setRequired(true);
         min_salary.setRequired(true);
@@ -68,7 +60,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> {
 
         //advertisement_category_id.setItemLabelGenerator();
 
-        Button save = new Button("Save");
+        Button save = new Button(this.getTranslation("view.CreateAdvertisementView.form.save"));
 
         User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
@@ -78,11 +70,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> {
 
         });
 
-
-
-
         VerticalLayout layout = getContent();
         layout.add(title,work_description,employment_type_name,advertisement_category_name,qualifications,benefits,min_salary,max_salary,work_hours,start_off_date);
-
     }
 }

@@ -7,7 +7,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.DelegatingPasswor
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.TranslationProvider;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.LoginView;
-import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -23,12 +22,12 @@ public class WebSecurityConfig extends VaadinWebSecurity {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-        http.authorizeRequests((auth -> auth
+        /*http.authorizeRequests((auth -> auth
                 .requestMatchers(PathRequest.toH2Console()).permitAll()
         ));
         http.csrf().disable();
-        http.headers().frameOptions().disable();
-        /*
+        http.headers().frameOptions().disable(); */
+
         http.authorizeRequests()
                 .antMatchers("/static/images/**").permitAll();
         super.configure(http);
@@ -37,9 +36,6 @@ public class WebSecurityConfig extends VaadinWebSecurity {
         http.sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 .sessionFixation().migrateSession();
-
-
-         */
     }
 
     @Bean

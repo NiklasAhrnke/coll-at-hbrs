@@ -20,8 +20,13 @@ import javax.annotation.security.RolesAllowed;
 @Route(value = "", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY,Roles.STUDENT})
 public class MainView extends Composite<VerticalLayout> implements HasDynamicTitle {
-    public MainView() {
 
+    @Override
+    public String getPageTitle() {
+        return this.getTranslation("view.main.title");
+    }
+
+    public MainView() {
         TextField searchInput = new TextField();
         searchInput.setPrefixComponent(new Div(new Text(this.getTranslation("view.main.search.input.prefix"))));
         searchInput.setSuffixComponent(VaadinIcon.SEARCH.create());
@@ -48,11 +53,5 @@ public class MainView extends Composite<VerticalLayout> implements HasDynamicTit
 
         VerticalLayout layout = getContent();
         layout.add(searchArea);
-
-    }
-
-    @Override
-    public String getPageTitle() {
-        return this.getTranslation("view.main.title");
     }
 }

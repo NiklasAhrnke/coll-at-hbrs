@@ -30,13 +30,13 @@ import java.util.Collections;
 @AllArgsConstructor
 public class LoginControl {
 
-    private UserRepository userRepository;
-    private CompanyRepository companyRepository;
-    private StudentRepository studentRepository;
-    private ContactRepository contactRepository;
-    private AddressRepository addressRepository;
-    private CurriculumVitaeRepository curriculumVitaeRepository;
-    private PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+    private final CompanyRepository companyRepository;
+    private final StudentRepository studentRepository;
+    private final ContactRepository contactRepository;
+    private final AddressRepository addressRepository;
+    private final CurriculumVitaeRepository curriculumVitaeRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public boolean authenticate(String username, String password) throws UserNotFoundException, PasswordDoesNotMatchException, UserDeprecatedException {
         if(!userRepository.existsByUsername(username)) {

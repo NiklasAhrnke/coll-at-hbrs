@@ -1,14 +1,16 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
+import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
+import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
@@ -16,39 +18,50 @@ import javax.annotation.security.RolesAllowed;
 
 @Route("editCompanyProfile")
 @RolesAllowed({Roles.COMPANY})
-public class EditCompanyProfileView extends VerticalLayout {
+public class EditCompanyProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    TextField industry = new TextField("Indurstry");
-    TextField name = new TextField("Company Name");
-    TextField rating = new TextField("Current Rating");
-    TextField ratingNumber = new TextField("Amount of Ratings");
-    TextField socialMediaFacebook = new TextField("Facebook (Meta)");
-    TextField social_media_instagram = new TextField("Instagram");
-    TextField socialMediaLinkedIn = new TextField("Linked In");
-    TextField socialMediaTikTok = new TextField("Tik Tok");
-    TextField socialMediaX = new TextField("Facebook Link (Meta)");
-    TextField socialMediaXing = new TextField("Facebook Link (Meta)");
-    Button saveButton = new Button("Save");
+    TextField industry = new TextField(this.getTranslation("view.editCompanyProfileView.industry"));
+    TextField name = new TextField(this.getTranslation("view.editCompanyProfileView.company-name"));
+    TextField rating = new TextField(this.getTranslation("view.editCompanyProfileView.current-rating"));
+    TextField ratingNumber = new TextField(this.getTranslation("view.editCompanyProfileView.rating-number"));
+    TextField socialMediaFacebook = new TextField(this.getTranslation("view.editCompanyProfileView.facebook"));
+    TextField social_media_instagram = new TextField(this.getTranslation("view.editCompanyProfileView.instagram"));
+    TextField socialMediaLinkedIn = new TextField(this.getTranslation("view.editCompanyProfileView.linked-in"));
+    TextField socialMediaTikTok = new TextField(this.getTranslation("view.editCompanyProfileView.tiktok"));
+    TextField socialMediaX = new TextField(this.getTranslation("view.editCompanyProfileView.social-x"));
+    TextField socialMediaXing = new TextField(this.getTranslation("view.editCompanyProfileView.xing"));
+    Button saveButton = new Button(this.getTranslation("view.editCompanyProfileView.form.save"));
 
     private final Binder<CompanyDTO> companyDTOBinder = new Binder<>(CompanyDTO.class);
-    public EditCompanyProfileView(ProfileControl profileControl){
+
+    private final ProfileControl profileControl;
+
+    @Override
+    public String getPageTitle() {
+        return this.getTranslation("view.editCompanyProfileView.title");
+    }
+
+    public EditCompanyProfileView(ProfileControl profileControl) {
+        this.profileControl = profileControl;
+
         ratingNumber.setReadOnly(true);
         rating.setReadOnly(true);
 
         saveButton.addClickListener(e -> {
-           CompanyDTO companydata = companyDTOBinder.getBean();
-           if(companydata.getRating() == null){
-               companydata.setRating(0.0d);
+           CompanyDTO companyData = this.companyDTOBinder.getBean();
+           if(companyData.getRating() == null){
+               companyData.setRating(0.0d);
            }
-           if(companydata.getRatingNumber() == null){
-               companydata.setRatingNumber(0);
+           if(companyData.getRatingNumber() == null){
+               companyData.setRatingNumber(0);
            }
-           profileControl.updateProfile(companydata);
+           this.profileControl.updateProfile(companyData);
         });
 
         CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-        companyDTOBinder.setBean(currentUser);
-        companyDTOBinder.bindInstanceFields(this);
-        add(name, industry, rating, ratingNumber, socialMediaFacebook, social_media_instagram, socialMediaX, socialMediaXing, socialMediaLinkedIn, socialMediaTikTok, saveButton);
+        this.companyDTOBinder.setBean(currentUser);
+        this.companyDTOBinder.bindInstanceFields(this);
+
+        this.getContent().add(name, industry, rating, ratingNumber, socialMediaFacebook, social_media_instagram, socialMediaX, socialMediaXing, socialMediaLinkedIn, socialMediaTikTok, saveButton);
     }
 }

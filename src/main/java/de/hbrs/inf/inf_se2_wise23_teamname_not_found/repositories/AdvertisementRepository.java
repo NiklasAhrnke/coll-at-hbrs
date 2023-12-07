@@ -15,5 +15,6 @@ public interface AdvertisementRepository extends JpaRepository<Advertisement, UU
     List<Advertisement> findAdvertisementsByCompany_CompanyId(UUID companyId);
     List<Advertisement> findAdvertisementsByEmploymentType_EmploymentTypeId(UUID employmentTypeId);
     Advertisement findAdvertisementByAdvertisementId(UUID advertisementId);
+    boolean existsByAdvertisementId(UUID advertisementId);
     List<Advertisement> findByWorkDescriptionContainingIgnoreCaseOrTitleContainingIgnoreCase(String termOne, String termTwo);
 }

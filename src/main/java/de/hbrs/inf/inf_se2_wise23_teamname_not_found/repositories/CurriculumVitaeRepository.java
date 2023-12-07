@@ -7,4 +7,6 @@ import java.util.UUID;
 
 public interface CurriculumVitaeRepository extends JpaRepository<CurriculumVitae, UUID> {
     CurriculumVitae findCurriculumVitaeByCurriculumVitaeId(UUID curriculumVitaeId);
+    CurriculumVitae findCurriculumVitaeByHash(String hash);
+    boolean existsByHash(String hash);
 }
