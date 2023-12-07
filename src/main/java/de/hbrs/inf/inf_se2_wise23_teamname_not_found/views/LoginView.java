@@ -1,7 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
-import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.login.LoginForm;
 import com.vaadin.flow.component.login.LoginI18n;
@@ -17,10 +16,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserNotFoundException;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
-
-import javax.annotation.security.RolesAllowed;
 
 @Route("login")
 @AnonymousAllowed

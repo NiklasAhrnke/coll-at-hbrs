@@ -121,7 +121,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
                                 dateOfBirth.getValue(),
                                 Integer.parseInt(matriculationNumber.getValue()),
                                 description.getValue(),
-                                null,
+                                picture,
                                 false,
                                 email.getValue(),
                                 telephone.getValue(),
