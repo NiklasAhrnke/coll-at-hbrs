@@ -1,11 +1,14 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.login.LoginForm;
 import com.vaadin.flow.component.login.LoginI18n;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
@@ -14,10 +17,14 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserNotFoundException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+
+import javax.annotation.security.RolesAllowed;
 
 @Route("login")
 @AnonymousAllowed
-public class LoginView extends Composite<VerticalLayout> implements HasDynamicTitle {
+public class LoginView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
 
     private final LoginControl loginControl;
 
@@ -81,5 +88,13 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
 
     private void navigateToRegisterPage() {
         UI.getCurrent().navigate(RegisterView.class);
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent beforeEnterEvent) {
+        String role =(String) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE);
+        if(role != null){
+            beforeEnterEvent.rerouteTo(MainView.class);
+        }
     }
 }
