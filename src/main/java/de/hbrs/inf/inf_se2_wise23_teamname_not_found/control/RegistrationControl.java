@@ -14,6 +14,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import lombok.AllArgsConstructor;
 
+import org.bouncycastle.util.encoders.Hex;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -22,6 +23,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.UUID;
@@ -134,6 +137,17 @@ public class RegistrationControl {
             String hash,
             byte[] curriculumVitaeData
     ) {
+        if(picture != null) {
+            try {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                byte[] byteHash = messageDigest.digest(picture);
+                hash = new String(Hex.encode(byteHash));
+
+            } catch (NoSuchAlgorithmException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         StudentDTO studentDTO = new StudentDTO(
                 UUID.randomUUID(),
                 firstName,

@@ -36,6 +36,7 @@ import javax.annotation.security.RolesAllowed;
 public class CreateCompanyProfileView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
 
     private final RegistrationControl registrationControl;
+    private byte[] picture;
 
     @Override
     public String getPageTitle() {
@@ -111,9 +112,15 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
         uploadProfilePicture.setAcceptedFileTypes("image/jpeg", "image/png", "image/gif", "image/svg+xml");
-/*        uploadProfilePicture.addSucceededListener(event -> {
-            //TODO
-        });*/
+        uploadProfilePicture.addSucceededListener(event -> {
+            try {
+                if(buffer.getInputStream() != null && buffer.getInputStream().available() > 0) {
+                    this.picture = buffer.getInputStream().readAllBytes();
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        });
 
         Button save = new Button();
         save.setText(this.getTranslation("view.createCompanyProfile.save.text"));
@@ -137,7 +144,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                         socialMediaInstagram.getValue(),
                         socialMediaFacebook.getValue(),
                         socialMediaTikTok.getValue(),
-                        IOUtils.toByteArray(buffer.getInputStream())
+                        picture
                 );
                 this.navigateToMain();
             } catch (Exception e) {
