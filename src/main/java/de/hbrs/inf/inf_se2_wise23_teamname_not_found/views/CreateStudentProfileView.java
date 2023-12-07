@@ -52,48 +52,60 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         TextField firstname = new TextField();
         firstname.setLabel(this.getTranslation("view.createStudentProfile.firstname.label"));
         firstname.setRequired(true);
+        firstname.setId("firstnameTextField");
 
         TextField lastname = new TextField();
         lastname.setLabel(this.getTranslation("view.createStudentProfile.lastname.label"));
         lastname.setRequired(true);
+        lastname.setId("lastnameTextField");
 
         TextField studyProgramme = new TextField();
         studyProgramme.setLabel(this.getTranslation("view.createStudentProfile.studyProgramme.label"));
+        studyProgramme.setId("studyProgrammeTextField");
 
         DatePicker dateOfBirth = new DatePicker();
         dateOfBirth.setLabel(this.getTranslation("view.createStudentProfile.dateOfBirth.label"));
+        dateOfBirth.setId("dateOfBirthDatePicker");
 
         TextField matriculationNumber = new TextField();
         matriculationNumber.setLabel(this.getTranslation("view.createStudentProfile.matriculationNumber.label"));
         matriculationNumber.setRequired(true);
         matriculationNumber.setPattern("^[0-9]{7}$");
+        matriculationNumber.setId("matriculationNumberTextField");
 
         TextArea description = new TextArea();
         description.setLabel(this.getTranslation("view.createStudentProfile.description.label"));
         description.setRequired(true);
+        description.setId("descriptionTextArea");
 
         TextField zipcode = new TextField();
         zipcode.setLabel(this.getTranslation("view.createStudentProfile.zipcode.label"));
         zipcode.setRequired(true);
+        zipcode.setId("zipcodeTextField");
 
         TextField city = new TextField();
         city.setLabel(this.getTranslation("view.createStudentProfile.city.label"));
         city.setRequired(true);
+        city.setId("cityTextField");
 
         TextField street = new TextField();
         street.setLabel(this.getTranslation("view.createStudentProfile.street.label"));
         street.setRequired(true);
+        street.setId("streetTextField");
 
         TextField houseNumber = new TextField();
         houseNumber.setLabel(this.getTranslation("view.createStudentProfile.houseNumber.label"));
         houseNumber.setRequired(true);
+        houseNumber.setId("houseNumberTextField");
 
         EmailField email = new EmailField();
         email.setLabel(this.getTranslation("view.createStudentProfile.email.label"));
         email.setRequiredIndicatorVisible(true);
+        email.setId("emailTextField");
 
         TextField telephone = new TextField();
         telephone.setLabel(this.getTranslation("view.createStudentProfile.telephone.label"));
+        telephone.setId("telephoneTextField");
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
@@ -107,6 +119,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
                 ex.printStackTrace();
             }
         });
+        uploadProfilePicture.setId("uploadProfilePicture");
 
         Button save = new Button();
         save.setText(this.getTranslation("view.createStudentProfile.save.text"));
@@ -137,10 +150,12 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
                         this.navigateToLogin();
                     }
         });
+        save.setId("saveButton");
 
         Button cancel = new Button();
         cancel.setText(this.getTranslation("view.createStudentProfile.cancel"));
         cancel.addClickListener(event -> this.navigateToLogin());
+        cancel.setId("cancelButton");
 
         Label space1 = new Label("");
         space1.setHeight("1em");

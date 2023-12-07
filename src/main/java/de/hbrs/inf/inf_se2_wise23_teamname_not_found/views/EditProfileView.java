@@ -24,6 +24,7 @@ public class EditProfileView extends Composite<VerticalLayout> implements HasDyn
 
     public EditProfileView() {
        Text text = new Text(this.getTranslation("view.editProfileView.error"));
+       text.setId("errorText"); // Added ID to the text
        this.getContent().add(text);
     }
 

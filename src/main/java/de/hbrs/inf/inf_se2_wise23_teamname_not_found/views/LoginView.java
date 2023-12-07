@@ -12,7 +12,6 @@ import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
-
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
@@ -53,6 +52,7 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
 
         LoginForm loginForm = new LoginForm();
         loginForm.setI18n(i18n);
+        loginForm.setId("loginForm"); // Added ID to the login form
 
         VerticalLayout layout = getContent();
         layout.add(loginForm);

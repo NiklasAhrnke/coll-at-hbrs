@@ -36,15 +36,18 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
 
         H2 title = new H2();
         title.setText(this.getTranslation("view.register.title"));
+        title.setId("titleH2"); // Added ID to the title
 
         RadioButtonGroup<String> accountType = new RadioButtonGroup<>();
         accountType.setLabel(this.getTranslation("view.register.account-type.label"));
         accountType.setItems(this.getTranslation("view.register.account-type.student"), this.getTranslation("view.register.account-type.company"));
         accountType.setRequiredIndicatorVisible(true);
+        accountType.setId("accountTypeRadioButtonGroup"); // Added ID to the account type
 
         TextField username = new TextField();
         username.setLabel(this.getTranslation("view.register.username.label"));
         username.setRequired(true);
+        username.setId("usernameTextField"); // Added ID to the username
 
         PasswordField password = new PasswordField();
         password.setLabel(this.getTranslation("view.register.password.label"));
@@ -52,11 +55,13 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         //password.setPattern(this.getTranslation("view.register.password.pattern.regexp"));
         //password.setHelperText(this.getTranslation("view.register.password.helperText"));
         password.setErrorMessage(this.getTranslation("view.register.password.errorMessage"));
+        password.setId("passwordPasswordField"); // Added ID to the password
 
         PasswordField confirmPassword = new PasswordField();
         confirmPassword.setLabel(this.getTranslation("view.register.confirmPassword.label"));
         confirmPassword.setRequired(true);
         confirmPassword.setErrorMessage(this.getTranslation("view.register.confirmPassword.errorMessage"));
+        confirmPassword.setId("confirmPasswordPasswordField"); // Added ID to the confirm password
 
         Button register = new Button();
         register.setText(this.getTranslation("view.register.register.text"));
@@ -83,9 +88,11 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
                         username.setErrorMessage(this.getTranslation("view.register.exception.text.default"));
                     }
         });
+        register.setId("registerButton"); // Added ID to the register button
 
         Label space = new Label("");
         space.setHeight("1em");
+        space.setId("spaceLabel"); // Added ID to the space
 
         FormLayout formLayout = new FormLayout();
         formLayout.add(title, accountType, username, password, confirmPassword,space, register);
@@ -95,16 +102,19 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         formLayout.setColspan(register, 2);
         formLayout.setMaxWidth("700px");
         formLayout.getStyle().set("align-self", "center");
+        formLayout.setId("formLayout"); // Added ID to the form layout
 
         VerticalLayout layout = getContent();
         layout.add(formLayout);
         layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+        layout.setId("registerLayout"); // Added ID to the register layout
 
         Button cancel = new Button();
         cancel.setText(this.getTranslation("view.register.cancel"));
         cancel.addClickListener(event -> this.navigateToLogin());
+        cancel.setId("cancelButton"); // Added ID to the cancel button
         layout.add(cancel);
     }
 
