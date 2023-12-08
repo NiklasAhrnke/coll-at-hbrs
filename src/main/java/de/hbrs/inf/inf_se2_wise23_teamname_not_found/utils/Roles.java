@@ -4,8 +4,6 @@ import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 public class Roles {
-
     public static final String COMPANY = "COMPANY";
     public static final String STUDENT = "STUDENT";
-    public static final String CREATE_PROFILE = "CREATE_PROFILE";
 }

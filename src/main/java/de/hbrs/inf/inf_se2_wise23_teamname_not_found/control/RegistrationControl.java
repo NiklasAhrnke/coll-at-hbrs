@@ -151,7 +151,6 @@ public class RegistrationControl {
         } catch (Exception e) {
             System.out.println("provisional exception printing");
         }
-        return;
     }
 
     public void registerStudent(
@@ -266,10 +265,7 @@ public class RegistrationControl {
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
         } catch (Exception e) {
             System.out.println("provisional exception printing");
-            System.out.println(e.toString());
-            System.out.println(e.getMessage());
         }
-        return;
     }
 
     private void grantRoles(String username, String password, String role) {
