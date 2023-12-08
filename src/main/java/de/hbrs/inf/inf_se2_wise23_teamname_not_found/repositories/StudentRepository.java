@@ -11,8 +11,7 @@ import java.util.UUID;
 public interface StudentRepository extends JpaRepository<Student, UUID> {
     Student findStudentByStudentId(UUID studentId);
     Student findStudentByUser_UserId(UUID userId);
-
     boolean existsByUserUserId(UUID userId);
-
+    boolean existsStudentByRegistrationNumber(Integer registrationNumber);
     Student findStudentByUser(User user);
 }
