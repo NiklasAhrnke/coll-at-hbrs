@@ -41,35 +41,39 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         accountType.setLabel(this.getTranslation("view.register.account-type.label"));
         accountType.setItems(this.getTranslation("view.register.account-type.student"), this.getTranslation("view.register.account-type.company"));
         accountType.setRequiredIndicatorVisible(true);
+        accountType.setValue(this.getTranslation("view.register.account-type.student"));
 
         TextField username = new TextField();
         username.setLabel(this.getTranslation("view.register.username.label"));
+        username.setMaxLength(128);
+        username.setPattern(this.getTranslation("view.register.username.pattern.regexp"));
         username.setRequired(true);
 
         PasswordField password = new PasswordField();
         password.setLabel(this.getTranslation("view.register.password.label"));
+        password.setPattern(this.getTranslation("view.register.password.pattern.regexp"));
+        password.setMaxLength(512);
         password.setRequired(true);
-        //password.setPattern(this.getTranslation("view.register.password.pattern.regexp"));
-        //password.setHelperText(this.getTranslation("view.register.password.helperText"));
-        password.setErrorMessage(this.getTranslation("view.register.password.errorMessage"));
 
         PasswordField confirmPassword = new PasswordField();
         confirmPassword.setLabel(this.getTranslation("view.register.confirmPassword.label"));
         confirmPassword.setRequired(true);
-        confirmPassword.setErrorMessage(this.getTranslation("view.register.confirmPassword.errorMessage"));
 
         Button register = new Button();
         register.setText(this.getTranslation("view.register.register.text"));
         register.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         register.addClickListener(event -> {
                     try {
-                        ProvisionalUserDTO provisionalUserDTO = this.registrationControl.registerProvisionalUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.password.pattern.regexp"));
+                        ProvisionalUserDTO provisionalUserDTO = this.registrationControl.registerProvisionalUser(username.getValue(), password.getValue(), confirmPassword.getValue(), this.getTranslation("view.register.username.pattern.regexp"), this.getTranslation("view.register.password.pattern.regexp"));
                         UI.getCurrent().getSession().setAttribute("provisionalUserDTO", provisionalUserDTO);
                         if(accountType.getValue().equals(this.getTranslation("view.register.account-type.student"))) {
                             this.navigateToStudentProfile();
                         } else {
                             this.navigateToCreateCompanyProfile();
                         }
+                    } catch(UsernameDoesNotMatchRegexException usernameDoesNotMatchRegexException) {
+                        username.setErrorMessage(this.getTranslation("view.register.exception.text.usernameDoesNotMatchRegex"));
+                        username.setInvalid(true);
                     } catch (UserAlreadyExistsException userAlreadyExistsException) {
                         username.setErrorMessage(this.getTranslation("view.register.exception.text.userAlreadyExists"));
                         username.setInvalid(true);
@@ -84,15 +88,20 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
                     }
         });
 
+        Button cancel = new Button();
+        cancel.setText(this.getTranslation("view.register.cancel"));
+        cancel.addClickListener(event -> this.navigateToLogin());
+
         Label space = new Label("");
         space.setHeight("1em");
 
         FormLayout formLayout = new FormLayout();
-        formLayout.add(title, accountType, username, password, confirmPassword,space, register);
+        formLayout.add(title, accountType, username, password, confirmPassword,space, register, cancel);
         formLayout.setColspan(title, 2);
         formLayout.setColspan(accountType, 2);
         formLayout.setColspan(username, 2);
         formLayout.setColspan(register, 2);
+        formLayout.setColspan(cancel, 2);
         formLayout.setMaxWidth("700px");
         formLayout.getStyle().set("align-self", "center");
 
@@ -101,11 +110,6 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
         layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
-
-        Button cancel = new Button();
-        cancel.setText(this.getTranslation("view.register.cancel"));
-        cancel.addClickListener(event -> this.navigateToLogin());
-        layout.add(cancel);
     }
 
     private void navigateToStudentProfile() {
