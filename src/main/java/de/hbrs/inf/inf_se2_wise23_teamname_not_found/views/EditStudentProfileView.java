@@ -50,32 +50,40 @@ public class EditStudentProfileView extends Composite<VerticalLayout> implements
         H2 title = new H2();
         title.setText(this.getTranslation("view.editStudentProfile.title"));
 
-
         first_name.setLabel(this.getTranslation("view.editStudentProfile.firstname.label"));
         first_name.setRequired(true);
+        first_name.setId("firstNameTextField");
 
         last_name.setLabel(this.getTranslation("view.editStudentProfile.lastname.label"));
         last_name.setRequired(true);
+        last_name.setId("lastNameTextField");
 
         degree_program.setLabel(this.getTranslation("view.editStudentProfile.studyProgramme.label"));
+        degree_program.setId("degreeProgramTextField");
 
         dob.setLabel(this.getTranslation("view.editStudentProfile.dateOfBirth.label"));
+        dob.setId("dobDatePicker");
 
         registration_number.setLabel(this.getTranslation("view.editStudentProfile.matriculationNumber.label"));
         registration_number.setRequired(true);
+        registration_number.setId("registrationNumberTextField");
 
         email.setLabel(this.getTranslation("view.editStudentProfile.email.label"));
         email.setRequiredIndicatorVisible(true);
+        email.setId("emailTextField");
 
         phone_number.setLabel(this.getTranslation("view.editStudentProfile.telephone.label"));
+        phone_number.setId("phoneNumberTextField");
 
         uploadProfilePicture.addSucceededListener(event -> {
            //TODO
         });
+        uploadProfilePicture.setId("uploadProfilePictureUpload");
 
         Button save = new Button();
         save.setText(this.getTranslation("view.editStudentProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        save.setId("saveButton");
 
         Label space1 = new Label("");
         space1.setHeight("1em");

@@ -58,6 +58,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         advertisement_category_name.setItems(advertisementControl.getNameList());
         employment_type_name.setItems(advertisementControl.getEmployment());
 
+        setIds();
         //advertisement_category_id.setItemLabelGenerator();
 
         Button save = new Button(this.getTranslation("view.CreateAdvertisementView.form.save"));
@@ -72,5 +73,18 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         VerticalLayout layout = getContent();
         layout.add(title,work_description,employment_type_name,advertisement_category_name,qualifications,benefits,min_salary,max_salary,work_hours,start_off_date);
+    }
+
+    private void setIds() {
+        title.setId("title");
+        work_description.setId("work_description");
+        employment_type_name.setId("employment_type_name");
+        advertisement_category_name.setId("advertisement_category_name");
+        qualifications.setId("qualifications");
+        benefits.setId("benefits");
+        min_salary.setId("min_salary");
+        max_salary.setId("max_salary");
+        work_hours.setId("work_hours");
+        start_off_date.setId("start_off_date");
     }
 }
