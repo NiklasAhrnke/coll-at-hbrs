@@ -98,7 +98,6 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
 
         VerticalLayout layout = getContent();
         layout.add(formLayout);
-        layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
