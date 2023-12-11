@@ -7,9 +7,7 @@ import com.vaadin.flow.component.tabs.Tabs;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.LoginControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 
