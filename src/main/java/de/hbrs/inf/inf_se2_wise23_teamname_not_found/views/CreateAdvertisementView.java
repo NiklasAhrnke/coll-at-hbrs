@@ -3,11 +3,13 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
 
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
@@ -26,9 +28,8 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import javax.annotation.security.RolesAllowed;
 
-@Route("CreateAdvertisement")
+@Route(value = "CreateAdvertisement", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY})
-@AnonymousAllowed
 public class CreateAdvertisementView extends Composite<VerticalLayout> implements HasDynamicTitle {
     private final Binder<AdvertisementDTO> applicationDTOBinder = new Binder<>(AdvertisementDTO.class);
 
@@ -68,9 +69,13 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         TextArea work_description = new TextArea(this.getTranslation("view.CreateAdvertisementView.work-description"));
         work_description.setRequired(true);
 
+        Label space = new Label("");
+        space.setHeight("1em");
+
         //advertisement_category_id.setItemLabelGenerator();
 
         Button createAdvertisementButton = new Button(this.getTranslation("view.CreateAdvertisementView.button.text"));
+        createAdvertisementButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
         User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
@@ -80,7 +85,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         });
 
         FormLayout formlayout = new FormLayout();
-        formlayout.add(title, advertisementType, jobTitle, work_hours, salary, start_off_date, timeLimit, qualifications, work_description, createAdvertisementButton);
+        formlayout.add(title, advertisementType, jobTitle, work_hours, salary, start_off_date, timeLimit, qualifications, work_description, space, createAdvertisementButton);
         formlayout.setColspan(title, 4);
         formlayout.setColspan(advertisementType, 4);
         formlayout.setColspan(jobTitle, 4);
@@ -97,6 +102,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         VerticalLayout layout = getContent();
         layout.add(formlayout);
+        layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
     }
