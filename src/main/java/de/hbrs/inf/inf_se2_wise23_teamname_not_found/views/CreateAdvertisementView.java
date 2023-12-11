@@ -44,7 +44,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         RadioButtonGroup<String> advertisementType = new RadioButtonGroup<>();
         advertisementType.setLabel(this.getTranslation("view.CreateAdvertisementView.advertisementType.label"));
-        advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType-careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType-internshio"), this.getTranslation("view.CreateAdvertisementView.advertisementType-thesis"));
+        advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"), this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
         advertisementType.setRequiredIndicatorVisible(true);
 
         TextField jobTitle = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title.label"));
