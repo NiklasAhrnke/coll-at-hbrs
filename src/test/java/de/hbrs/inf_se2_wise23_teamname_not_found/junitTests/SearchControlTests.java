@@ -39,6 +39,7 @@ public class SearchControlTests {
         assertThrows(EmptySearchException.class, () -> searchControl.searchResults(null, null));
         assertThrows(EmptySearchException.class, () -> searchControl.searchResults("", null));
         assertThrows(EmptySearchException.class, () -> searchControl.searchResults(null, ""));
+        assertThrows(EmptySearchException.class, () -> searchControl.searchResults("", ""));
 
     }
 
