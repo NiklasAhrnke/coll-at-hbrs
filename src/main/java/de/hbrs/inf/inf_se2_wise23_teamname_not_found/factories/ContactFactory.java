@@ -41,4 +41,12 @@ public class ContactFactory {
         contact.setPhone_number(companyDTO.getPhone_number());
         return contact;
     }
+
+    public static ContactDTO createContactDTO(CompanyDTO companyDTO) {
+        ContactDTO contactDTO = new ContactDTO();
+        contactDTO.setContactID(companyDTO.getContactId());
+        contactDTO.setEmail(companyDTO.getEmail());
+        contactDTO.setPhone_number(companyDTO.getPhone_number());
+        return contactDTO;
+    }
 }

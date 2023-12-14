@@ -49,13 +49,12 @@ public class AdvertisementControl {
         return list;
     }
 
-    public void createAdvertisement(AdvertisementDTO add, User user) {
+    public void createAdvertisement(AdvertisementDTO add, CompanyDTO companyDTO) {
         add.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategoryDTO(repo.findAdvertisementCategoriesByName(add.getAdvertisement_category_name())));
         add.setEmploymentType(EmploymentTypeFactory.createEmploymentTypeDTO(employmentRepo.findEmploymentTypeByName(add.getEmployment_type_name())));
-        Company company = companyRepo.findCompanyByUser(user);
-        add.setCompany(CompanyFactory.createCompanyDTO(company,user,user.getContact(), user.getAddress()));
-        add.setContact(ContactFactory.createContactDTO(user.getContact()));
-        add.setAddress(AddressFactory.createAddressDTO(add.getCompany()));
+        add.setCompany(companyDTO);
+        add.setContact(ContactFactory.createContactDTO(companyDTO));
+        add.setAddress(AddressFactory.createAddressDTO(companyDTO));
 
         Advertisement advertisement = AdvertisementFactory.createAdvertisement(add);
     }
