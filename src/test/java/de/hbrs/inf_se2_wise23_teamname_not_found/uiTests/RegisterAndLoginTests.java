@@ -36,7 +36,7 @@ public class RegisterAndLoginTests {
     protected String password = "";
     @BeforeEach
     public void setup(){
-        username = "testStudent" + random.nextInt(0, Integer.MAX_VALUE);
+        username = "testUser" + random.nextInt(0, Integer.MAX_VALUE);
         email = username + "@h-brs.de";
         password = "test"+ random.nextInt(0, Integer.MAX_VALUE) + "!";
     }
@@ -130,41 +130,50 @@ public class RegisterAndLoginTests {
         // wait until register form is loaded
         wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-password-field[2]/input")));
 
-        // enter username
-        driver.findElement(By.xpath("//vaadin-radio-group/vaadin-radio-button[2]/input")).click();
+        // select company account type
+        driver.findElement(By.xpath("//*[@id=\"accountTypeRadioButtonGroup\"]/vaadin-radio-button[2]/input")).click();
 
         // enter username
-        driver.findElement(By.xpath("//vaadin-text-field/input")).sendKeys(username);
+        driver.findElement(By.xpath("//*[@id=\"usernameTextField\"]/input")).click();
+
+        // enter username
+        driver.findElement(By.xpath("//*[@id=\"usernameTextField\"]/input")).sendKeys(username);
 
         // enter password
-        driver.findElement(By.xpath("//vaadin-password-field[1]/input")).sendKeys(password);
+        driver.findElement(By.xpath("//*[@id=\"passwordPasswordField\"]/input")).sendKeys(password);
 
         // enter password again
-        driver.findElement(By.xpath("//vaadin-password-field[2]/input")).sendKeys(password);
+        driver.findElement(By.xpath("//*[@id=\"confirmPasswordPasswordField\"]/input")).sendKeys(password);
 
         // click register button
-        driver.findElement(By.xpath("//vaadin-vertical-layout/vaadin-form-layout/vaadin-button")).click();
+        driver.findElement(By.xpath("//*[@id=\"registerButton\"]")).click();
 
-        // wait until student information form is loaded
+        // wait until company information form is loaded
         wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-text-field[9]/input")));
 
-        // fill in student information (first name, last name, email, address)
-        // enter first name
-        driver.findElement(By.xpath("//vaadin-text-field[1]/input")).sendKeys("Test");
-        // enter last name
-        driver.findElement(By.xpath("//vaadin-text-field[2]/input")).sendKeys("Student");
+        // enter name
+        driver.findElement(By.xpath("//*[@id=\"companyNameTextField\"]/input")).sendKeys("Test Company");
+        // enter branch of industry
+        driver.findElement(By.xpath("//*[@id=\"industryTextField\"]/input")).sendKeys("Test Branch");
+        // enter description
+        driver.findElement(By.xpath("//*[@id=\"descriptionTextArea\"]/textarea")).sendKeys("TestDescription");
         // enter PLZ
-        driver.findElement(By.xpath("//vaadin-text-field[5]/input")).sendKeys("12345");
+        driver.findElement(By.xpath("//*[@id=\"zipcodeTextField\"]/input"))
+                .sendKeys("12345");
         // enter city
-        driver.findElement(By.xpath("//vaadin-text-field[6]/input")).sendKeys("TestCity");
+        driver.findElement(By.xpath("//*[@id=\"cityTextField\"]/input"))
+                .sendKeys("TestCity");
         // enter street
-        driver.findElement(By.xpath("//vaadin-text-field[7]/input")).sendKeys("TestStreet");
+        driver.findElement(By.xpath("//*[@id=\"streetTextField\"]/input"))
+                .sendKeys("TestStreet");
         // enter house number
-        driver.findElement(By.xpath("//vaadin-text-field[8]/input")).sendKeys("1");
+        driver.findElement(By.xpath("//*[@id=\"houseNumberTextField\"]/input"))
+                .sendKeys("1");
         // enter email
-        driver.findElement(By.xpath("//vaadin-text-field[9]/input")).sendKeys(email);
+        driver.findElement(By.xpath("//*[@id=\"emailTextField\"]/input"))
+                .sendKeys(email);
         // press submit button
-        driver.findElement(By.xpath("//vaadin-button[1]")).click();
+        driver.findElement(By.xpath("//*[@id=\"saveButton\"]")).click();
 
         // wait until main page is loaded
         wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("vaadin-icon[icon=\"lumo:bell\"]")));
