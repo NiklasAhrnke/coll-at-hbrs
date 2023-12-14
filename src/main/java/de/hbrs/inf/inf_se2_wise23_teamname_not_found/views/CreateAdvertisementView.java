@@ -1,10 +1,8 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
-
+import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
@@ -17,12 +15,9 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
-
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.AdvertisementControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import javax.annotation.security.RolesAllowed;
 
@@ -76,11 +71,12 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         Button createAdvertisementButton = new Button(this.getTranslation("view.CreateAdvertisementView.button.text"));
         createAdvertisementButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
-        User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+        //User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
         createAdvertisementButton.addClickListener(e -> {
             AdvertisementDTO applicationData = applicationDTOBinder.getBean();
-            advertisementControl.createAdvertisement(applicationData, currentUser);
+            advertisementControl.createAdvertisement(applicationData);
+
         });
 
         FormLayout formlayout = new FormLayout();
