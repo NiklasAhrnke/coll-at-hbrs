@@ -3,10 +3,16 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.button.ButtonVariant;
 
 import com.vaadin.flow.component.datepicker.DatePicker;
+import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
+import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
 import com.vaadin.flow.router.HasDynamicTitle;
@@ -20,21 +26,9 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import javax.annotation.security.RolesAllowed;
 
-@Route("CreateAdvertisement")
+@Route(value = "CreateAdvertisement", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY})
 public class CreateAdvertisementView extends Composite<VerticalLayout> implements HasDynamicTitle {
-
-    TextField benefits = new TextField(this.getTranslation("view.CreateAdvertisementView.benefits"));
-    TextField title = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title"));
-    TextField max_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.max-salary"));
-    TextField min_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.min-salary"));
-    TextField qualifications = new TextField(this.getTranslation("view.CreateAdvertisementView.qualifications"));
-    DatePicker start_off_date = new DatePicker(this.getTranslation("view.CreateAdvertisementView.start-off-date"));
-    TextField work_description = new TextField(this.getTranslation("view.CreateAdvertisementView.work-description"));
-    TextField work_hours = new TextField(this.getTranslation("view.CreateAdvertisementView.work-hours"));
-    ComboBox<String> advertisement_category_name= new ComboBox<>(this.getTranslation("view.CreateAdvertisementView.category"));
-    ComboBox<String> employment_type_name = new ComboBox<>(this.getTranslation("view.CreateAdvertisementView.employment-type"));
-
     private final Binder<AdvertisementDTO> applicationDTOBinder = new Binder<>(AdvertisementDTO.class);
 
     @Override
@@ -43,36 +37,73 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
     }
 
     public CreateAdvertisementView(AdvertisementControl advertisementControl) {
-        benefits.setRequired(true);
-        title.setRequired(true);
-        min_salary.setRequired(true);
-        max_salary.setRequired(true);
-        qualifications.setRequired(true);
-        qualifications.setRequired(true);
-        start_off_date.setRequired(true);
-        start_off_date.setRequired(true);
-        work_description.setRequired(true);
+
+        H2 title = new H2();
+        title.setText(this.getTranslation("view.CreateAdvertisementView.title"));
+
+        RadioButtonGroup<String> advertisementType = new RadioButtonGroup<>();
+        advertisementType.setLabel(this.getTranslation("view.CreateAdvertisementView.advertisementType.label"));
+        advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"), this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
+        advertisementType.setRequiredIndicatorVisible(true);
+
+        TextField jobTitle = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title.label"));
+        jobTitle.setRequired(true);
+
+        TextField work_hours = new TextField(this.getTranslation("view.CreateAdvertisementView.work-hours.label"));
         work_hours.setRequired(true);
-        advertisement_category_name.setRequired(true);
-        employment_type_name.setRequired(true);
-        advertisement_category_name.setItems(advertisementControl.getNameList());
-        employment_type_name.setItems(advertisementControl.getEmployment());
+
+        TextField salary = new TextField(this.getTranslation("view.CreateAdvertisementView.salary.label"));
+        salary.setRequired(true);
+
+        DatePicker start_off_date = new DatePicker(this.getTranslation("view.CreateAdvertisementView.start-off-date.label"));
+        start_off_date.setRequired(true);
+
+        TextField timeLimit = new TextField(this.getTranslation("view.CreateAdvertisementView.timeLimit.label"));
+        timeLimit.setRequired(true);
+
+        TextArea qualifications = new TextArea(this.getTranslation("view.CreateAdvertisementView.qualifications"));
+        qualifications.setRequired(true);
+
+        TextArea work_description = new TextArea(this.getTranslation("view.CreateAdvertisementView.work-description"));
+        work_description.setRequired(true);
+
+        Label space = new Label("");
+        space.setHeight("1em");
 
         setIds();
         //advertisement_category_id.setItemLabelGenerator();
 
-        Button save = new Button(this.getTranslation("view.CreateAdvertisementView.form.save"));
+        Button createAdvertisementButton = new Button(this.getTranslation("view.CreateAdvertisementView.button.text"));
+        createAdvertisementButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
         User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
-        save.addClickListener(e -> {
+        createAdvertisementButton.addClickListener(e -> {
             AdvertisementDTO applicationData = applicationDTOBinder.getBean();
             advertisementControl.createAdvertisement(applicationData, currentUser);
-
         });
 
+        FormLayout formlayout = new FormLayout();
+        formlayout.add(title, advertisementType, jobTitle, work_hours, salary, start_off_date, timeLimit, qualifications, work_description, space, createAdvertisementButton);
+        formlayout.setColspan(title, 4);
+        formlayout.setColspan(advertisementType, 4);
+        formlayout.setColspan(jobTitle, 4);
+        formlayout.setColspan(work_hours, 1);
+        formlayout.setColspan(salary, 1);
+        formlayout.setColspan(start_off_date, 1);
+        formlayout.setColspan(timeLimit, 1);
+        formlayout.setColspan(qualifications, 4);
+        formlayout.setColspan(work_description, 4);
+        formlayout.setColspan(createAdvertisementButton, 4);
+        formlayout.setMaxWidth("700px");
+        formlayout.getStyle().set("align-self", "center");
+        formlayout.setResponsiveSteps(new FormLayout.ResponsiveStep("500px", 4));
+
         VerticalLayout layout = getContent();
-        layout.add(title,work_description,employment_type_name,advertisement_category_name,qualifications,benefits,min_salary,max_salary,work_hours,start_off_date);
+        layout.add(formlayout);
+        layout.setSizeFull();
+        layout.setAlignItems(FlexComponent.Alignment.CENTER);
+        layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
     }
 
     private void setIds() {
