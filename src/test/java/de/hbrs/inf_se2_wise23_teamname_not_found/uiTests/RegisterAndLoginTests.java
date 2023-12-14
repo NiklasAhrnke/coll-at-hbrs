@@ -14,8 +14,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.security.SecureRandom;
 import java.time.Duration;
-import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -27,9 +27,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 public class RegisterAndLoginTests {
-    protected final String username = "testStudent" + new Random().nextInt(Integer.MAX_VALUE);
+    protected final SecureRandom random_number = new SecureRandom();
+    protected final byte bytes[] = new byte[20];
+    protected final String username = "testStudent" + bytes[0];
     protected final String email = username + "@inf.h-brs.de";
-    protected final String password = "test"+ new Random().nextInt(Integer.MAX_VALUE) + "!";
+    protected final String password = "test"+ bytes[1] + "!";
 
     protected final WebDriver driver;
 
@@ -79,7 +81,7 @@ public class RegisterAndLoginTests {
         driver.findElement(By.xpath("//vaadin-text-field[2]/input")).sendKeys("Student");
         // enter Matrikelnummer
         driver.findElement(By.xpath("//vaadin-text-field[4]/input"))
-                .sendKeys(new Random().nextInt(1000000, 9999999) + "");
+                .sendKeys(bytes[2] + "");
         // enter description
         driver.findElement(By.xpath("//vaadin-text-area/textarea")).sendKeys("TestDescription");
         // enter PLZ
