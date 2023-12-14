@@ -35,7 +35,7 @@ public class RegisterAndLoginTests {
     @BeforeEach
     public void setup(){
         username = "testStudent" + random.nextInt(0, Integer.MAX_VALUE);
-        email = username + "@inf.h-brs.de";
+        email = username + "@h-brs.de";
         password = "test"+ random.nextInt(0, Integer.MAX_VALUE) + "!";
     }
 
