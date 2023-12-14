@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 @ExtendWith(SeleniumJupiter.class)
-@ActiveProfiles("local")
+@ActiveProfiles("uitests")
 @SpringBootTest(
         classes = InfSe2Wise23TeamnameNotFoundApplication.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
