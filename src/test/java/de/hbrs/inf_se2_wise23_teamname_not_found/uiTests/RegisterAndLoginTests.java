@@ -2,6 +2,7 @@ package de.hbrs.inf_se2_wise23_teamname_not_found.uiTests;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.InfSe2Wise23TeamnameNotFoundApplication;
 import io.github.bonigarcia.seljup.SeleniumJupiter;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,8 +15,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.security.SecureRandom;
 import java.time.Duration;
-import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -26,11 +27,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         classes = InfSe2Wise23TeamnameNotFoundApplication.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
+
+
 public class RegisterAndLoginTests {
-    public static final Random random = new Random();
-    protected final String username = "testStudent" + random.nextInt(Integer.MAX_VALUE);
-    protected final String email = username + "@inf.h-brs.de";
-    protected final String password = "test"+ random.nextInt(Integer.MAX_VALUE) + "!";
+
+    byte bytes[] = new byte[10];
+    protected String username = "";
+    protected String email = "";
+    protected String password = "";
+    @BeforeAll
+    private void setup(){
+        SecureRandom random = new SecureRandom();
+        random.nextBytes(bytes);
+        username = "testStudent" + bytes[0];
+        email = username + "@inf.h-brs.de";
+        password = "test"+ bytes[1] + "!";
+    }
+
+
 
     protected final WebDriver driver;
 
@@ -80,7 +94,7 @@ public class RegisterAndLoginTests {
         driver.findElement(By.xpath("//vaadin-text-field[2]/input")).sendKeys("Student");
         // enter Matrikelnummer
         driver.findElement(By.xpath("//vaadin-text-field[4]/input"))
-                .sendKeys(new Random().nextInt(1000000, 9999999) + "");
+                .sendKeys(bytes[2] + "");
         // enter description
         driver.findElement(By.xpath("//vaadin-text-area/textarea")).sendKeys("TestDescription");
         // enter PLZ
