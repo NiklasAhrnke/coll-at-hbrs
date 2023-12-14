@@ -1,12 +1,19 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Application;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.CurriculumVitae;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.AdvertisementFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CurriculumVitaeRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ApplicationError;
-
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
-
 import org.bouncycastle.util.encoders.Hex;
 import org.springframework.stereotype.Component;
 
@@ -24,7 +31,14 @@ public class ApplicationControl {
     private final ApplicationRepository applicationRepository;
     private final CurriculumVitaeRepository curriculumVitaeRepository;
 
-    public Set<ApplicationError> apply(@NonNull Student student, @NonNull Advertisement advertisement, String subject, String applicationLetter, byte[] cV) {
+    public Set<ApplicationError> apply(StudentDTO studentDTO, AdvertisementDTO advertisementDTO, String subject, String applicationLetter, byte[] cV){
+        Student student = StudentFactory.createStudent(studentDTO);
+        Advertisement advertisement = AdvertisementFactory.createAdvertisement(advertisementDTO);
+        Set<ApplicationError> errors = this.apply(student, advertisement, subject, applicationLetter, cV);
+        return errors;
+    }
+
+    private Set<ApplicationError> apply(@NonNull Student student, @NonNull Advertisement advertisement, String subject, String applicationLetter, byte[] cV) {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
         if(!this.advertisementRepository.existsByAdvertisementId(advertisement.getAdvertisementId())) {
             errors.add(ApplicationError.Advertisement_Does_Not_Exist);

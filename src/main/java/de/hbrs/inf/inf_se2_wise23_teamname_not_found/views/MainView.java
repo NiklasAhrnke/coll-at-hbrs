@@ -31,11 +31,13 @@ public class MainView extends Composite<VerticalLayout> implements HasDynamicTit
         searchInput.setPrefixComponent(new Div(new Text(this.getTranslation("view.main.search.input.prefix"))));
         searchInput.setSuffixComponent(VaadinIcon.SEARCH.create());
         searchInput.setWidth("20%");
+        searchInput.setId("searchInputTextField"); // Added ID to the search input
 
         TextField locationInput = new TextField();
         locationInput.setPrefixComponent(new Div(new Text(this.getTranslation("view.main.location.input.prefix"))));
         locationInput.setSuffixComponent(VaadinIcon.MAP_MARKER.create());
         locationInput.setWidth("20%");
+        locationInput.setId("locationInputTextField"); // Added ID to the location input
 
         Button searchButton = new Button();
         searchButton.setText(this.getTranslation("view.main.search.button.text"));
@@ -44,14 +46,17 @@ public class MainView extends Composite<VerticalLayout> implements HasDynamicTit
         searchButton.addClickListener(event -> {
             //TODO
         });
+        searchButton.setId("searchButton"); // Added ID to the search button
 
         HorizontalLayout searchArea = new HorizontalLayout();
         searchArea.add(searchInput, locationInput, searchButton);
         searchArea.getStyle().set("align-self", "center");
         searchArea.setWidth("100%");
         searchArea.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+        searchArea.setId("searchAreaLayout"); // Added ID to the search area layout
 
         VerticalLayout layout = getContent();
         layout.add(searchArea);
+        layout.setId("mainLayout"); // Added ID to the main layout
     }
 }

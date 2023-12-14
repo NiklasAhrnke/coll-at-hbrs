@@ -46,77 +46,92 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
         companyName.setLabel(this.getTranslation("view.createCompanyProfile.companyName.label"));
         companyName.setMaxLength(256);
         companyName.setRequired(true);
+        companyName.setId("companyNameTextField");
 
         TextField industry = new TextField();
         industry.setLabel(this.getTranslation("view.createCompanyProfile.industry.label"));
         industry.setMaxLength(128);
         industry.setRequired(true);
+        industry.setId("industryTextField");
 
         TextArea description = new TextArea();
         description.setLabel(this.getTranslation("view.createCompanyProfile.description.label"));
         description.setRequired(false);
         description.setMaxLength(4096);
         description.setHeight("10em");
+        description.setId("descriptionTextArea");
 
         TextField zipcode = new TextField();
         zipcode.setLabel(this.getTranslation("view.createCompanyProfile.zipcode.label"));
         zipcode.setMaxLength(8);
         zipcode.setRequired(true);
+        zipcode.setId("zipcodeTextField");
 
         TextField city = new TextField();
         city.setLabel(this.getTranslation("view.createCompanyProfile.city.label"));
         city.setMaxLength(64);
         city.setRequired(true);
+        city.setId("cityTextField");
 
         TextField street = new TextField();
         street.setLabel(this.getTranslation("view.createCompanyProfile.street.label"));
         street.setMaxLength(256);
         street.setRequired(true);
+        street.setId("streetTextField");
 
         TextField houseNumber = new TextField();
         houseNumber.setLabel(this.getTranslation("view.createCompanyProfile.houseNumber.label"));
         houseNumber.setMaxLength(8);
         houseNumber.setRequired(true);
+        houseNumber.setId("houseNumberTextField");
 
         EmailField email = new EmailField();
         email.setLabel(this.getTranslation("view.createCompanyProfile.email.label"));
         email.setMaxLength(256);
         email.setRequiredIndicatorVisible(true);
+        email.setId("emailTextField");
 
         TextField telephone = new TextField();
         telephone.setLabel(this.getTranslation("view.createCompanyProfile.telephone.label"));
         telephone.setMaxLength(32);
         telephone.setRequired(false);
+        telephone.setId("telephoneTextField");
 
         TextField socialMediaLinkedIn = new TextField();
         socialMediaLinkedIn.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaLinkedIn.label"));
         socialMediaLinkedIn.setMaxLength(1024);
         socialMediaLinkedIn.setRequired(false);
+        socialMediaLinkedIn.setId("socialMediaLinkedInTextField");
 
         TextField socialMediaXing = new TextField();
         socialMediaXing.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaXing.label"));
         socialMediaXing.setMaxLength(1024);
         socialMediaXing.setRequired(false);
+        socialMediaXing.setId("socialMediaXingTextField");
 
         TextField socialMediaX = new TextField();
         socialMediaX.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaX.label"));
         socialMediaX.setMaxLength(1024);
         socialMediaX.setRequired(false);
+        socialMediaX.setId("socialMediaXTextField");
 
         TextField socialMediaInstagram = new TextField();
         socialMediaInstagram.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaInstagram.label"));
         socialMediaInstagram.setMaxLength(1024);
         socialMediaInstagram.setRequired(false);
+        socialMediaInstagram.setId("socialMediaInstagramTextField");
 
         TextField socialMediaFacebook = new TextField();
         socialMediaFacebook.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaFacebook.label"));
         socialMediaFacebook.setMaxLength(1024);
         socialMediaFacebook.setRequired(false);
+        socialMediaFacebook.setId("socialMediaFacebookTextField");
 
         TextField socialMediaTikTok = new TextField();
         socialMediaTikTok.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaTikTok.label"));
         socialMediaTikTok.setMaxLength(1024);
         socialMediaTikTok.setRequired(false);
+        socialMediaTikTok.setId("socialMediaTikTokTextField");
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
@@ -132,6 +147,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                 ex.printStackTrace();
             }
         });
+        uploadProfilePicture.setId("uploadProfilePicture");
 
         Button save = new Button();
         save.setText(this.getTranslation("view.createCompanyProfile.save.text"));
@@ -187,10 +203,12 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                 companyName.setInvalid(true);
             }
         });
+        save.setId("saveButton");
 
         Button cancel = new Button();
         cancel.setText(this.getTranslation("view.register.cancel"));
         cancel.addClickListener(event -> this.navigateToLogin());
+        cancel.setId("cancelButton");
 
         Label space1 = new Label("");
         space1.setHeight("1em");

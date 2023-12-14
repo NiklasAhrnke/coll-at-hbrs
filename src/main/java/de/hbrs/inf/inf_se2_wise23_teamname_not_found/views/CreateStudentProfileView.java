@@ -50,60 +50,72 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         firstname.setLabel(this.getTranslation("view.createStudentProfile.firstname.label"));
         firstname.setMaxLength(64);
         firstname.setRequired(true);
+        firstname.setId("firstnameTextField");
 
         TextField lastname = new TextField();
         lastname.setLabel(this.getTranslation("view.createStudentProfile.lastname.label"));
         lastname.setMaxLength(64);
         lastname.setRequired(true);
+        lastname.setId("lastnameTextField");
 
         TextField studyProgramme = new TextField();
         studyProgramme.setLabel(this.getTranslation("view.createStudentProfile.studyProgramme.label"));
         studyProgramme.setMaxLength(256);
         studyProgramme.setRequired(true);
+        studyProgramme.setId("studyProgrammeTextField");
 
         DatePicker dateOfBirth = new DatePicker();
         dateOfBirth.setLabel(this.getTranslation("view.createStudentProfile.dateOfBirth.label"));
         dateOfBirth.setRequired(true);
+        dateOfBirth.setId("dateOfBirthDatePicker");
 
         TextField matriculationNumber = new TextField();
         matriculationNumber.setLabel(this.getTranslation("view.createStudentProfile.matriculationNumber.label"));
         matriculationNumber.setMaxLength(7);
         matriculationNumber.setRequired(true);
         matriculationNumber.setPattern("^[0-9]{7}$");
+        matriculationNumber.setId("matriculationNumberTextField");
 
         TextArea description = new TextArea();
         description.setLabel(this.getTranslation("view.createStudentProfile.description.label"));
         description.setMaxLength(4096);
         description.setRequired(false);
         description.setHeight("10em");
+        description.setId("descriptionTextArea");
 
         TextField zipcode = new TextField();
         zipcode.setLabel(this.getTranslation("view.createStudentProfile.zipcode.label"));
         zipcode.setMaxLength(8);
         zipcode.setRequired(true);
+        zipcode.setId("zipcodeTextField");
 
         TextField city = new TextField();
         city.setLabel(this.getTranslation("view.createStudentProfile.city.label"));
         city.setMaxLength(64);
         city.setRequired(true);
+        city.setId("cityTextField");
 
         TextField street = new TextField();
         street.setLabel(this.getTranslation("view.createStudentProfile.street.label"));
         street.setMaxLength(256);
         street.setRequired(true);
+        street.setId("streetTextField");
 
         TextField houseNumber = new TextField();
         houseNumber.setLabel(this.getTranslation("view.createStudentProfile.houseNumber.label"));
         houseNumber.setMaxLength(8);
         houseNumber.setRequired(true);
+        houseNumber.setId("houseNumberTextField");
 
         EmailField email = new EmailField();
         email.setLabel(this.getTranslation("view.createStudentProfile.email.label"));
         email.setMaxLength(256);
         email.setRequiredIndicatorVisible(true);
+        email.setId("emailTextField");
 
         TextField telephone = new TextField();
         telephone.setLabel(this.getTranslation("view.createStudentProfile.telephone.label"));
+        telephone.setId("telephoneTextField");
         telephone.setMaxLength(32);
 
         MemoryBuffer buffer = new MemoryBuffer();
@@ -120,6 +132,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
                 ex.printStackTrace();
             }
         });
+        uploadProfilePicture.setId("uploadProfilePicture");
 
         MemoryBuffer buffer2 = new MemoryBuffer();
         Upload uploadCV = new Upload(buffer2);
@@ -200,10 +213,12 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
                         firstname.setInvalid(true);
                     }
         });
+        save.setId("saveButton");
 
         Button cancel = new Button();
         cancel.setText(this.getTranslation("view.createStudentProfile.cancel"));
         cancel.addClickListener(event -> this.navigateToLogin());
+        cancel.setId("cancelButton");
 
         Label space1 = new Label("");
         space1.setHeight("1em");
