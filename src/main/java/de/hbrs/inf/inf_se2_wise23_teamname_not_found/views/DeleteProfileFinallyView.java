@@ -28,6 +28,7 @@ public class DeleteProfileFinallyView extends Composite<VerticalLayout> implemen
         this.profileControl = profileControl;
 
         Button delete = new Button(this.getTranslation("view.deleteProfileFinallyView.delete-finally"));
+        delete.setId("deleteButton"); // Added ID to the delete button
         delete.addClickListener( event -> {
             try {
                 this.profileControl.deprecateUser();

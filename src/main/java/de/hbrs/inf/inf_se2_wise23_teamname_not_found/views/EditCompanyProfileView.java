@@ -62,6 +62,22 @@ public class EditCompanyProfileView extends Composite<VerticalLayout> implements
         this.companyDTOBinder.setBean(currentUser);
         this.companyDTOBinder.bindInstanceFields(this);
 
+        setIds();
+
         this.getContent().add(name, industry, rating, ratingNumber, socialMediaFacebook, social_media_instagram, socialMediaX, socialMediaXing, socialMediaLinkedIn, socialMediaTikTok, saveButton);
+    }
+
+    private void setIds() {
+        name.setId("nameTextField");
+        industry.setId("industryTextField");
+        rating.setId("ratingTextField");
+        ratingNumber.setId("ratingNumberTextField");
+        socialMediaFacebook.setId("socialMediaFacebookTextField");
+        social_media_instagram.setId("socialMediaInstagramTextField");
+        socialMediaLinkedIn.setId("socialMediaLinkedInTextField");
+        socialMediaTikTok.setId("socialMediaTikTokTextField");
+        socialMediaX.setId("socialMediaXTextField");
+        socialMediaXing.setId("socialMediaXingTextField");
+        saveButton.setId("saveButton");
     }
 }
