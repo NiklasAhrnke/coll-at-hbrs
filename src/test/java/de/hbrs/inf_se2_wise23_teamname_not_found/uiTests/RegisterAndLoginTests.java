@@ -7,7 +7,9 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -88,7 +90,9 @@ public class RegisterAndLoginTests {
         // enter study program
         driver.findElement(By.xpath("//*[@id=\"studyProgrammeTextField\"]/input")).sendKeys("TestStudyProgram");
         // enter birthday
-        driver.findElement(By.xpath("//*[@id=\"dateOfBirthDatePicker\"]/input")).sendKeys("01.01.2000");
+        WebElement birthday = driver.findElement(By.xpath("//*[@id=\"dateOfBirthDatePicker\"]/input"));
+        birthday.sendKeys("1/1/2000\n");
+        birthday.sendKeys(Keys.ENTER);
         // enter Matrikelnummer
         driver.findElement(By.xpath("//*[@id=\"matriculationNumberTextField\"]/input"))
                 .sendKeys(random.nextInt(1000000, 9999999) + "");
