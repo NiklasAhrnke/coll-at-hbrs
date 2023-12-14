@@ -104,6 +104,9 @@ public class RegisterAndLoginTests {
         driver.findElement(By.xpath("//*[@id=\"houseNumberTextField\"]/input")).sendKeys("1");
         // enter email
         driver.findElement(By.xpath("//*[@id=\"emailTextField\"]/input")).sendKeys(email);
+        // enter phone number
+        driver.findElement(By.xpath("//*[@id=\"telephoneTextField\"]/input"))
+                .sendKeys("0178589490654");
         // press submit button
         driver.findElement(By.xpath("//*[@id=\"saveButton\"]")).click();
 
