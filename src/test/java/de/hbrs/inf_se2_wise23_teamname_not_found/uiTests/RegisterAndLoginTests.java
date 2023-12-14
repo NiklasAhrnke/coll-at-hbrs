@@ -93,7 +93,7 @@ public class RegisterAndLoginTests {
         driver.findElement(By.xpath("//*[@id=\"matriculationNumberTextField\"]/input"))
                 .sendKeys(random.nextInt(1000000, 9999999) + "");
         // enter description
-        driver.findElement(By.xpath("//*[@id=\"descriptionTextArea\"]/input")).sendKeys("TestDescription");
+        driver.findElement(By.xpath("//*[@id=\"descriptionTextArea\"]/textarea")).sendKeys("TestDescription");
         // enter PLZ
         driver.findElement(By.xpath("//*[@id=\"zipcodeTextField\"]/input")).sendKeys("12345");
         // enter city
