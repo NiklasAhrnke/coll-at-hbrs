@@ -81,11 +81,11 @@ public class RegistrationControl {
             String socialMediaTikTok,
             byte[] picture
             ) throws CompanyDoesNotMatchRegexException, IndustryDoesNotMatchRegexException, TownDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, EmailDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException {
-        Pattern pattern = Pattern.compile("\\S{1,256}");
+        Pattern pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(companyName).matches()) {
             throw new CompanyDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\S{1,128}");
+        pattern = Pattern.compile(".{1,128}");
         if(!pattern.matcher(industry).matches()) {
             throw new IndustryDoesNotMatchRegexException();
         }
@@ -93,11 +93,11 @@ public class RegistrationControl {
         if(!pattern.matcher(zipCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\S{1,64}");
+        pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\S{1,256}");
+        pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
@@ -170,15 +170,15 @@ public class RegistrationControl {
             String town,
             byte[] curriculumVitaeData
     ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
-        Pattern pattern = Pattern.compile("\\S{1,64}");
+        Pattern pattern = Pattern.compile("\\.{1,64}");
         if(!pattern.matcher(firstName).matches()) {
             throw new FirstNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\S{1,64}");
+        pattern = Pattern.compile("\\.{1,64}");
         if(!pattern.matcher(lastName).matches()) {
             throw new LastNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\S{1,256}");
+        pattern = Pattern.compile("\\.{1,256}");
         if(!pattern.matcher(degreeProgram).matches()) {
             throw new DegreeProgramDoesNotMatchRegexException();
         }
@@ -193,11 +193,11 @@ public class RegistrationControl {
         if(!pattern.matcher(postalCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\S{1,64}");
+        pattern = Pattern.compile("\\.{1,64}");
         if(!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\S{1,256}");
+        pattern = Pattern.compile("\\.{1,256}");
         if(!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
