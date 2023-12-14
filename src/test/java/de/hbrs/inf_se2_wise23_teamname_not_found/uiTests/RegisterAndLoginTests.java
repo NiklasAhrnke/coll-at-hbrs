@@ -27,9 +27,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 public class RegisterAndLoginTests {
-    protected final String username = "testStudent" + new Random().nextInt(Integer.MAX_VALUE);
+    public static final Random random = new Random();
+    protected final String username = "testStudent" + random.nextInt(Integer.MAX_VALUE);
     protected final String email = username + "@inf.h-brs.de";
-    protected final String password = "test"+ new Random().nextInt(Integer.MAX_VALUE) + "!";
+    protected final String password = "test"+ random.nextInt(Integer.MAX_VALUE) + "!";
 
     protected final WebDriver driver;
 
