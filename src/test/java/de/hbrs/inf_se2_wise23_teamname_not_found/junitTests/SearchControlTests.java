@@ -84,11 +84,11 @@ public class SearchControlTests {
         }
     }
 
-    @DisplayName("searchResults returns list of AdvertisementDTOs when results are found by Loaction")
+    @DisplayName("searchResults returns list of AdvertisementDTOs when results are found by Location")
     @Test
     void testSearchAdvertisementByLocation() {
         try {
-            Mockito.when(advertisementRepository.findAdvertisementsByAddress_TownIgnoreCase("test")).thenReturn(advertisements);
+            Mockito.when(advertisementRepository.findByAddressTownContainingIgnoreCase("test")).thenReturn(advertisements);
             assertEquals(advertisementDTOS,searchControl.searchResults("test", "test"));
         } catch (EmptySearchException e) {
             fail();
@@ -100,7 +100,7 @@ public class SearchControlTests {
     void testDuplicate() {
         try {
             Mockito.when(advertisementRepository.findByWorkDescriptionContainingIgnoreCaseOrTitleContainingIgnoreCase("test", "test")).thenReturn(advertisements);
-            Mockito.when(advertisementRepository.findAdvertisementsByAddress_TownIgnoreCase("test")).thenReturn(advertisements);
+            Mockito.when(advertisementRepository.findByAddressTownContainingIgnoreCase("test")).thenReturn(advertisements);
             assertEquals(advertisementDTOS,searchControl.searchResults("test", "test"));
         } catch (EmptySearchException e) {
             fail();
