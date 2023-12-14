@@ -8,6 +8,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.AdvertisementCateg
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Contact;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.EmploymentType;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.AdvertisementFactory;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -33,6 +34,25 @@ public class SearchControlTests {
     @InjectMocks
     private SearchControl searchControl;
 
+    private List<Advertisement> advertisements;
+    List<AdvertisementDTO> advertisementDTOS;
+    Advertisement advertisement;
+
+    @BeforeEach
+    void setup(){
+        advertisements = new LinkedList<>();
+        advertisementDTOS = new ArrayList<>();
+        advertisement = new Advertisement();
+        advertisement.setAdvertisementCategory(new AdvertisementCategory());
+        advertisement.setContact(new Contact());
+        advertisement.setEmploymentType(new EmploymentType());
+        AdvertisementDTO advertisementDTO = AdvertisementFactory.createAdvertisementDTO(advertisement);
+        advertisements.add(advertisement);
+        advertisementDTOS.add(advertisementDTO);
+
+    }
+    
+
     @DisplayName("searchResults throws EmptySearchException when searchTerm is null or empty")
     @Test
     void testSearchResultsThrowException() {
@@ -57,15 +77,6 @@ public class SearchControlTests {
     @Test
     void testSearchAdvertisementByTerm() {
         try {
-            List<Advertisement> advertisements = new LinkedList<>();
-            List<AdvertisementDTO> advertisementDTOS = new ArrayList<>();
-            Advertisement advertisement = new Advertisement();
-            advertisement.setAdvertisementCategory(new AdvertisementCategory());
-            advertisement.setContact(new Contact());
-            advertisement.setEmploymentType(new EmploymentType());
-            AdvertisementDTO advertisementDTO = AdvertisementFactory.createAdvertisementDTO(advertisement);
-            advertisements.add(advertisement);
-            advertisementDTOS.add(advertisementDTO);
             Mockito.when(advertisementRepository.findByWorkDescriptionContainingIgnoreCaseOrTitleContainingIgnoreCase("test", "test")).thenReturn(advertisements);
             assertEquals(advertisementDTOS,searchControl.searchResults("test", "test"));
         } catch (EmptySearchException e) {
@@ -77,15 +88,6 @@ public class SearchControlTests {
     @Test
     void testSearchAdvertisementByLocation() {
         try {
-            List<Advertisement> advertisements = new LinkedList<>();
-            List<AdvertisementDTO> advertisementDTOS = new ArrayList<>();
-            Advertisement advertisement = new Advertisement();
-            advertisement.setAdvertisementCategory(new AdvertisementCategory());
-            advertisement.setContact(new Contact());
-            advertisement.setEmploymentType(new EmploymentType());
-            AdvertisementDTO advertisementDTO = AdvertisementFactory.createAdvertisementDTO(advertisement);
-            advertisements.add(advertisement);
-            advertisementDTOS.add(advertisementDTO);
             Mockito.when(advertisementRepository.findAdvertisementsByAddress_TownIgnoreCase("test")).thenReturn(advertisements);
             assertEquals(advertisementDTOS,searchControl.searchResults("test", "test"));
         } catch (EmptySearchException e) {
@@ -97,15 +99,6 @@ public class SearchControlTests {
     @Test
     void testDuplicate() {
         try {
-            List<Advertisement> advertisements = new LinkedList<>();
-            List<AdvertisementDTO> advertisementDTOS = new ArrayList<>();
-            Advertisement advertisement = new Advertisement();
-            advertisement.setAdvertisementCategory(new AdvertisementCategory());
-            advertisement.setContact(new Contact());
-            advertisement.setEmploymentType(new EmploymentType());
-            AdvertisementDTO advertisementDTO = AdvertisementFactory.createAdvertisementDTO(advertisement);
-            advertisements.add(advertisement);
-            advertisementDTOS.add(advertisementDTO);
             Mockito.when(advertisementRepository.findByWorkDescriptionContainingIgnoreCaseOrTitleContainingIgnoreCase("test", "test")).thenReturn(advertisements);
             Mockito.when(advertisementRepository.findAdvertisementsByAddress_TownIgnoreCase("test")).thenReturn(advertisements);
             assertEquals(advertisementDTOS,searchControl.searchResults("test", "test"));
