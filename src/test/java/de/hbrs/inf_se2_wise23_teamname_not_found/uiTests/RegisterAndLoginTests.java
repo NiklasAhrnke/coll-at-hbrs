@@ -2,7 +2,7 @@ package de.hbrs.inf_se2_wise23_teamname_not_found.uiTests;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.InfSe2Wise23TeamnameNotFoundApplication;
 import io.github.bonigarcia.seljup.SeleniumJupiter;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,24 +27,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         classes = InfSe2Wise23TeamnameNotFoundApplication.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
-
-
 public class RegisterAndLoginTests {
-
-    byte bytes[] = new byte[10];
+    SecureRandom random = new SecureRandom();
     protected String username = "";
     protected String email = "";
     protected String password = "";
-    @BeforeAll
-    private void setup(){
-        SecureRandom random = new SecureRandom();
-        random.nextBytes(bytes);
-        username = "testStudent" + bytes[0];
+    @BeforeEach
+    public void setup(){
+        username = "testStudent" + random.nextInt(0, Integer.MAX_VALUE);
         email = username + "@inf.h-brs.de";
-        password = "test"+ bytes[1] + "!";
+        password = "test"+ random.nextInt(0, Integer.MAX_VALUE) + "!";
     }
-
-
 
     protected final WebDriver driver;
 
