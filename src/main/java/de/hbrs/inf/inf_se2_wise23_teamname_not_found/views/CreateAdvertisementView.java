@@ -2,7 +2,7 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
@@ -40,32 +40,39 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         advertisementType.setLabel(this.getTranslation("view.CreateAdvertisementView.advertisementType.label"));
         advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"), this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
         advertisementType.setRequiredIndicatorVisible(true);
+        advertisementType.setId("advertisementTypeRadioButtonGroup");
 
         TextField jobTitle = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title.label"));
         jobTitle.setRequired(true);
+        jobTitle.setId("jobTitleTextField");
 
         TextField work_hours = new TextField(this.getTranslation("view.CreateAdvertisementView.work-hours.label"));
         work_hours.setRequired(true);
+        work_hours.setId("workHoursTextField");
 
         TextField salary = new TextField(this.getTranslation("view.CreateAdvertisementView.salary.label"));
         salary.setRequired(true);
+        salary.setId("salaryTextField");
 
         DatePicker start_off_date = new DatePicker(this.getTranslation("view.CreateAdvertisementView.start-off-date.label"));
         start_off_date.setRequired(true);
+        start_off_date.setId("startOffDatePicker");
 
         TextField timeLimit = new TextField(this.getTranslation("view.CreateAdvertisementView.timeLimit.label"));
         timeLimit.setRequired(true);
+        timeLimit.setId("timeLimitTextField");
 
         TextArea qualifications = new TextArea(this.getTranslation("view.CreateAdvertisementView.qualifications"));
         qualifications.setRequired(true);
+        qualifications.setId("qualificationsTextArea");
 
         TextArea work_description = new TextArea(this.getTranslation("view.CreateAdvertisementView.work-description"));
         work_description.setRequired(true);
+        work_description.setId("workDescriptionTextArea");
 
         Label space = new Label("");
         space.setHeight("1em");
 
-        setIds();
         //advertisement_category_id.setItemLabelGenerator();
 
         Button createAdvertisementButton = new Button(this.getTranslation("view.CreateAdvertisementView.button.text"));
@@ -100,18 +107,5 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
-    }
-
-    private void setIds() {
-        title.setId("title");
-        work_description.setId("work_description");
-        employment_type_name.setId("employment_type_name");
-        advertisement_category_name.setId("advertisement_category_name");
-        qualifications.setId("qualifications");
-        benefits.setId("benefits");
-        min_salary.setId("min_salary");
-        max_salary.setId("max_salary");
-        work_hours.setId("work_hours");
-        start_off_date.setId("start_off_date");
     }
 }
