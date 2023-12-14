@@ -105,7 +105,7 @@ public class RegistrationControl {
         if(!pattern.matcher(houseNumber).matches()) {
             throw new HouseNumberDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("^\\S{1,150}@\\S{1,102}\\.\\S{1,4}$");
+        pattern = Pattern.compile("^\\S{1,140}@\\S{1,102}\\.\\S{1,14}$");
         if(!pattern.matcher(email).matches()) {
             throw new EmailDoesNotMatchRegexException();
         }
@@ -170,15 +170,15 @@ public class RegistrationControl {
             String town,
             byte[] curriculumVitaeData
     ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
-        Pattern pattern = Pattern.compile("\\.{1,64}");
+        Pattern pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(firstName).matches()) {
             throw new FirstNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\.{1,64}");
+        pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(lastName).matches()) {
             throw new LastNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\.{1,256}");
+        pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(degreeProgram).matches()) {
             throw new DegreeProgramDoesNotMatchRegexException();
         }
@@ -193,11 +193,11 @@ public class RegistrationControl {
         if(!pattern.matcher(postalCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\.{1,64}");
+        pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\.{1,256}");
+        pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
@@ -205,7 +205,7 @@ public class RegistrationControl {
         if(!pattern.matcher(houseNumber).matches()) {
             throw new HouseNumberDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("^\\S{1,150}@\\S{1,102}\\.\\S{1,4}$");
+        pattern = Pattern.compile("^\\S{1,140}@\\S{1,102}\\.\\S{1,14}$");
         if(!pattern.matcher(email).matches()) {
             throw new EmailDoesNotMatchRegexException();
         }
