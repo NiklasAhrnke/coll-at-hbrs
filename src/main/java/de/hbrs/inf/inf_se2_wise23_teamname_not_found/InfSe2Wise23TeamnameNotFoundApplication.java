@@ -11,8 +11,6 @@ import java.sql.SQLException;
 import org.h2.tools.Server;
 import org.springframework.context.annotation.Profile;
 
-import javax.print.attribute.standard.Severity;
-
 @Theme("my-theme")
 @SpringBootApplication
 public class InfSe2Wise23TeamnameNotFoundApplication extends SpringBootServletInitializer implements AppShellConfigurator {

@@ -4,6 +4,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotEqualConfirmException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordDoesNotMatchRegexException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserAlreadyExistsException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UsernameDoesNotMatchRegexException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,7 +14,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,14 +45,14 @@ public class RegistrationControlTest {
     @Test
     public void testRegisterProvisionalUserAlreadyExists() {
         Mockito.when(userRepository.existsByUsername("user")).thenReturn(true);
-        assertThrows(UserAlreadyExistsException.class, () -> registrationControl.registerProvisionalUser("user", "password", "password", "regex"));
+        assertThrows(UserAlreadyExistsException.class, () -> registrationControl.registerProvisionalUser("user", "password", "password", "usernameRegex", "passwordRegex"));
     }
 
     @DisplayName("RegistrationControls registerProvisionalUser throws PasswordDoesNotEqualConfirmException when password does not match confirm password")
     @Test
     public void testRegisterProvisionalUserPasswordMatch() {
         Mockito.when(userRepository.existsByUsername("user")).thenReturn(false);
-        assertThrows(PasswordDoesNotEqualConfirmException.class, () -> registrationControl.registerProvisionalUser("user", "password", "wrongpassword", "regex"));
+        assertThrows(PasswordDoesNotEqualConfirmException.class, () -> registrationControl.registerProvisionalUser("user", "password", "wrongpassword", "usernameRegex", "passwordRegex"));
     }
 
     @DisplayName("RegistrationControls registerProvisionalUser returns ProvisionalUserDTO correctly")
@@ -61,9 +61,9 @@ public class RegistrationControlTest {
         Mockito.when(userRepository.existsByUsername("user")).thenReturn(false);
         ProvisionalUserDTO provisionalUserDTO = new ProvisionalUserDTO("user", "password");
         try {
-            assertEquals(provisionalUserDTO, registrationControl.registerProvisionalUser("user", "password", "password", "regex"));
+            assertEquals(provisionalUserDTO, registrationControl.registerProvisionalUser("user", "password", "password", "usernameRegex", "passwordRegex"));
         }
-        catch (UserAlreadyExistsException | PasswordDoesNotEqualConfirmException | PasswordDoesNotMatchRegexException e) {
+        catch (UsernameDoesNotMatchRegexException | UserAlreadyExistsException | PasswordDoesNotEqualConfirmException | PasswordDoesNotMatchRegexException e) {
             fail();
         }
     }

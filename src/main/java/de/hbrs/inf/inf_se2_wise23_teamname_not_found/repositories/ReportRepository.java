@@ -1,0 +1,12 @@
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories;
+
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Report;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface ReportRepository extends JpaRepository<Report, UUID> {
+
+    List<Report> findReportsByReporteeAndAndReporter(UUID reportee, UUID reporter);
+}

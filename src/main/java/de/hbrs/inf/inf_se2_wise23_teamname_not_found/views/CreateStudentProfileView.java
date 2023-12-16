@@ -15,21 +15,20 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
-import com.vaadin.flow.router.HasDynamicTitle;
-import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.*;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
-import javax.annotation.security.RolesAllowed;
+import java.util.Optional;
 
 @Route("profile/create/student")
-@RolesAllowed({Roles.CREATE_PROFILE})
 @AnonymousAllowed
-public class CreateStudentProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {
+public class CreateStudentProfileView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver, BeforeLeaveObserver {
 
     private final RegistrationControl registrationControl;
 
@@ -39,6 +38,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
     }
 
     private byte[] picture;
+    private byte[] cV;
 
     public CreateStudentProfileView(RegistrationControl registrationControl) {
         this.registrationControl = registrationControl;
@@ -48,57 +48,101 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
 
         TextField firstname = new TextField();
         firstname.setLabel(this.getTranslation("view.createStudentProfile.firstname.label"));
+        firstname.setMaxLength(64);
         firstname.setRequired(true);
+        firstname.setId("firstnameTextField");
 
         TextField lastname = new TextField();
         lastname.setLabel(this.getTranslation("view.createStudentProfile.lastname.label"));
+        lastname.setMaxLength(64);
         lastname.setRequired(true);
+        lastname.setId("lastnameTextField");
 
         TextField studyProgramme = new TextField();
         studyProgramme.setLabel(this.getTranslation("view.createStudentProfile.studyProgramme.label"));
+        studyProgramme.setMaxLength(256);
+        studyProgramme.setRequired(true);
+        studyProgramme.setId("studyProgrammeTextField");
 
         DatePicker dateOfBirth = new DatePicker();
         dateOfBirth.setLabel(this.getTranslation("view.createStudentProfile.dateOfBirth.label"));
+        dateOfBirth.setRequired(true);
+        dateOfBirth.setId("dateOfBirthDatePicker");
 
         TextField matriculationNumber = new TextField();
         matriculationNumber.setLabel(this.getTranslation("view.createStudentProfile.matriculationNumber.label"));
+        matriculationNumber.setMaxLength(7);
         matriculationNumber.setRequired(true);
         matriculationNumber.setPattern("^[0-9]{7}$");
+        matriculationNumber.setId("matriculationNumberTextField");
 
         TextArea description = new TextArea();
         description.setLabel(this.getTranslation("view.createStudentProfile.description.label"));
-        description.setRequired(true);
+        description.setMaxLength(4096);
+        description.setRequired(false);
+        description.setHeight("10em");
+        description.setId("descriptionTextArea");
 
         TextField zipcode = new TextField();
         zipcode.setLabel(this.getTranslation("view.createStudentProfile.zipcode.label"));
+        zipcode.setMaxLength(8);
         zipcode.setRequired(true);
+        zipcode.setId("zipcodeTextField");
 
         TextField city = new TextField();
         city.setLabel(this.getTranslation("view.createStudentProfile.city.label"));
+        city.setMaxLength(64);
         city.setRequired(true);
+        city.setId("cityTextField");
 
         TextField street = new TextField();
         street.setLabel(this.getTranslation("view.createStudentProfile.street.label"));
+        street.setMaxLength(256);
         street.setRequired(true);
+        street.setId("streetTextField");
 
         TextField houseNumber = new TextField();
         houseNumber.setLabel(this.getTranslation("view.createStudentProfile.houseNumber.label"));
+        houseNumber.setMaxLength(8);
         houseNumber.setRequired(true);
+        houseNumber.setId("houseNumberTextField");
 
         EmailField email = new EmailField();
         email.setLabel(this.getTranslation("view.createStudentProfile.email.label"));
+        email.setMaxLength(256);
         email.setRequiredIndicatorVisible(true);
+        email.setId("emailTextField");
 
         TextField telephone = new TextField();
         telephone.setLabel(this.getTranslation("view.createStudentProfile.telephone.label"));
+        telephone.setId("telephoneTextField");
+        telephone.setMaxLength(32);
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
+        uploadProfilePicture.setDropLabel(new Label(this.getTranslation("view.createStudentProfile.profilePicture.label")));
         uploadProfilePicture.setAcceptedFileTypes("image/jpeg", "image/png", "image/gif", "image/svg+xml");
+        uploadProfilePicture.setMaxFileSize(1024 * 1024);
         uploadProfilePicture.addSucceededListener(event -> {
             try {
                 if(buffer.getInputStream() != null && buffer.getInputStream().available() > 0) {
                     this.picture = buffer.getInputStream().readAllBytes();
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        });
+        uploadProfilePicture.setId("uploadProfilePicture");
+
+        MemoryBuffer buffer2 = new MemoryBuffer();
+        Upload uploadCV = new Upload(buffer2);
+        uploadCV.setDropLabel(new Label(this.getTranslation("view.createStudentProfile.cV.label")));
+        uploadCV.setAcceptedFileTypes("application/pdf");
+        uploadProfilePicture.setMaxFileSize(3 * 1024 * 1024);
+        uploadCV.addSucceededListener(event -> {
+            try {
+                if(buffer2.getInputStream() != null && buffer2.getInputStream().available() > 0) {
+                    this.cV = buffer2.getInputStream().readAllBytes();
                 }
             } catch (Exception ex) {
                 ex.printStackTrace();
@@ -110,42 +154,83 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         save.addClickListener(event -> {
                     try {
-                        StudentDTO studentDTO = this.registrationControl.registerStudent(
+                        this.registrationControl.registerStudent(
                                 (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
                                 firstname.getValue(),
                                 lastname.getValue(),
                                 studyProgramme.getValue(),
                                 dateOfBirth.getValue(),
-                                Integer.parseInt(matriculationNumber.getValue()),
+                                matriculationNumber.getValue(),
                                 description.getValue(),
-                                null,
-                                false,
+                                picture,
                                 email.getValue(),
                                 telephone.getValue(),
                                 street.getValue(),
                                 houseNumber.getValue(),
                                 zipcode.getValue(),
                                 city.getValue(),
-                                "",
-                                null
+                                cV
                         );
                         this.navigateToMain();
-                    } catch (Exception e) {
-                        this.navigateToLogin();
+                    } catch (FirstNameDoesNotMatchRegexException firstNameDoesNotMatchRegexException) {
+                        firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.firstName"));
+                        firstname.setInvalid(true);
+                    } catch (LastNameDoesNotMatchRegexException lastNameDoesNotMatchRegexException) {
+                        lastname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.lastName"));
+                        lastname.setInvalid(true);
+                    } catch (DegreeProgramDoesNotMatchRegexException degreeProgramDoesNotMatchRegexException) {
+                        studyProgramme.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.degreeProgram"));
+                        studyProgramme.setInvalid(true);
+                    } catch (RegistrationNumberDoesNotMatchRegexException registrationNumberDoesNotMatchRegexException) {
+                        matriculationNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.registrationNumber.regex"));
+                        matriculationNumber.setInvalid(true);
+                    } catch (ZipCodeDoesNotMatchRegexException zipCodeDoesNotMatchRegexException){
+                        zipcode.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.zipCode"));
+                        zipcode.setInvalid(true);
+                    } catch (TownDoesNotMatchRegexException townDoesNotMatchRegexException) {
+                        city.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.town"));
+                        city.setInvalid(true);
+                    } catch (StreetDoesNotMatchRegexException streetDoesNotMatchRegexException) {
+                        street.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.street"));
+                        street.setInvalid(true);
+                    } catch (HouseNumberDoesNotMatchRegexException houseNumberDoesNotMatchRegexException) {
+                        houseNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.houseNumber"));
+                        houseNumber.setInvalid(true);
+                    } catch (EmailDoesNotMatchRegexException emailDoesNotMatchRegexException) {
+                        email.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.email"));
+                        email.setInvalid(true);
+                    } catch (PhoneNumberDoesNotMatchRegexException phoneNumberDoesNotMatchRegexException) {
+                        telephone.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.telephone"));
+                        telephone.setInvalid(true);
+                    } catch (RegistrationNumberAlreadyUsedException registrationNumberAlreadyUsedException) {
+                        matriculationNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.registrationNumber.duplicate"));
+                        matriculationNumber.setInvalid(true);
+                    } catch (DateOfBirthIsNullException dateOfBirthIsNullException) {
+                        dateOfBirth.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.dateOfBirth"));
+                        dateOfBirth.setInvalid(true);
+                    } catch (Exception exception) {
+                        firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.default"));
+                        firstname.setInvalid(true);
                     }
         });
+        save.setId("saveButton");
 
         Button cancel = new Button();
         cancel.setText(this.getTranslation("view.createStudentProfile.cancel"));
         cancel.addClickListener(event -> this.navigateToLogin());
+        cancel.setId("cancelButton");
 
         Label space1 = new Label("");
         space1.setHeight("1em");
         Label space2 = new Label("");
         space2.setHeight("1em");
+        Label space3 = new Label("");
+        space3.setHeight("1em");
+        Label space4 = new Label("");
+        space4.setHeight("3em");
 
         FormLayout formLayout = new FormLayout();
-        formLayout.add(title, firstname, lastname, studyProgramme, dateOfBirth, matriculationNumber, description, zipcode, city, street, houseNumber, email, telephone, space1, uploadProfilePicture,space2, save, cancel);
+        formLayout.add(title, firstname, lastname, studyProgramme, dateOfBirth, matriculationNumber, description, zipcode, city, street, houseNumber, email, telephone, space1, uploadProfilePicture, space2, uploadCV, space3, save, cancel, space4);
         formLayout.setColspan(title, 4);
         formLayout.setColspan(firstname, 4);
         formLayout.setColspan(lastname, 4);
@@ -160,6 +245,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         formLayout.setColspan(email, 4);
         formLayout.setColspan(telephone, 4);
         formLayout.setColspan(uploadProfilePicture, 4);
+        formLayout.setColspan(uploadCV, 4);
         formLayout.setColspan(save, 4);
         formLayout.setColspan(cancel, 4);
         formLayout.setMaxWidth("700px");
@@ -178,5 +264,21 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
 
     private void navigateToLogin() {
         UI.getCurrent().navigate(LoginView.class);
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent beforeEnterEvent) {
+        String role =(String) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE);
+        if(role != null){
+            beforeEnterEvent.rerouteTo(MainView.class);
+        }
+        if(UI.getCurrent().getSession().getAttribute("provisionalUserDTO") == null) {
+            beforeEnterEvent.rerouteTo(LoginView.class);
+        }
+    }
+
+    @Override
+    public void beforeLeave(BeforeLeaveEvent beforeLeaveEvent) {
+        UI.getCurrent().getSession().setAttribute("provisionalUserDTO", null);
     }
 }
