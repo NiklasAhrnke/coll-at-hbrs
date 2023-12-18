@@ -2,7 +2,11 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
@@ -29,6 +33,7 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
     TextField email = new TextField();
     TextField telephoneNumber = new TextField();
     TextArea applicationLetter = new TextArea();
+    Button apply = new Button();
 
     public ApplicationView(){
 
@@ -56,6 +61,23 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
 
         applicationLetter.setRequired(true);
         applicationLetter.setLabel("Bewerbungsschreiben");
+        applicationLetter.setWidth("40%");
+
+        apply.setText("Bewerben");
+        apply.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        apply.addClickListener(event -> {
+            //TODO
+        });
+
+        VerticalLayout layout = new VerticalLayout();
+        layout.add(title, firstName, lastName, degreeProgramme, email, telephoneNumber, applicationLetter, apply);
+        layout.setSpacing(false);
+
+
+        this.getContent().add(layout);
+        //this.getContent().setSizeFull();
+        //this.getContent().setAlignItems(FlexComponent.Alignment.CENTER);
+        //this.getContent().setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
 
 
