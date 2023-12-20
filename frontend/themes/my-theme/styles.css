@@ -11,3 +11,15 @@ vaadin-login-form-wrapper::part(form-title) {
 h2 {
     color: #0BA1E2;
 }
+
+h6 {
+    margin-top: 0;
+}
+
+.Chat{
+    background-color: #EAEAEA;
+}
+
+.PersonItemList{
+    background-color: #E3E3E3;
+}
