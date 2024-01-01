@@ -12,6 +12,7 @@ public interface CompanyRepository extends JpaRepository<Company, UUID> {
     Company findCompanyByCompanyId(UUID companyId);
 
     boolean existsByUserUserId(UUID userId);
+    boolean existsByCompanyId(UUID companyId);
 
     Company findCompanyByUser(User user);
 }

@@ -46,7 +46,7 @@ public class RegistrationControl {
             throw new UsernameDoesNotMatchRegexException();
         }
 
-        if(this.userRepository.existsByUsername(username)) {
+        /*if(this.userRepository.existsByUsername(username)) {
             throw new UserAlreadyExistsException();
         }
 
@@ -57,7 +57,7 @@ public class RegistrationControl {
 
         if(!password.equals(confirmPassword)) {
             throw new PasswordDoesNotEqualConfirmException();
-        }
+        }*/
 
         return new ProvisionalUserDTO(username, password);
     }
@@ -81,7 +81,7 @@ public class RegistrationControl {
             String socialMediaTikTok,
             byte[] picture
             ) throws CompanyDoesNotMatchRegexException, IndustryDoesNotMatchRegexException, TownDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, EmailDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException {
-        Pattern pattern = Pattern.compile(".{1,256}");
+        /*Pattern pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(companyName).matches()) {
             throw new CompanyDoesNotMatchRegexException();
         }
@@ -112,7 +112,7 @@ public class RegistrationControl {
         pattern = Pattern.compile("\\d{0,64}");
         if(!pattern.matcher(telephone).matches()) {
             throw new PhoneNumberDoesNotMatchRegexException();
-        }
+        }*/
 
         CompanyDTO companyDTO = new CompanyDTO(
                 UUID.randomUUID(),
@@ -148,6 +148,7 @@ public class RegistrationControl {
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
             this.grantRoles(companyDTO.getUsername(), companyDTO.getPassword(), Roles.COMPANY);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
+
         } catch (Exception e) {
             System.out.println("provisional exception printing");
         }
