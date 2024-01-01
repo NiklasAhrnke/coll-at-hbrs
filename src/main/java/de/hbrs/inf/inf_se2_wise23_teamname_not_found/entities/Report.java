@@ -19,6 +19,7 @@ public class Report {
     @Id
     @Column(unique = true, nullable = false)
     @Type(type = "uuid-char")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID reportId;
 
     @OneToOne(cascade = CascadeType.ALL)

@@ -17,6 +17,7 @@ public class Company {
     @Id
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID companyId;
 
     @Column(nullable = false, length = 256)

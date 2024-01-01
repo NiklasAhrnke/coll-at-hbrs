@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 public class AdvertisementCategoryFactory {
+
     public static AdvertisementCategory createAdvertisementCategory(AdvertisementCategoryDTO advertisementCategoryDTO) {
         AdvertisementCategory advertisementCategory = new AdvertisementCategory();
         advertisementCategory.setName(advertisementCategoryDTO.getName());
