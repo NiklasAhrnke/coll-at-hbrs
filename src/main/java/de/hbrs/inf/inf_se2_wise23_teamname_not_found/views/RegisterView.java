@@ -54,7 +54,7 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
 
         PasswordField password = new PasswordField();
         password.setLabel(this.getTranslation("view.register.password.label"));
-        password.setPattern(this.getTranslation("view.register.password.pattern.regexp"));
+        //password.setPattern(this.getTranslation("view.register.password.pattern.regexp"));
         password.setMaxLength(512);
         password.setRequired(true);
         password.setId("passwordPasswordField"); // Added ID to the password

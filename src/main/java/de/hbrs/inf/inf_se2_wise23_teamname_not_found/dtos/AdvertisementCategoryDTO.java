@@ -11,5 +11,5 @@ import java.util.UUID;
 @AllArgsConstructor
 public class AdvertisementCategoryDTO {
     private UUID advertisement_category_id;
-    private String name;
+    private long name;
 }
