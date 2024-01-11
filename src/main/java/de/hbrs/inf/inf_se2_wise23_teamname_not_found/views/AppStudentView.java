@@ -3,6 +3,7 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.datepicker.DatePicker;
+import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
@@ -18,9 +19,13 @@ import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.textfield.TextField;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import org.atmosphere.interceptor.AtmosphereResourceStateRecovery;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
@@ -31,9 +36,12 @@ import java.util.Objects;
 @RolesAllowed({Roles.STUDENT})
 public class AppStudentView extends Composite<VerticalLayout> {
 
+    private final ProfileControl profileControl;
     private byte[] picture;
 
-    public AppStudentView() {
+    public AppStudentView(ProfileControl profileControl) {
+        this.profileControl = profileControl;
+
         StudentDTO student = (StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
         // Tab: Profil
@@ -182,15 +190,65 @@ public class AppStudentView extends Composite<VerticalLayout> {
                 return;
             }
 
-            // Ab hier Update-Prozess einleiten
-            // Wenn erfolgreich reload
-            // Beachten, dass StudentDTO neu gesetzt werden muss
-            UI.getCurrent().getPage().reload();
+            try {
+                this.profileControl.editStudent(
+                        student,
+                        firstname.getValue(),
+                        lastname.getValue(),
+                        studyProgramme.getValue(),
+                        dateOfBirth.getValue(),
+                        description.getValue(),
+                        picture,
+                        email.getValue(),
+                        telephone.getValue(),
+                        street.getValue(),
+                        houseNumber.getValue(),
+                        zipcode.getValue(),
+                        city.getValue()
+                );
+                UI.getCurrent().getPage().reload();
+            } catch (FirstNameDoesNotMatchRegexException firstNameDoesNotMatchRegexException) {
+                firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.firstName"));
+                firstname.setInvalid(true);
+            } catch (LastNameDoesNotMatchRegexException lastNameDoesNotMatchRegexException) {
+                lastname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.lastName"));
+                lastname.setInvalid(true);
+            } catch (DegreeProgramDoesNotMatchRegexException degreeProgramDoesNotMatchRegexException) {
+                studyProgramme.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.degreeProgram"));
+                studyProgramme.setInvalid(true);
+            }catch (ZipCodeDoesNotMatchRegexException zipCodeDoesNotMatchRegexException){
+                zipcode.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.zipCode"));
+                zipcode.setInvalid(true);
+            } catch (TownDoesNotMatchRegexException townDoesNotMatchRegexException) {
+                city.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.town"));
+                city.setInvalid(true);
+            } catch (StreetDoesNotMatchRegexException streetDoesNotMatchRegexException) {
+                street.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.street"));
+                street.setInvalid(true);
+            } catch (HouseNumberDoesNotMatchRegexException houseNumberDoesNotMatchRegexException) {
+                houseNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.houseNumber"));
+                houseNumber.setInvalid(true);
+            } catch (EmailDoesNotMatchRegexException emailDoesNotMatchRegexException) {
+                email.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.email"));
+                email.setInvalid(true);
+            } catch (PhoneNumberDoesNotMatchRegexException phoneNumberDoesNotMatchRegexException) {
+                telephone.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.telephone"));
+                telephone.setInvalid(true);
+            } catch (DateOfBirthIsNullException dateOfBirthIsNullException) {
+                dateOfBirth.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.dateOfBirth"));
+                dateOfBirth.setInvalid(true);
+            } catch (Exception exception) {
+                firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.default"));
+                firstname.setInvalid(true);
+            }
         });
 
         Button buttonDeactivate = new Button("Profil deaktivieren");
         buttonEdit.setId("buttonDeactivate");
         buttonDeactivate.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
+        buttonDeactivate.addClickListener(event -> {
+            this.showDeleteAccountPopUp();
+        });
 
         Label space1 = new Label("");
         space1.setHeight("1em");
@@ -249,75 +307,33 @@ public class AppStudentView extends Composite<VerticalLayout> {
         mainLayout.add(tabSheet);
         mainLayout.setSizeFull();
     }
-}
 
+    private void showDeleteAccountPopUp() {
+        Dialog dialog = new Dialog();
+        VerticalLayout dialogLayout = new VerticalLayout();
 
-
-
-
-
-/*
-        Code Beispiel für das Speichern (Hier Registrieren eines Studenten)
-        Button save = new Button();
-        save.addClickListener(event -> {
+        Button buttonDelete = new Button(this.getTranslation("view.deleteProfileFinallyView.delete-finally"));
+        buttonDelete.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        buttonDelete.setWidthFull();
+        buttonDelete.setId("deleteButton"); // Added ID to the delete button
+        buttonDelete.addClickListener( event -> {
             try {
-                this.registrationControl.registerStudent(
-                        (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
-                        firstname.getValue(),
-                        lastname.getValue(),
-                        studyProgramme.getValue(),
-                        dateOfBirth.getValue(),
-                        matriculationNumber.getValue(),
-                        description.getValue(),
-                        picture,
-                        email.getValue(),
-                        telephone.getValue(),
-                        street.getValue(),
-                        houseNumber.getValue(),
-                        zipcode.getValue(),
-                        city.getValue(),
-                        cV
-                );
-                this.navigateToMain();
-            } catch (FirstNameDoesNotMatchRegexException firstNameDoesNotMatchRegexException) {
-                firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.firstName"));
-                firstname.setInvalid(true);
-            } catch (LastNameDoesNotMatchRegexException lastNameDoesNotMatchRegexException) {
-                lastname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.lastName"));
-                lastname.setInvalid(true);
-            } catch (DegreeProgramDoesNotMatchRegexException degreeProgramDoesNotMatchRegexException) {
-                studyProgramme.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.degreeProgram"));
-                studyProgramme.setInvalid(true);
-            } catch (RegistrationNumberDoesNotMatchRegexException registrationNumberDoesNotMatchRegexException) {
-                matriculationNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.registrationNumber.regex"));
-                matriculationNumber.setInvalid(true);
-            } catch (ZipCodeDoesNotMatchRegexException zipCodeDoesNotMatchRegexException){
-                zipcode.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.zipCode"));
-                zipcode.setInvalid(true);
-            } catch (TownDoesNotMatchRegexException townDoesNotMatchRegexException) {
-                city.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.town"));
-                city.setInvalid(true);
-            } catch (StreetDoesNotMatchRegexException streetDoesNotMatchRegexException) {
-                street.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.street"));
-                street.setInvalid(true);
-            } catch (HouseNumberDoesNotMatchRegexException houseNumberDoesNotMatchRegexException) {
-                houseNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.houseNumber"));
-                houseNumber.setInvalid(true);
-            } catch (EmailDoesNotMatchRegexException emailDoesNotMatchRegexException) {
-                email.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.email"));
-                email.setInvalid(true);
-            } catch (PhoneNumberDoesNotMatchRegexException phoneNumberDoesNotMatchRegexException) {
-                telephone.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.telephone"));
-                telephone.setInvalid(true);
-            } catch (RegistrationNumberAlreadyUsedException registrationNumberAlreadyUsedException) {
-                matriculationNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.registrationNumber.duplicate"));
-                matriculationNumber.setInvalid(true);
-            } catch (DateOfBirthIsNullException dateOfBirthIsNullException) {
-                dateOfBirth.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.dateOfBirth"));
-                dateOfBirth.setInvalid(true);
-            } catch (Exception exception) {
-                firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.default"));
-                firstname.setInvalid(true);
+                this.profileControl.deprecateUser();
+                System.out.println("User Status: gelöscht");
+
+            } catch (UserDeprecatedException e) {
+                System.out.println("User already deprecated");
             }
         });
-*/
+
+        Button buttonCancel = new Button("Abbrechen");
+        buttonCancel.addClickListener(event -> {
+            dialog.close();
+        });
+        buttonCancel.setWidthFull();
+
+        dialogLayout.add(buttonDelete, buttonCancel);
+        dialog.add(dialogLayout);
+        dialog.open();
+    }
+}
