@@ -22,10 +22,8 @@ import com.vaadin.flow.component.textfield.TextField;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
-import org.atmosphere.interceptor.AtmosphereResourceStateRecovery;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
@@ -171,19 +169,19 @@ public class AppStudentView extends Composite<VerticalLayout> {
         Button buttonEdit = new Button("Profil editieren");
         buttonEdit.setId("buttonEdit");
         buttonEdit.addClickListener(event -> {
-            firstname.setReadOnly(!firstname.isReadOnly());
-            lastname.setReadOnly(!lastname.isReadOnly());
-            studyProgramme.setReadOnly(!studyProgramme.isReadOnly());
-            dateOfBirth.setReadOnly(!dateOfBirth.isReadOnly());
-            description.setReadOnly(!description.isReadOnly());
-            zipcode.setReadOnly(!zipcode.isReadOnly());
-            city.setReadOnly(!city.isReadOnly());
-            street.setReadOnly(!street.isReadOnly());
-            houseNumber.setReadOnly(!houseNumber.isReadOnly());
-            email.setReadOnly(!email.isReadOnly());
-            telephone.setReadOnly(!telephone.isReadOnly());
-
             if(buttonEdit.getText().equals("Profil editieren")) {
+                firstname.setReadOnly(false);
+                lastname.setReadOnly(false);
+                studyProgramme.setReadOnly(false);
+                dateOfBirth.setReadOnly(false);
+                description.setReadOnly(false);
+                zipcode.setReadOnly(false);
+                city.setReadOnly(false);
+                street.setReadOnly(false);
+                houseNumber.setReadOnly(false);
+                email.setReadOnly(false);
+                telephone.setReadOnly(false);
+
                 buttonEdit.setText("Profil speichern");
                 profileLayout.remove(avatar);
                 profileLayout.addComponentAsFirst(uploadProfilePicture);

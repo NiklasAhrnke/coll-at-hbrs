@@ -77,34 +77,34 @@ public class ProfileControl {
             String postalCode,
             String town
     ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
-        Pattern pattern = Pattern.compile(".{1,64}");
+        Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if (!pattern.matcher(firstName).matches()) {
             throw new FirstNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,64}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if (!pattern.matcher(lastName).matches()) {
             throw new LastNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,256}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
         if (!pattern.matcher(degreeProgram).matches()) {
             throw new DegreeProgramDoesNotMatchRegexException();
         }
-        if (dateOfBirth == null) {
+        if (dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())) {
             throw new DateOfBirthIsNullException();
         }
         pattern = Pattern.compile("\\d{1,8}");
         if (!pattern.matcher(postalCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,64}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if (!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,256}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
         if (!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\d{1,8}");
+        pattern = Pattern.compile("\\d{1,7}[a-zA-Z]?");
         if (!pattern.matcher(houseNumber).matches()) {
             throw new HouseNumberDoesNotMatchRegexException();
         }
@@ -122,7 +122,9 @@ public class ProfileControl {
         studentDTO.setDegreeProgram(degreeProgram);
         studentDTO.setDateOfBirth(dateOfBirth);
         studentDTO.setDescription(description.equals("") ? null : description);
-        studentDTO.setPicture(picture);
+        if(picture != null) {
+            studentDTO.setPicture(picture);
+        }
         studentDTO.setEmail(email);
         studentDTO.setPhone_number(phone_number.equals("") ? null : phone_number);
         studentDTO.setStreet(street);
