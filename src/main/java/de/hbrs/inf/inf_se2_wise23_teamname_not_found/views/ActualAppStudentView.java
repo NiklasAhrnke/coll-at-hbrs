@@ -50,9 +50,7 @@ public class ActualAppStudentView extends Composite<VerticalLayout> implements H
     Tab tab1 = new Tab("Profil");
     Tab tab2 = new Tab("Unterlagen");
     Tab tab3 = new Tab("Aktuelle Bewerbungen");
-    Tab tab4 = new Tab("Einstellungen");
-    Tab tab5 = new Tab("Benachrichtigungen");
-    Tabs tabs = new Tabs(tab1, tab2, tab3, tab4, tab5);
+    Tabs tabs = new Tabs(tab1, tab2, tab3);
     tabs.setOrientation(Tabs.Orientation.VERTICAL);
     tabs.setHeight("240px");
     tabs.setWidth("240px");
