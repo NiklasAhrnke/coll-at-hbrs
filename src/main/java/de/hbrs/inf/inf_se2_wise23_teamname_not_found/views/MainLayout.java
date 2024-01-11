@@ -30,6 +30,8 @@ public class MainLayout extends AppLayout {
     }
 
     private void createHeader() {
+        String role = (String) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE);
+
         H1 logo = new H1("Vaadin CRM");
         logo.addClassNames("text-l", "m-m");
         logo.setId("logoH1"); // Added ID to the logo
@@ -37,6 +39,9 @@ public class MainLayout extends AppLayout {
         Image hbrs_logo = new Image("themes/my-theme/HBRS_logo.png", "HBRS_logo");
         hbrs_logo.setWidth("75px");
         hbrs_logo.setId("hbrsLogoImage"); // Added ID to the hbrs logo
+        hbrs_logo.addClickListener(event -> {
+            UI.getCurrent().navigate(MainView.class);
+        });
 
         Avatar avatar = new Avatar();
         avatar.setHeight("40px");
@@ -56,26 +61,30 @@ public class MainLayout extends AppLayout {
             avatar.setImageResource(streamResource);
         }
 
-        Icon chat = VaadinIcon.CHAT.create();
-        chat.setSize("40px");
-        chat.setColor("#808080");
-        chat.addClickListener(event -> {
-            //TODO
-        });
-
         Icon notifications = new Icon("lumo", "bell");
         notifications.setSize("50px");
         notifications.setColor("#808080");
         notifications.addClickListener(event -> {
-            //TODO
+            UI.getCurrent().navigate(MainView.class);
         });
         notifications.setId("notificationsIcon"); // Added ID to the notifications icon
+
+        Icon home = VaadinIcon.HOME.create();
+        home.setSize("40px");
+        home.setColor("#808080");
+        home.addClickListener(event -> {
+            UI.getCurrent().navigate(MainView.class);
+        });
 
         Icon settings = new Icon("lumo", "cog");
         settings.setSize("50px");
         settings.setColor("#808080");
         settings.addClickListener(event -> {
-            //TODO
+            if(role.equals(Roles.STUDENT)) {
+                UI.getCurrent().navigate(AppStudentView.class);
+            } else if(role.equals(Roles.COMPANY)) {
+                UI.getCurrent().navigate(MainView.class);
+            }
         });
         settings.setId("settingsIcon"); // Added ID to the settings icon
 
@@ -86,7 +95,7 @@ public class MainLayout extends AppLayout {
         logout.setId("logoutIcon"); // Added ID to the logout icon
 
         HorizontalLayout header_buttons = new HorizontalLayout();
-        header_buttons.add(avatar, chat, notifications, settings, logout);
+        header_buttons.add(avatar, home, settings, logout);
         header_buttons.setAlignItems(FlexComponent.Alignment.CENTER);
         header_buttons.setId("headerButtonsLayout"); // Added ID to the header buttons layout
 

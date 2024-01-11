@@ -1,22 +1,28 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
+import com.github.dockerjava.core.dockerfile.DockerfileStatement;
+import com.vaadin.flow.component.UI;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.CompanyFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ContactFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ContactRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
-
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import lombok.AllArgsConstructor;
 
+import org.bouncycastle.util.encoders.Hex;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.LocalDate;
+import java.util.UUID;
+import java.util.regex.Pattern;
 
 @Component
 @AllArgsConstructor
@@ -26,7 +32,9 @@ public class ProfileControl {
     private final StudentRepository studentRepository;
     private final CompanyRepository companyRepository;
     private final ContactRepository contactRepository;
+    private final AddressRepository addressRepository;
 
+    // TODO: Deprecated (Needs to be deleted)
     public void updateProfile(StudentDTO studentDTO) {
         Student student = StudentFactory.createStudent(studentDTO);
         Contact contact = ContactFactory.createContact(studentDTO);
@@ -35,6 +43,7 @@ public class ProfileControl {
 
     }
 
+    // TODO: Deprecated (Needs to be deleted)
     public void updateProfile(CompanyDTO companyDTO){
         Company company = CompanyFactory.createCompany(companyDTO);
         companyRepository.save(company);
@@ -51,5 +60,84 @@ public class ProfileControl {
         // change users status to inactive
         currentUser.setDeprecated(true);
         userRepository.save(currentUser);
+    }
+
+    public void editStudent(
+            StudentDTO studentDTO,
+            String firstName,
+            String lastName,
+            String degreeProgram,
+            LocalDate dateOfBirth,
+            String description,
+            byte[] picture,
+            String email,
+            String phone_number,
+            String street,
+            String houseNumber,
+            String postalCode,
+            String town
+    ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
+        Pattern pattern = Pattern.compile(".{1,64}");
+        if (!pattern.matcher(firstName).matches()) {
+            throw new FirstNameDoesNotMatchRegexException();
+        }
+        pattern = Pattern.compile(".{1,64}");
+        if (!pattern.matcher(lastName).matches()) {
+            throw new LastNameDoesNotMatchRegexException();
+        }
+        pattern = Pattern.compile(".{1,256}");
+        if (!pattern.matcher(degreeProgram).matches()) {
+            throw new DegreeProgramDoesNotMatchRegexException();
+        }
+        if (dateOfBirth == null) {
+            throw new DateOfBirthIsNullException();
+        }
+        pattern = Pattern.compile("\\d{1,8}");
+        if (!pattern.matcher(postalCode).matches()) {
+            throw new ZipCodeDoesNotMatchRegexException();
+        }
+        pattern = Pattern.compile(".{1,64}");
+        if (!pattern.matcher(town).matches()) {
+            throw new TownDoesNotMatchRegexException();
+        }
+        pattern = Pattern.compile(".{1,256}");
+        if (!pattern.matcher(street).matches()) {
+            throw new StreetDoesNotMatchRegexException();
+        }
+        pattern = Pattern.compile("\\d{1,8}");
+        if (!pattern.matcher(houseNumber).matches()) {
+            throw new HouseNumberDoesNotMatchRegexException();
+        }
+        pattern = Pattern.compile("^\\S{1,140}@\\S{1,102}\\.\\S{1,14}$");
+        if (!pattern.matcher(email).matches()) {
+            throw new EmailDoesNotMatchRegexException();
+        }
+        pattern = Pattern.compile("\\d{0,64}");
+        if (!pattern.matcher(phone_number).matches()) {
+            throw new PhoneNumberDoesNotMatchRegexException();
+        }
+
+        studentDTO.setFirstName(firstName);
+        studentDTO.setLastName(lastName);
+        studentDTO.setDegreeProgram(degreeProgram);
+        studentDTO.setDateOfBirth(dateOfBirth);
+        studentDTO.setDescription(description.equals("") ? null : description);
+        studentDTO.setPicture(picture);
+        studentDTO.setEmail(email);
+        studentDTO.setPhone_number(phone_number.equals("") ? null : phone_number);
+        studentDTO.setStreet(street);
+        studentDTO.setPostalCode(postalCode);
+        studentDTO.setHouseNumber(houseNumber);
+        studentDTO.setTown(town);
+
+        try {
+            contactRepository.save(ContactFactory.createContact(studentDTO));
+            addressRepository.save(AddressFactory.createAddress(studentDTO));
+            userRepository.save(UserFactory.createUser(studentDTO));
+            studentRepository.save(StudentFactory.createStudent(studentDTO));
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
+        } catch (Exception e) {
+            System.out.println("provisional exception printing");
+        }
     }
 }

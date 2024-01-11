@@ -1,140 +1,339 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.datepicker.DatePicker;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.tabs.Tab;
-import com.vaadin.flow.component.tabs.Tabs;
+import com.vaadin.flow.component.tabs.*;
 import com.vaadin.flow.component.textfield.EmailField;
-import com.vaadin.flow.component.textfield.NumberField;
+import com.vaadin.flow.component.textfield.TextArea;
+import com.vaadin.flow.component.upload.Upload;
+import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.component.avatar.Avatar;
-import com.vaadin.flow.server.auth.AnonymousAllowed;
+import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.component.orderedlayout.FlexComponent.JustifyContentMode;
-import com.vaadin.flow.theme.lumo.LumoUtility.Gap;
-import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import org.atmosphere.interceptor.AtmosphereResourceStateRecovery;
+
+import javax.annotation.security.RolesAllowed;
+import java.io.ByteArrayInputStream;
+import java.util.Objects;
 
 
 @Route(value = "alleEinstellungen", layout = MainLayout.class)
-@AnonymousAllowed
+@RolesAllowed({Roles.STUDENT})
 public class AppStudentView extends Composite<VerticalLayout> {
-    public AppStudentView() {
-        HorizontalLayout layoutRow = new HorizontalLayout();
-        VerticalLayout layoutColumn2 = new VerticalLayout();
-        VerticalLayout l1 = new VerticalLayout();
-        HorizontalLayout layoutRow3 = new HorizontalLayout();
-        //Avatar
+
+    private final ProfileControl profileControl;
+    private byte[] picture;
+
+    public AppStudentView(ProfileControl profileControl) {
+        this.profileControl = profileControl;
+
+        StudentDTO student = (StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+
+        // Tab: Profil
+        VerticalLayout profileLayout = new VerticalLayout();
         Avatar avatar = new Avatar();
-        layoutRow3.add(avatar);
-
-        //Felder
-        TextField firstname = new TextField();
-        TextField lastname = new TextField();
-        DatePicker datePicker = new DatePicker("Geburtstagsdatum");
-        datePicker.setAutoOpen(false);
-        TextField matrNr = new TextField();
-        NumberField telNr = new NumberField();
-        EmailField email = new EmailField("Email Adresse");
-        email.setValue("john.smith@example.com");
-
-        //Tabs
-        Tab tab1 = new Tab("Profil");
-        Tab tab2 = new Tab("Unterlagen");
-        Tab tab3 = new Tab("Aktuelle Bewerbungen");
-        Tab tab4 = new Tab("Einstellungen");
-        Tab tab5 = new Tab("Benachrichtigungen");
-        Tabs tabs = new Tabs(tab1, tab2, tab3, tab4, tab5);
-        tabs.setOrientation(Tabs.Orientation.VERTICAL);
-        tabs.setHeight("240px");
-        tabs.setWidth("240px");
-
-
-        l1.add(tabs);
-        l1.setAlignItems(Alignment.END);
-        l1.setJustifyContentMode(JustifyContentMode.END);
-        layoutRow.add(tabs);
-        layoutColumn2.add(l1);
-        this.getContent().add(layoutColumn2);
-
-        //Botton
-        HorizontalLayout layoutRow2 = new HorizontalLayout();
-        Button buttonPrimary = new Button("Profil bearbeiten");
-        Button buttonPrimary2 = new Button("Profil deaktivieren");
-
-
-        getContent().setWidth("100%");
-   /* getContent().getStyle().set("flex-grow", "1");
-    layoutRow.setWidthFull();
-    getContent().setFlexGrow(1.0, layoutRow);
-    layoutRow.addClassName(Gap.MEDIUM);
-    layoutRow.setWidth("100%");
-    layoutRow.getStyle().set("flex-grow", "1");
-    layoutRow.setAlignItems(Alignment.CENTER);
-    layoutRow.setJustifyContentMode(JustifyContentMode.CENTER);
-    layoutColumn2.setHeightFull();
-    layoutRow.setFlexGrow(1.0, layoutColumn2);
-    layoutColumn2.setWidth("100%");
-    layoutColumn2.getStyle().set("flex-grow", "1");
-    layoutColumn2.setAlignItems(Alignment.START);*/
-
-//Felder
-        avatar.setName("Firstname Lastname");
+        byte[] profilePicture = student.getPicture();
+        if(profilePicture != null) {
+            StreamResource streamResource = new StreamResource("profilePicture", () -> new ByteArrayInputStream(profilePicture));
+            avatar.setImageResource(streamResource);
+        }
         avatar.setWidth("80px");
         avatar.setHeight("80px");
-        firstname.setLabel("Vorname");
-        firstname.setWidth("600px");
-        lastname.setLabel("Nachname");
-        lastname.setWidth("600px");
-        telNr.setLabel("Telefonnummer");
-        telNr.setWidth("600px");
-        matrNr.setLabel("Matrikelnummer");
-        matrNr.setWidth("600px");
-        email.setLabel("E-Mail Adresse");
-        email.setWidth("600px");
-        datePicker.setLabel("Geburtstagsdatum");
-        datePicker.setWidth("600px");
+
+        MemoryBuffer buffer = new MemoryBuffer();
+        Upload uploadProfilePicture = new Upload(buffer);
+        uploadProfilePicture.setDropLabel(new Label(this.getTranslation("view.createStudentProfile.profilePicture.label")));
+        uploadProfilePicture.setAcceptedFileTypes("image/jpeg", "image/png", "image/gif", "image/svg+xml");
+        uploadProfilePicture.setMaxFileSize(1024 * 1024);
+        uploadProfilePicture.addSucceededListener(event -> {
+            try {
+                if(buffer.getInputStream() != null && buffer.getInputStream().available() > 0) {
+                    this.picture = buffer.getInputStream().readAllBytes();
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        });
+        uploadProfilePicture.setId("uploadProfilePicture");
+
+        TextField firstname = new TextField();
+        firstname.setLabel(this.getTranslation("view.createStudentProfile.firstname.label"));
+        firstname.setMaxLength(64);
+        firstname.setRequired(true);
+        firstname.setReadOnly(true);
+        firstname.setValue(student.getFirstName());
+        firstname.setId("firstnameTextField");
+
+        TextField lastname = new TextField();
+        lastname.setLabel(this.getTranslation("view.createStudentProfile.lastname.label"));
+        lastname.setMaxLength(64);
+        lastname.setRequired(true);
+        lastname.setReadOnly(true);
+        lastname.setValue(student.getLastName());
+        lastname.setId("lastnameTextField");
+
+        TextField studyProgramme = new TextField();
+        studyProgramme.setLabel(this.getTranslation("view.createStudentProfile.studyProgramme.label"));
+        studyProgramme.setMaxLength(256);
+        studyProgramme.setRequired(true);
+        studyProgramme.setReadOnly(true);
+        studyProgramme.setValue(student.getDegreeProgram());
+        studyProgramme.setId("studyProgrammeTextField");
+
+        DatePicker dateOfBirth = new DatePicker();
+        dateOfBirth.setLabel(this.getTranslation("view.createStudentProfile.dateOfBirth.label"));
+        dateOfBirth.setRequired(true);
+        dateOfBirth.setReadOnly(true);
+        dateOfBirth.setValue(student.getDateOfBirth());
+        dateOfBirth.setId("dateOfBirthDatePicker");
+
+        TextField matriculationNumber = new TextField();
+        matriculationNumber.setLabel(this.getTranslation("view.createStudentProfile.matriculationNumber.label"));
+        matriculationNumber.setMaxLength(7);
+        matriculationNumber.setRequired(true);
+        matriculationNumber.setReadOnly(true);
+        matriculationNumber.setValue(student.getRegistrationNumber().toString());
+        matriculationNumber.setPattern("^[0-9]{7}$");
+        matriculationNumber.setId("matriculationNumberTextField");
+
+        TextArea description = new TextArea();
+        description.setLabel(this.getTranslation("view.createStudentProfile.description.label"));
+        description.setMaxLength(4096);
+        description.setRequired(false);
+        description.setReadOnly(true);
+        description.setValue(Objects.requireNonNullElse(student.getDescription(), ""));
+        description.setHeight("10em");
+        description.setId("descriptionTextArea");
+
+        TextField zipcode = new TextField();
+        zipcode.setLabel(this.getTranslation("view.createStudentProfile.zipcode.label"));
+        zipcode.setMaxLength(8);
+        zipcode.setRequired(true);
+        zipcode.setReadOnly(true);
+        zipcode.setValue(student.getPostalCode());
+        zipcode.setId("zipcodeTextField");
+
+        TextField city = new TextField();
+        city.setLabel(this.getTranslation("view.createStudentProfile.city.label"));
+        city.setMaxLength(64);
+        city.setRequired(true);
+        city.setReadOnly(true);
+        city.setValue(student.getTown());
+        city.setId("cityTextField");
+
+        TextField street = new TextField();
+        street.setLabel(this.getTranslation("view.createStudentProfile.street.label"));
+        street.setMaxLength(256);
+        street.setRequired(true);
+        street.setReadOnly(true);
+        street.setValue(student.getStreet());
+        street.setId("streetTextField");
+
+        TextField houseNumber = new TextField();
+        houseNumber.setLabel(this.getTranslation("view.createStudentProfile.houseNumber.label"));
+        houseNumber.setMaxLength(8);
+        houseNumber.setRequired(true);
+        houseNumber.setReadOnly(true);
+        houseNumber.setValue(student.getHouseNumber());
+        houseNumber.setId("houseNumberTextField");
+
+        EmailField email = new EmailField();
+        email.setLabel(this.getTranslation("view.createStudentProfile.email.label"));
+        email.setMaxLength(256);
+        email.setRequiredIndicatorVisible(true);
+        email.setReadOnly(true);
+        email.setValue(student.getEmail());
+        email.setId("emailTextField");
+
+        TextField telephone = new TextField();
+        telephone.setLabel(this.getTranslation("view.createStudentProfile.telephone.label"));
+        telephone.setMaxLength(32);
+        telephone.setRequired(false);
+        telephone.setReadOnly(true);
+        telephone.setValue(Objects.requireNonNullElse(student.getPhone_number(), ""));
+        telephone.setId("telephoneTextField");
+
+        Button buttonEdit = new Button("Profil editieren");
+        buttonEdit.setId("buttonEdit");
+        buttonEdit.addClickListener(event -> {
+            firstname.setReadOnly(!firstname.isReadOnly());
+            lastname.setReadOnly(!lastname.isReadOnly());
+            studyProgramme.setReadOnly(!studyProgramme.isReadOnly());
+            dateOfBirth.setReadOnly(!dateOfBirth.isReadOnly());
+            description.setReadOnly(!description.isReadOnly());
+            zipcode.setReadOnly(!zipcode.isReadOnly());
+            city.setReadOnly(!city.isReadOnly());
+            street.setReadOnly(!street.isReadOnly());
+            houseNumber.setReadOnly(!houseNumber.isReadOnly());
+            email.setReadOnly(!email.isReadOnly());
+            telephone.setReadOnly(!telephone.isReadOnly());
+
+            if(buttonEdit.getText().equals("Profil editieren")) {
+                buttonEdit.setText("Profil speichern");
+                profileLayout.remove(avatar);
+                profileLayout.addComponentAsFirst(uploadProfilePicture);
+                return;
+            }
+
+            try {
+                this.profileControl.editStudent(
+                        student,
+                        firstname.getValue(),
+                        lastname.getValue(),
+                        studyProgramme.getValue(),
+                        dateOfBirth.getValue(),
+                        description.getValue(),
+                        picture,
+                        email.getValue(),
+                        telephone.getValue(),
+                        street.getValue(),
+                        houseNumber.getValue(),
+                        zipcode.getValue(),
+                        city.getValue()
+                );
+                UI.getCurrent().getPage().reload();
+            } catch (FirstNameDoesNotMatchRegexException firstNameDoesNotMatchRegexException) {
+                firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.firstName"));
+                firstname.setInvalid(true);
+            } catch (LastNameDoesNotMatchRegexException lastNameDoesNotMatchRegexException) {
+                lastname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.lastName"));
+                lastname.setInvalid(true);
+            } catch (DegreeProgramDoesNotMatchRegexException degreeProgramDoesNotMatchRegexException) {
+                studyProgramme.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.degreeProgram"));
+                studyProgramme.setInvalid(true);
+            }catch (ZipCodeDoesNotMatchRegexException zipCodeDoesNotMatchRegexException){
+                zipcode.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.zipCode"));
+                zipcode.setInvalid(true);
+            } catch (TownDoesNotMatchRegexException townDoesNotMatchRegexException) {
+                city.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.town"));
+                city.setInvalid(true);
+            } catch (StreetDoesNotMatchRegexException streetDoesNotMatchRegexException) {
+                street.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.street"));
+                street.setInvalid(true);
+            } catch (HouseNumberDoesNotMatchRegexException houseNumberDoesNotMatchRegexException) {
+                houseNumber.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.houseNumber"));
+                houseNumber.setInvalid(true);
+            } catch (EmailDoesNotMatchRegexException emailDoesNotMatchRegexException) {
+                email.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.email"));
+                email.setInvalid(true);
+            } catch (PhoneNumberDoesNotMatchRegexException phoneNumberDoesNotMatchRegexException) {
+                telephone.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.telephone"));
+                telephone.setInvalid(true);
+            } catch (DateOfBirthIsNullException dateOfBirthIsNullException) {
+                dateOfBirth.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.dateOfBirth"));
+                dateOfBirth.setInvalid(true);
+            } catch (Exception exception) {
+                firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.default"));
+                firstname.setInvalid(true);
+            }
+        });
+
+        Button buttonDeactivate = new Button("Profil deaktivieren");
+        buttonEdit.setId("buttonDeactivate");
+        buttonDeactivate.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
+        buttonDeactivate.addClickListener(event -> {
+            this.showDeleteAccountPopUp();
+        });
+
+        Label space1 = new Label("");
+        space1.setHeight("1em");
+        Label space2 = new Label("");
+        space2.setHeight("1em");
+
+        FormLayout formLayout = new FormLayout();
+        formLayout.add(firstname, lastname, studyProgramme, dateOfBirth, matriculationNumber, description, zipcode, city, street, houseNumber, email, telephone, space1, buttonEdit, space2, buttonDeactivate);
+        formLayout.setColspan(avatar, 4);
+        formLayout.setColspan(firstname, 4);
+        formLayout.setColspan(lastname, 4);
+        formLayout.setColspan(studyProgramme, 4);
+        formLayout.setColspan(dateOfBirth, 2);
+        formLayout.setColspan(matriculationNumber, 2);
+        formLayout.setColspan(description, 4);
+        formLayout.setColspan(zipcode, 1);
+        formLayout.setColspan(city, 3);
+        formLayout.setColspan(street, 3);
+        formLayout.setColspan(houseNumber, 1);
+        formLayout.setColspan(email, 4);
+        formLayout.setColspan(telephone, 4);
+        formLayout.setColspan(buttonEdit, 4);
+        formLayout.setColspan(buttonDeactivate, 4);
+        formLayout.setMaxWidth("700px");
+        formLayout.getStyle().set("align-self", "center");
+        formLayout.setResponsiveSteps(new FormLayout.ResponsiveStep("500px", 4));
+        profileLayout.add(avatar);
+        profileLayout.add(formLayout);
+        profileLayout.setAlignItems(Alignment.CENTER);
+
+        /* - - - - - - - - - - - - - - - */
+
+        // Tab: Unterlagen
+        VerticalLayout unterlagenLayout = new VerticalLayout();
 
 
-        layoutRow2.setWidthFull();
-        layoutColumn2.setFlexGrow(1.0, layoutRow2);
-        layoutRow2.addClassName(Gap.XSMALL);
-        layoutRow2.addClassName(Padding.XSMALL);
-        layoutRow2.setWidth("400px");
-        layoutRow2.setSpacing(true);
-        layoutRow2.getStyle().set("flex-grow", "1");
-        buttonPrimary.setText("Profil deaktivieren");
-        layoutRow2.setAlignSelf(FlexComponent.Alignment.CENTER, buttonPrimary);
-        buttonPrimary.setWidth("min-content");
-        buttonPrimary.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
-        buttonPrimary2.setText("Profil bearbeiten");
-        layoutRow2.setAlignSelf(FlexComponent.Alignment.CENTER, buttonPrimary2);
-        buttonPrimary2.setWidth("min-content");
-        buttonPrimary2.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_SUCCESS);
-        getContent().add(layoutRow);
+        unterlagenLayout.setAlignItems(Alignment.CENTER);
 
-        layoutRow.add(layoutColumn2);
-        layoutColumn2.add(avatar);
-        layoutColumn2.add(firstname);
-        layoutColumn2.add(lastname);
-        layoutColumn2.add(datePicker);
-        layoutColumn2.add(matrNr);
-        layoutColumn2.add(email);
-        layoutColumn2.add(telNr);
-        layoutColumn2.add(layoutRow2);
-        layoutRow2.add(buttonPrimary);
-        layoutRow2.add(buttonPrimary2);
+        /* - - - - - - - - - - - - - - - */
 
+        // Tab: Aktuelle Bewerbungen
+        VerticalLayout bewerbungenLayout = new VerticalLayout();
 
+        bewerbungenLayout.setAlignItems(Alignment.CENTER);
 
+        /* - - - - - - - - - - - - - - - */
+
+        TabSheet tabSheet = new TabSheet();
+        tabSheet.add("Profil", profileLayout);
+        tabSheet.add("Unterlagen", new TextField("TEST2"));
+        tabSheet.add("Bewerbungen", new TextField("TEST3"));
+        tabSheet.setSizeFull();
+        tabSheet.addThemeVariants(TabSheetVariant.LUMO_TABS_CENTERED);
+
+        VerticalLayout mainLayout = getContent();
+        mainLayout.add(tabSheet);
+        mainLayout.setSizeFull();
+    }
+
+    private void showDeleteAccountPopUp() {
+        Dialog dialog = new Dialog();
+        VerticalLayout dialogLayout = new VerticalLayout();
+
+        Button buttonDelete = new Button(this.getTranslation("view.deleteProfileFinallyView.delete-finally"));
+        buttonDelete.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        buttonDelete.setWidthFull();
+        buttonDelete.setId("deleteButton"); // Added ID to the delete button
+        buttonDelete.addClickListener( event -> {
+            try {
+                this.profileControl.deprecateUser();
+                System.out.println("User Status: gelöscht");
+
+            } catch (UserDeprecatedException e) {
+                System.out.println("User already deprecated");
+            }
+        });
+
+        Button buttonCancel = new Button("Abbrechen");
+        buttonCancel.addClickListener(event -> {
+            dialog.close();
+        });
+        buttonCancel.setWidthFull();
+
+        dialogLayout.add(buttonDelete, buttonCancel);
+        dialog.add(dialogLayout);
+        dialog.open();
     }
 }
-
-
-
-
