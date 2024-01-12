@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
@@ -22,8 +22,10 @@ import com.vaadin.flow.component.textfield.TextField;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainLayout;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
@@ -35,10 +37,12 @@ import java.util.Objects;
 public class AppStudentView extends Composite<VerticalLayout> {
 
     private final ProfileControl profileControl;
+    private final AuthenticationService authenticationService;
     private byte[] picture;
 
-    public AppStudentView(ProfileControl profileControl) {
+    public AppStudentView(ProfileControl profileControl, AuthenticationService authenticationService) {
         this.profileControl = profileControl;
+        this.authenticationService = authenticationService;
 
         StudentDTO student = (StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
@@ -242,7 +246,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
         });
 
         Button buttonDeactivate = new Button("Profil deaktivieren");
-        buttonEdit.setId("buttonDeactivate");
+        buttonDeactivate.setId("buttonDeactivate");
         buttonDeactivate.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
         buttonDeactivate.addClickListener(event -> {
             this.showDeleteAccountPopUp();
@@ -317,6 +321,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
         buttonDelete.addClickListener( event -> {
             try {
                 this.profileControl.deprecateUser();
+                authenticationService.logout();
                 System.out.println("User Status: gelöscht");
 
             } catch (UserDeprecatedException e) {
