@@ -1,20 +1,22 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Application;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.CurriculumVitae;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.AdvertisementFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.StudentFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CurriculumVitaeRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ApplicationError;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.PatternType;
+
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
+
 import org.bouncycastle.util.encoders.Hex;
+
 import org.springframework.stereotype.Component;
 
 import java.security.MessageDigest;
@@ -22,6 +24,8 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.util.EnumSet;
 import java.util.Set;
+import java.util.UUID;
+import java.util.regex.Pattern;
 
 @Component
 @AllArgsConstructor
@@ -30,33 +34,40 @@ public class ApplicationControl {
     private final AdvertisementRepository advertisementRepository;
     private final ApplicationRepository applicationRepository;
     private final CurriculumVitaeRepository curriculumVitaeRepository;
+    private final StudentRepository studentRepository;
 
-    public Set<ApplicationError> apply(StudentDTO studentDTO, AdvertisementDTO advertisementDTO, String subject, String applicationLetter, byte[] cV){
-        Student student = StudentFactory.createStudent(studentDTO);
-        Advertisement advertisement = AdvertisementFactory.createAdvertisement(advertisementDTO);
-        Set<ApplicationError> errors = this.apply(student, advertisement, subject, applicationLetter, cV);
-        return errors;
-    }
-
-    private Set<ApplicationError> apply(@NonNull Student student, @NonNull Advertisement advertisement, String subject, String applicationLetter, byte[] cV) {
+    public Set<ApplicationError> apply(@NonNull StudentDTO studentDTO, String advertisementUUID, String subject, String applicationLetter, byte[] cV) {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
-        if(!this.advertisementRepository.existsByAdvertisementId(advertisement.getAdvertisementId())) {
+
+        Student student = this.studentRepository.findStudentByUser_UserId(studentDTO.getUserId());
+
+        Pattern pattern = Pattern.compile(PatternType.getUUID_PATTERN());
+
+        if(advertisementUUID == null || !pattern.matcher(advertisementUUID).matches()) {
+            errors.add(ApplicationError.INVALID_ADVERTISEMENT_ID);
+            return errors;
+        }
+
+        if(!this.advertisementRepository.existsByAdvertisementId(UUID.fromString(advertisementUUID))) {
             errors.add(ApplicationError.Advertisement_Does_Not_Exist);
         }
 
-        if(this.applicationRepository.existsByAdvertisement_AdvertisementIdAndStudent_StudentId(advertisement.getAdvertisementId(), student.getStudentId())) {
+        if(this.applicationRepository.existsByAdvertisement_AdvertisementIdAndStudent_StudentId(UUID.fromString(advertisementUUID), studentDTO.getStudentId())) {
             errors.add(ApplicationError.Already_Applied);
         }
 
-        String fileHash;
+        Advertisement advertisement = this.advertisementRepository.findAdvertisementByAdvertisementId(UUID.fromString(advertisementUUID));
 
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            byte[] byteHash = messageDigest.digest(cV);
-            fileHash = new String(Hex.encode(byteHash));
+        if(subject == null || subject.isEmpty()) {
+            errors.add(ApplicationError.Subject_IS_EMPTY);
+        }
 
-        } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException(e);
+        if(applicationLetter == null || applicationLetter.isEmpty()) {
+            errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
+        }
+
+        if(!errors.isEmpty()) {
+            return errors;
         }
 
         CurriculumVitae curriculumVitae = null;
@@ -72,10 +83,22 @@ public class ApplicationControl {
             }
 
         } else {
+            String fileHash;
+
+            try {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                byte[] byteHash = messageDigest.digest(cV);
+                fileHash = new String(Hex.encode(byteHash));
+
+            } catch (NoSuchAlgorithmException e) {
+                throw new RuntimeException(e);
+            }
+
             //Check if same cV exists. If so use that to avoid duplicates in Database
             if(!this.curriculumVitaeRepository.existsByHash(fileHash)) {
-                curriculumVitae = new CurriculumVitae(null, fileHash, cV);
-                this.curriculumVitaeRepository.save(curriculumVitae);
+                CurriculumVitae tmpcV = new CurriculumVitae(null, fileHash, cV);
+                this.curriculumVitaeRepository.save(tmpcV);
+                curriculumVitae = tmpcV;
 
             } else {
                 curriculumVitae = this.curriculumVitaeRepository.findCurriculumVitaeByHash(fileHash);
@@ -90,6 +113,7 @@ public class ApplicationControl {
 
         this.applicationRepository.save(application);
 
+        //TODO trigger Notification of Client of Successfully applying
         return errors;
     }
 }
