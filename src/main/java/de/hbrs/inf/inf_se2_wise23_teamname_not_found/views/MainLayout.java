@@ -1,6 +1,5 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
-import com.google.common.io.ByteStreams;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.html.Image;
@@ -9,7 +8,6 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.server.StreamResource;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.H1;
@@ -17,6 +15,7 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.AppStudentView;
 
 import java.io.ByteArrayInputStream;
 
@@ -83,7 +82,7 @@ public class MainLayout extends AppLayout {
             if(role.equals(Roles.STUDENT)) {
                 UI.getCurrent().navigate(AppStudentView.class);
             } else if(role.equals(Roles.COMPANY)) {
-                UI.getCurrent().navigate(MainView.class);
+                UI.getCurrent().navigate(AppCompanyView.class);
             }
         });
         settings.setId("settingsIcon"); // Added ID to the settings icon
