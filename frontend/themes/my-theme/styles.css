@@ -23,3 +23,7 @@ h6 {
 .PersonItemList{
     background-color: #E3E3E3;
 }
+
+.pointerClass {
+    cursor: pointer;
+}

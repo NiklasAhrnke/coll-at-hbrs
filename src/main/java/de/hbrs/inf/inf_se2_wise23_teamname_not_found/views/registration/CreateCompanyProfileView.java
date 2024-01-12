@@ -21,6 +21,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
@@ -156,7 +157,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
         save.addClickListener(event -> {
             try {
                 this.registrationControl.registerCompany(
-                        (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
+                        (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER),
                         companyName.getValue(),
                         industry.getValue(),
                         description.getValue(),
@@ -174,7 +175,9 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                         socialMediaTikTok.getValue(),
                         picture
                 );
+
                 this.navigateToMain();
+
             } catch (CompanyDoesNotMatchRegexException companyDoesNotMatchRegexException) {
                 companyName.setErrorMessage(this.getTranslation("view.createCompanyProfile.exception.companyName"));
                 companyName.setInvalid(true);

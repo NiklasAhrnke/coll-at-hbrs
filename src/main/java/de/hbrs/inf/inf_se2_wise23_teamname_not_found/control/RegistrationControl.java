@@ -5,6 +5,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
@@ -25,7 +26,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDate;
 import java.util.Collections;
-import java.util.UUID;
 import java.util.regex.Pattern;
 
 @Component
@@ -46,7 +46,7 @@ public class RegistrationControl {
             throw new UsernameDoesNotMatchRegexException();
         }
 
-        /*if(this.userRepository.existsByUsername(username)) {
+        if(this.userRepository.existsByUsername(username)) {
             throw new UserAlreadyExistsException();
         }
 
@@ -57,13 +57,13 @@ public class RegistrationControl {
 
         if(!password.equals(confirmPassword)) {
             throw new PasswordDoesNotEqualConfirmException();
-        }*/
+        }
 
         return new ProvisionalUserDTO(username, password);
     }
 
     public void registerCompany(
-            ProvisionalUserDTO provisionalUserDTO,
+            User user,
             String companyName,
             String industry,
             String description,
@@ -81,11 +81,11 @@ public class RegistrationControl {
             String socialMediaTikTok,
             byte[] picture
             ) throws CompanyDoesNotMatchRegexException, IndustryDoesNotMatchRegexException, TownDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, EmailDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException {
-        /*Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
+        Pattern pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(companyName).matches()) {
             throw new CompanyDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,128}");
+        pattern = Pattern.compile(".{1,128}");
         if(!pattern.matcher(industry).matches()) {
             throw new IndustryDoesNotMatchRegexException();
         }
@@ -93,15 +93,15 @@ public class RegistrationControl {
         if(!pattern.matcher(zipCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
+        pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
+        pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\d{1,7}[a-zA-Z]?");
+        pattern = Pattern.compile("\\d{1,8}");
         if(!pattern.matcher(houseNumber).matches()) {
             throw new HouseNumberDoesNotMatchRegexException();
         }
@@ -112,41 +112,18 @@ public class RegistrationControl {
         pattern = Pattern.compile("\\d{0,64}");
         if(!pattern.matcher(telephone).matches()) {
             throw new PhoneNumberDoesNotMatchRegexException();
-        }*/
+        }
 
-        CompanyDTO companyDTO = new CompanyDTO(
-                UUID.randomUUID(),
-                companyName,
-                industry,
-                socialMediaLinkedIn.equals("") ? null : socialMediaLinkedIn,
-                socialMediaXing.equals("") ? null : socialMediaXing,
-                socialMediaX.equals("") ? null : socialMediaX,
-                socialMediaInstagram.equals("") ? null : socialMediaInstagram,
-                socialMediaFacebook.equals("") ? null : socialMediaFacebook,
-                socialMediaTikTok.equals("") ? null : socialMediaTikTok,
-                -1.0,
-                0,
-                UUID.randomUUID(),
-                provisionalUserDTO.getUsername(),
-                passwordEncoder.encode(provisionalUserDTO.getPassword()),
-                description.equals("") ? null : description,
-                picture,
-                false,
-                UUID.randomUUID(),
-                email,
-                telephone.equals("") ? null : telephone,
-                UUID.randomUUID(),
-                street,
-                houseNumber,
-                zipCode,
-                town);
+        Address address = new Address(null, street, houseNumber, zipCode, town);
+        Contact contact = new Contact(null, email, telephone);
+
+        Company company = new Company(null, companyName, industry, socialMediaLinkedIn, socialMediaXing, socialMediaX, socialMediaInstagram, socialMediaFacebook, socialMediaTikTok, -1.0, 0, user);
+
         try {
-            contactRepository.save(ContactFactory.createContact(companyDTO));
-            addressRepository.save(AddressFactory.createAddress(companyDTO));
-            userRepository.save(UserFactory.createUser(companyDTO));
-            companyRepository.save(CompanyFactory.createCompany(companyDTO));
-            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
-            this.grantRoles(companyDTO.getUsername(), companyDTO.getPassword(), Roles.COMPANY);
+            companyRepository.save(company);
+
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, company);
+            this.grantRoles(user.getUsername(), user.getPassword(), Roles.COMPANY);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
 
         } catch (Exception e) {
@@ -155,7 +132,7 @@ public class RegistrationControl {
     }
 
     public void registerStudent(
-            ProvisionalUserDTO provisionalUserDTO,
+            User user,
             String firstName,
             String lastName,
             String degreeProgram,
@@ -171,19 +148,19 @@ public class RegistrationControl {
             String town,
             byte[] curriculumVitaeData
     ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
-        Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
+        Pattern pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(firstName).matches()) {
             throw new FirstNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
+        pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(lastName).matches()) {
             throw new LastNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
+        pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(degreeProgram).matches()) {
             throw new DegreeProgramDoesNotMatchRegexException();
         }
-        if(dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())) {
+        if(dateOfBirth == null) {
             throw new DateOfBirthIsNullException();
         }
         pattern = Pattern.compile("\\d{7}");
@@ -194,15 +171,15 @@ public class RegistrationControl {
         if(!pattern.matcher(postalCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
+        pattern = Pattern.compile(".{1,64}");
         if(!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
+        pattern = Pattern.compile(".{1,256}");
         if(!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\d{1,7}[a-zA-Z]?");
+        pattern = Pattern.compile("\\d{1,8}");
         if(!pattern.matcher(houseNumber).matches()) {
             throw new HouseNumberDoesNotMatchRegexException();
         }
@@ -230,40 +207,16 @@ public class RegistrationControl {
             }
         }
 
-        StudentDTO studentDTO = new StudentDTO(
-                UUID.randomUUID(),
-                firstName,
-                lastName,
-                degreeProgram,
-                dateOfBirth,
-                Integer.parseInt(registrationNumber),
-                UUID.randomUUID(),
-                provisionalUserDTO.getUsername(),
-                passwordEncoder.encode(provisionalUserDTO.getPassword()),
-                description.equals("") ? null : description,
-                picture,
-                false,
-                UUID.randomUUID(),
-                email,
-                phone_number.equals("") ? null : phone_number,
-                UUID.randomUUID(),
-                street,
-                houseNumber,
-                postalCode,
-                town,
-                UUID.randomUUID(),
-                hash,
-                curriculumVitaeData
-        );
+        CurriculumVitae curriculumVitae = new CurriculumVitae(null, hash, curriculumVitaeData);
+        Student student = new Student(null, firstName, lastName, degreeProgram, dateOfBirth, Integer.valueOf(registrationNumber), user, curriculumVitae);
+
         try {
-            contactRepository.save(ContactFactory.createContact(studentDTO));
-            addressRepository.save(AddressFactory.createAddress(studentDTO));
-            curriculumVitaeRepository.save(CurriculumVitaeFactory.createCurriculumVitae(studentDTO));
-            userRepository.save(UserFactory.createUser(studentDTO));
-            studentRepository.save(StudentFactory.createStudent(studentDTO));
-            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
-            this.grantRoles(studentDTO.getUsername(), studentDTO.getPassword(), Roles.STUDENT);
+            studentRepository.save(student);
+
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, student);
+            this.grantRoles(user.getUsername(), user.getPassword(), Roles.STUDENT);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
+
         } catch (Exception e) {
             System.out.println("provisional exception printing");
         }
