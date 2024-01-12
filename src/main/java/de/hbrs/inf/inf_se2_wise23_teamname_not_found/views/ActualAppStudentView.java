@@ -4,6 +4,7 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.HasComponents;
 import com.vaadin.flow.component.HasStyle;
+import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.OrderedList;
@@ -29,7 +30,6 @@ import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
 
 @Route(value = "aktuelleBewerbungen", layout = MainLayout.class)
 @AnonymousAllowed
-
 public class ActualAppStudentView extends Composite<VerticalLayout> implements HasComponents, HasStyle {
   private OrderedList imageContainer;
   public ActualAppStudentView(){

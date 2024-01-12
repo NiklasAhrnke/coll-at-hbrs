@@ -22,6 +22,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import java.util.Optional;
@@ -155,7 +156,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         save.addClickListener(event -> {
                     try {
                         this.registrationControl.registerStudent(
-                                (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
+                                (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER),
                                 firstname.getValue(),
                                 lastname.getValue(),
                                 studyProgramme.getValue(),

@@ -1,20 +1,22 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
-import com.google.common.io.ByteStreams;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
+import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.server.StreamResource;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
+
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
@@ -56,12 +58,16 @@ public class MainLayout extends AppLayout {
             avatar.setImageResource(streamResource);
         }
 
+        avatar.addClassName("pointerClass");
+
         Icon chat = VaadinIcon.CHAT.create();
         chat.setSize("40px");
         chat.setColor("#808080");
         chat.addClickListener(event -> {
-            //TODO
+            UI.getCurrent().navigate(ChatView.class);
         });
+        chat.setId("chat");
+        chat.addClassName("pointerClass");
 
         Icon notifications = new Icon("lumo", "bell");
         notifications.setSize("50px");
@@ -70,20 +76,23 @@ public class MainLayout extends AppLayout {
             //TODO
         });
         notifications.setId("notificationsIcon"); // Added ID to the notifications icon
+        notifications.addClassName("pointerClass");
 
         Icon settings = new Icon("lumo", "cog");
         settings.setSize("50px");
         settings.setColor("#808080");
         settings.addClickListener(event -> {
-            //TODO
+            UI.getCurrent().navigate(ActualAppStudentView.class);
         });
         settings.setId("settingsIcon"); // Added ID to the settings icon
+        settings.addClassName("pointerClass");
 
         Icon logout = new Icon("lumo", "arrow-right");
         logout.setSize("50px");
         logout.setColor("#808080");
         logout.addClickListener(event -> this.authenticationService.logout());
         logout.setId("logoutIcon"); // Added ID to the logout icon
+        logout.addClassName("pointerClass");
 
         HorizontalLayout header_buttons = new HorizontalLayout();
         header_buttons.add(avatar, chat, notifications, settings, logout);
