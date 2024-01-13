@@ -5,6 +5,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.server.StreamResource;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
@@ -16,6 +17,7 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.AppStudentView;
 
 import java.io.ByteArrayInputStream;
 
@@ -29,6 +31,8 @@ public class MainLayout extends AppLayout {
     }
 
     private void createHeader() {
+        String role = (String) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE);
+
         H1 logo = new H1("Vaadin CRM");
         logo.addClassNames("text-l", "m-m");
         logo.setId("logoH1"); // Added ID to the logo
@@ -36,6 +40,9 @@ public class MainLayout extends AppLayout {
         Image hbrs_logo = new Image("themes/my-theme/HBRS_logo.png", "HBRS_logo");
         hbrs_logo.setWidth("75px");
         hbrs_logo.setId("hbrsLogoImage"); // Added ID to the hbrs logo
+        hbrs_logo.addClickListener(event -> {
+            UI.getCurrent().navigate(MainView.class);
+        });
 
         Avatar avatar = new Avatar();
         avatar.setHeight("40px");
@@ -55,30 +62,56 @@ public class MainLayout extends AppLayout {
             avatar.setImageResource(streamResource);
         }
 
+        avatar.addClassName("pointerClass");
+
+        Icon chat = VaadinIcon.CHAT.create();
+        chat.setSize("40px");
+        chat.setColor("#808080");
+        chat.addClickListener(event -> {
+            UI.getCurrent().navigate(MainView.class);
+        });
+        chat.setId("chat");
+        chat.addClassName("pointerClass");
+
         Icon notifications = new Icon("lumo", "bell");
         notifications.setSize("50px");
         notifications.setColor("#808080");
         notifications.addClickListener(event -> {
-            //TODO
+            UI.getCurrent().navigate(MainView.class);
         });
         notifications.setId("notificationsIcon"); // Added ID to the notifications icon
+        notifications.addClassName("pointerClass");
+
+        Icon home = VaadinIcon.HOME.create();
+        home.setSize("40px");
+        home.setColor("#808080");
+        home.addClickListener(event -> {
+            UI.getCurrent().navigate(MainView.class);
+        });
 
         Icon settings = new Icon("lumo", "cog");
         settings.setSize("50px");
         settings.setColor("#808080");
         settings.addClickListener(event -> {
-            //TODO
+            if(role.equals(Roles.STUDENT)) {
+                UI.getCurrent().navigate(AppStudentView.class);
+            } else if(role.equals(Roles.COMPANY)) {
+                UI.getCurrent().navigate(AppCompanyView.class);
+            }
+            UI.getCurrent().navigate(ActualAppStudentView.class);
         });
         settings.setId("settingsIcon"); // Added ID to the settings icon
+        settings.addClassName("pointerClass");
 
         Icon logout = new Icon("lumo", "arrow-right");
         logout.setSize("50px");
         logout.setColor("#808080");
         logout.addClickListener(event -> this.authenticationService.logout());
         logout.setId("logoutIcon"); // Added ID to the logout icon
+        logout.addClassName("pointerClass");
 
         HorizontalLayout header_buttons = new HorizontalLayout();
-        header_buttons.add(avatar, notifications, settings, logout);
+        header_buttons.add(avatar, chat, notifications, settings, logout);
         header_buttons.setAlignItems(FlexComponent.Alignment.CENTER);
         header_buttons.setId("headerButtonsLayout"); // Added ID to the header buttons layout
 

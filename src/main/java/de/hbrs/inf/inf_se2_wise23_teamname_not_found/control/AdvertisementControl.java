@@ -1,36 +1,40 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 
-import com.vaadin.flow.component.UI;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementCategoryDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementCategoryRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.EmploymentTypeRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+
 import lombok.AllArgsConstructor;
+
 import org.springframework.stereotype.Component;
 
+import java.time.*;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.UUID;
 
 @Component
 @AllArgsConstructor
 public class AdvertisementControl {
 
-    private final AdvertisementCategoryRepository repo;
+    private final AdvertisementRepository advertisementRepository;
+    private final AdvertisementCategoryRepository advertisementCategoryRepository;
     private final EmploymentTypeRepository employmentRepo;
     private final CompanyRepository companyRepo;
 
     public List<AdvertisementCategory> getAll(){
-        return repo.findAll();
+        return advertisementCategoryRepository.findAll();
     }
 
     public List<AdvertisementCategoryDTO> getAllDTOs(){
-        List<AdvertisementCategory> advertisementCategories = repo.findAll();
+        List<AdvertisementCategory> advertisementCategories = advertisementCategoryRepository.findAll();
         List<AdvertisementCategoryDTO> advertisementCategoryDTOS = new ArrayList<>();
         // transform into DTOs
         for(AdvertisementCategory advertisementCategory : advertisementCategories){
@@ -41,10 +45,10 @@ public class AdvertisementControl {
         return advertisementCategoryDTOS;
     }
 
-    public LinkedList<String> getNameList() {
-        List<AdvertisementCategory> category = repo.findAll();
+    public LinkedList<Long> getNameList() {
+        List<AdvertisementCategory> category = advertisementCategoryRepository.findAll();
 
-        LinkedList<String> list = new LinkedList<>();
+        LinkedList<Long> list = new LinkedList<>();
         for(int i = 0; i < category.size(); i++){
             list.add(category.get(i).getName());
         }
@@ -63,27 +67,16 @@ public class AdvertisementControl {
         return list;
     }
 
-    public void createAdvertisement(AdvertisementDTO add, User user) {
-        add.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategoryDTO(repo.findAdvertisementCategoriesByName(add.getAdvertisement_category_name())));
-        add.setEmploymentType(EmploymentTypeFactory.createEmploymentTypeDTO(employmentRepo.findEmploymentTypeByName(add.getEmployment_type_name())));
-        Company company = companyRepo.findCompanyByUser(user);
-        add.setCompany(CompanyFactory.createCompanyDTO(company,user,user.getContact(), user.getAddress()));
-        add.setContact(ContactFactory.createContactDTO(user.getContact()));
-        add.setAddress(AddressFactory.createAddressDTO(add.getCompany()));
+    public void createAdvertisement(CompanyDTO company, UUID advertisementId, long advertisementCategory, String title, LocalDateTime creationDate, LocalDate startOffDate, String qualifications,
+                                    String workDescription, String benefits, String workHours, double minSalary, double maxSalary, EmploymentType employmentType) {
 
-        Advertisement advertisement = AdvertisementFactory.createAdvertisement(add);
+        AdvertisementCategory advertisementCategory1 = this.advertisementCategoryRepository.findAdvertisementCategoriesByName(advertisementCategory);
+
+        Company company1 = this.companyRepo.findCompanyByCompanyId(company.getCompanyID());
+
+        Advertisement advertisement = new Advertisement(null, title, advertisementCategory1, creationDate.toInstant(ZoneOffset.UTC), startOffDate.atStartOfDay(ZoneId.systemDefault()).toInstant(),
+                company1.getUser().getContact(), company1.getUser().getAddress(), company1, qualifications, workDescription, benefits, workHours, minSalary, maxSalary, employmentType);
+
+        this.advertisementRepository.save(advertisement);
     }
-
-    public void createAdvertisement(AdvertisementDTO add) {
-        User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-        add.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategoryDTO(repo.findAdvertisementCategoriesByName(add.getAdvertisement_category_name())));
-        add.setEmploymentType(EmploymentTypeFactory.createEmploymentTypeDTO(employmentRepo.findEmploymentTypeByName(add.getEmployment_type_name())));
-        Company company = companyRepo.findCompanyByUser(currentUser);
-        add.setCompany(CompanyFactory.createCompanyDTO(company,currentUser,currentUser.getContact(), currentUser.getAddress()));
-        add.setContact(ContactFactory.createContactDTO(currentUser.getContact()));
-        add.setAddress(AddressFactory.createAddressDTO(add.getCompany()));
-
-        Advertisement advertisement = AdvertisementFactory.createAdvertisement(add);
-    }
-
 }

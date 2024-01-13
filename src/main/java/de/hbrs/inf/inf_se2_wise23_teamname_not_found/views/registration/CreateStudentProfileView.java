@@ -22,9 +22,10 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
-
-import java.util.Optional;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
 
 @Route("profile/create/student")
 @AnonymousAllowed

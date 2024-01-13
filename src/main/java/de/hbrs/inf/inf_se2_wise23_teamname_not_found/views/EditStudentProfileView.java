@@ -25,6 +25,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import javax.annotation.security.RolesAllowed;
 
+// TODO: Deprecated (Needs to be deleted)
 @Route("EditStudentProfile")
 @RolesAllowed({Roles.STUDENT})
 public class EditStudentProfileView extends Composite<VerticalLayout> implements HasDynamicTitle {

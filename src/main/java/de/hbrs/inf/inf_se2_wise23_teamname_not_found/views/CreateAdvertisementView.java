@@ -1,6 +1,8 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.Text;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;
@@ -9,17 +11,24 @@ import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
+import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
+
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.AdvertisementControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import javax.annotation.security.RolesAllowed;
+
+import java.time.LocalDateTime;
 
 @Route(value = "CreateAdvertisement", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY})
@@ -32,7 +41,6 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
     }
 
     public CreateAdvertisementView(AdvertisementControl advertisementControl) {
-
         H2 title = new H2();
         title.setText(this.getTranslation("view.CreateAdvertisementView.title"));
 
@@ -48,6 +56,13 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         TextField max_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.max_salary.label"));
         max_salary.setRequired(true);
         max_salary.setId("salaryTextField");
+
+        RadioButton one = new RadioButton(1, this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"));
+        RadioButton two = new RadioButton(2, this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"));
+        RadioButton tree = new RadioButton(3, this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
+
+        advertisementType.setItems(one, two, tree);
+        advertisementType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item.getName()))));
 
         TextField jobTitle = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title.label"));
         jobTitle.setRequired(true);
@@ -89,9 +104,9 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         //User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
         createAdvertisementButton.addClickListener(e -> {
-            AdvertisementDTO applicationData = applicationDTOBinder.getBean();
-            advertisementControl.createAdvertisement(applicationData);
-
+            CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+            advertisementControl.createAdvertisement(currentUser, null, advertisementType.getValue().getId(), jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
+                    work_description.getValue(), null, work_hours.getValue(), 0.0D, 0.0D, null);
         });
 
         FormLayout formlayout = new FormLayout();
