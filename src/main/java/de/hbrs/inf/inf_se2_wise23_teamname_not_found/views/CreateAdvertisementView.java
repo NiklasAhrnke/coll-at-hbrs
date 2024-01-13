@@ -29,6 +29,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import javax.annotation.security.RolesAllowed;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Route(value = "CreateAdvertisement", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY})
@@ -44,7 +45,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         H2 title = new H2();
         title.setText(this.getTranslation("view.CreateAdvertisementView.title"));
 
-        ComboBox advertisementType = new ComboBox();
+        ComboBox<String> advertisementType = new ComboBox<>();
         advertisementType.setLabel(this.getTranslation("view.CreateAdvertisementView.advertisementType.label"));
         advertisementType.setRequiredIndicatorVisible(true);
         advertisementType.setId("advertisementTypeComboBox");
@@ -57,18 +58,14 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         max_salary.setRequired(true);
         max_salary.setId("salaryTextField");
 
-        RadioButton one = new RadioButton(1, this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"));
-        RadioButton two = new RadioButton(2, this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"));
-        RadioButton tree = new RadioButton(3, this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
-
-        advertisementType.setItems(one, two, tree);
-        advertisementType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item.getName()))));
+        advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"), this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
+        advertisementType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item))));
 
         TextField jobTitle = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title.label"));
         jobTitle.setRequired(true);
         jobTitle.setId("jobTitleTextField");
 
-        ComboBox employmentType = new ComboBox();
+        ComboBox<String> employmentType = new ComboBox<>();
         employmentType.setLabel(this.getTranslation("view.CreateAdvertisementView.employmentType.label"));
         employmentType.setRequired(true);
         employmentType.setId("employmentTypeComboBox");
@@ -105,7 +102,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         createAdvertisementButton.addClickListener(e -> {
             CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-            advertisementControl.createAdvertisement(currentUser, null, advertisementType.getValue().getId(), jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
+            advertisementControl.createAdvertisement(currentUser, null, 1, jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
                     work_description.getValue(), null, work_hours.getValue(), 0.0D, 0.0D, null);
         });
 
