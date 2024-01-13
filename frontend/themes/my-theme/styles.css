@@ -24,6 +24,6 @@ h6 {
     background-color: #E3E3E3;
 }
 
-.pointerClass {
+#hbrsLogoImage, vaadin-icon, vaadin-button {
     cursor: pointer;
 }

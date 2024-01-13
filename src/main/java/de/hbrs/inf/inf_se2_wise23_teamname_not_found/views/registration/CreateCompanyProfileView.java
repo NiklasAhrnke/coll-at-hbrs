@@ -252,7 +252,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
     }
 
     private void navigateToMain() {
-        UI.getCurrent().navigate(MainView.class);
+        UI.getCurrent().navigate(CompanyMainView.class);
     }
 
     private void navigateToLogin() {
