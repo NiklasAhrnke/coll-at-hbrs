@@ -72,7 +72,6 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         matriculationNumber.setLabel(this.getTranslation("view.createStudentProfile.matriculationNumber.label"));
         matriculationNumber.setMaxLength(7);
         matriculationNumber.setRequired(true);
-        matriculationNumber.setPattern("^[0-9]{7}$");
         matriculationNumber.setId("matriculationNumberTextField");
 
         TextArea description = new TextArea();

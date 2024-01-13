@@ -110,7 +110,6 @@ public class AppStudentView extends Composite<VerticalLayout> {
         matriculationNumber.setRequired(true);
         matriculationNumber.setReadOnly(true);
         matriculationNumber.setValue(student.getRegistrationNumber().toString());
-        matriculationNumber.setPattern("^[0-9]{7}$");
         matriculationNumber.setId("matriculationNumberTextField");
 
         TextArea description = new TextArea();
