@@ -18,7 +18,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import javax.annotation.security.RolesAllowed;
 
 @Route(value = "", layout = MainLayout.class)
-@RolesAllowed({Roles.COMPANY,Roles.STUDENT})
+@RolesAllowed({Roles.STUDENT})
 public class MainView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
     @Override
