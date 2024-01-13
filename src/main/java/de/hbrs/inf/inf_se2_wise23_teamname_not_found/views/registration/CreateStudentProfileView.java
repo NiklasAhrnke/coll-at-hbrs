@@ -156,7 +156,8 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         save.addClickListener(event -> {
                     try {
                         this.registrationControl.registerStudent(
-                                (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
+                                new User(),
+                                /*(ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO")*/
                                 firstname.getValue(),
                                 lastname.getValue(),
                                 studyProgramme.getValue(),
