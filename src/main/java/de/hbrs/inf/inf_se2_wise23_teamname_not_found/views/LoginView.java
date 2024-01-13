@@ -86,7 +86,11 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
     }
 
     private void navigateToMainPage() {
-        UI.getCurrent().navigate(MainView.class);
+        if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals("STUDENT")) {
+            UI.getCurrent().navigate(MainView.class);
+        } else {
+            UI.getCurrent().navigate(CompanyMainView.class);
+        }
     }
 
     private void navigateToRegisterPage() {
