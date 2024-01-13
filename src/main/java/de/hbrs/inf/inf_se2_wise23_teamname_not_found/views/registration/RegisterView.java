@@ -19,7 +19,6 @@ import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.CreateStudentProfileView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
 
 @Route("register")
