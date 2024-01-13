@@ -1,13 +1,19 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.registration;
 
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextArea;
@@ -23,6 +29,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
 
 @Route("profile/create/company")
@@ -154,6 +161,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
         save.setText(this.getTranslation("view.createCompanyProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         save.addClickListener(event -> {
+            boolean failed = true;
             try {
                 this.registrationControl.registerCompany(
                         (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
@@ -174,7 +182,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                         socialMediaTikTok.getValue(),
                         picture
                 );
-
+                failed = false;
                 this.navigateToMain();
 
             } catch (CompanyDoesNotMatchRegexException companyDoesNotMatchRegexException) {
@@ -204,6 +212,10 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
             } catch (Exception exception) {
                 companyName.setErrorMessage(this.getTranslation("view.createCompanyProfile.exception.default"));
                 companyName.setInvalid(true);
+            } finally {
+                if(failed) {
+                    NotificationComponent.createNotificationComponent("Registrieren fehlgeschlagen");
+                }
             }
         });
         save.setId("saveButton");
