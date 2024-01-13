@@ -142,9 +142,6 @@ public class RegistrationControl {
                 zipCode,
                 town);
         try {
-            contactRepository.save(ContactFactory.createContact(companyDTO));
-            addressRepository.save(AddressFactory.createAddress(companyDTO));
-            userRepository.save(UserFactory.createUser(companyDTO));
             companyRepository.save(CompanyFactory.createCompany(companyDTO));
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
             this.grantRoles(companyDTO.getUsername(), companyDTO.getPassword(), Roles.COMPANY);
@@ -258,10 +255,6 @@ public class RegistrationControl {
                 curriculumVitaeData
         );
         try {
-            contactRepository.save(ContactFactory.createContact(studentDTO));
-            addressRepository.save(AddressFactory.createAddress(studentDTO));
-            curriculumVitaeRepository.save(CurriculumVitaeFactory.createCurriculumVitae(studentDTO));
-            userRepository.save(UserFactory.createUser(studentDTO));
             studentRepository.save(StudentFactory.createStudent(studentDTO));
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
             this.grantRoles(studentDTO.getUsername(), studentDTO.getPassword(), Roles.STUDENT);
