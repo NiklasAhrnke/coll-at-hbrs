@@ -21,8 +21,6 @@ import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
@@ -156,8 +154,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         save.addClickListener(event -> {
                     try {
                         this.registrationControl.registerStudent(
-                                new User(),
-                                /*(ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO")*/
+                                (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
                                 firstname.getValue(),
                                 lastname.getValue(),
                                 studyProgramme.getValue(),
