@@ -41,9 +41,9 @@ public class StudentFactory {
                 address.getHouseNumber(),
                 address.getPostalCode(),
                 address.getTown(),
-                curriculumVitae.getCurriculumVitaeId(),
-                curriculumVitae.getHash(),
-                curriculumVitae.getCurriculumVitaeData()
+                curriculumVitae == null ? null : curriculumVitae.getCurriculumVitaeId(),
+                curriculumVitae == null ? null : curriculumVitae.getHash(),
+                curriculumVitae == null ? null : curriculumVitae.getCurriculumVitaeData()
         );
     }
 }
