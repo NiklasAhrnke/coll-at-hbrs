@@ -8,5 +8,5 @@ import java.util.UUID;
 @Component
 public interface AdvertisementCategoryRepository extends JpaRepository<AdvertisementCategory, UUID> {
 
-    AdvertisementCategory findAdvertisementCategoriesByName(String name);
+    AdvertisementCategory findAdvertisementCategoriesByName(long name);
 }

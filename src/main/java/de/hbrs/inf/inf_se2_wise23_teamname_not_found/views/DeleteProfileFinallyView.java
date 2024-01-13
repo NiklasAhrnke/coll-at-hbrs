@@ -13,6 +13,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 
 import javax.annotation.security.RolesAllowed;
 
+// TODO: Deprecated (Needs to be deleted)
 @Route("profile/delete_finally")
 @RolesAllowed({Roles.COMPANY,Roles.STUDENT})
 public class DeleteProfileFinallyView extends Composite<VerticalLayout> implements HasDynamicTitle {

@@ -2,140 +2,63 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
-import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.tabs.TabSheet;
+import com.vaadin.flow.component.tabs.TabSheetVariant;
 import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
-import com.vaadin.flow.router.*;
-
-import com.vaadin.flow.server.auth.AnonymousAllowed;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
+import com.vaadin.flow.router.Route;
+import com.vaadin.flow.server.StreamResource;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
-
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
-@Route("profile/create/company")
-@AnonymousAllowed
-public class CreateCompanyProfileView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver, BeforeLeaveObserver {
+import javax.annotation.security.RolesAllowed;
+import java.io.ByteArrayInputStream;
+import java.util.Objects;
 
-    private final RegistrationControl registrationControl;
+@Route(value = "company", layout = MainLayout.class)
+@RolesAllowed({Roles.COMPANY})
+public class AppCompanyView extends Composite<VerticalLayout> {
+
+    private final ProfileControl profileControl;
+    private final AuthenticationService authenticationService;
     private byte[] picture;
 
-    @Override
-    public String getPageTitle() {
-        return this.getTranslation("view.createCompanyProfile.title");
-    }
+    public AppCompanyView(ProfileControl profileControl, AuthenticationService authenticationService) {
+        this.profileControl = profileControl;
+        this.authenticationService = authenticationService;
 
-    public CreateCompanyProfileView(RegistrationControl registrationControl) {
-        this.registrationControl = registrationControl;
+        CompanyDTO company = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
-        H2 title = new H2();
-        title.setText(this.getTranslation("view.createCompanyProfile.title"));
-
-        TextField companyName = new TextField();
-        companyName.setLabel(this.getTranslation("view.createCompanyProfile.companyName.label"));
-        companyName.setMaxLength(256);
-        companyName.setRequired(true);
-        companyName.setId("companyNameTextField");
-
-        TextField industry = new TextField();
-        industry.setLabel(this.getTranslation("view.createCompanyProfile.industry.label"));
-        industry.setMaxLength(128);
-        industry.setRequired(true);
-        industry.setId("industryTextField");
-
-        TextArea description = new TextArea();
-        description.setLabel(this.getTranslation("view.createCompanyProfile.description.label"));
-        description.setRequired(false);
-        description.setMaxLength(4096);
-        description.setHeight("10em");
-        description.setId("descriptionTextArea");
-
-        TextField zipcode = new TextField();
-        zipcode.setLabel(this.getTranslation("view.createCompanyProfile.zipcode.label"));
-        zipcode.setMaxLength(8);
-        zipcode.setRequired(true);
-        zipcode.setId("zipcodeTextField");
-
-        TextField city = new TextField();
-        city.setLabel(this.getTranslation("view.createCompanyProfile.city.label"));
-        city.setMaxLength(64);
-        city.setRequired(true);
-        city.setId("cityTextField");
-
-        TextField street = new TextField();
-        street.setLabel(this.getTranslation("view.createCompanyProfile.street.label"));
-        street.setMaxLength(256);
-        street.setRequired(true);
-        street.setId("streetTextField");
-
-        TextField houseNumber = new TextField();
-        houseNumber.setLabel(this.getTranslation("view.createCompanyProfile.houseNumber.label"));
-        houseNumber.setMaxLength(8);
-        houseNumber.setRequired(true);
-        houseNumber.setId("houseNumberTextField");
-
-        EmailField email = new EmailField();
-        email.setLabel(this.getTranslation("view.createCompanyProfile.email.label"));
-        email.setMaxLength(256);
-        email.setRequiredIndicatorVisible(true);
-        email.setId("emailTextField");
-
-        TextField telephone = new TextField();
-        telephone.setLabel(this.getTranslation("view.createCompanyProfile.telephone.label"));
-        telephone.setMaxLength(32);
-        telephone.setRequired(false);
-        telephone.setId("telephoneTextField");
-
-        TextField socialMediaLinkedIn = new TextField();
-        socialMediaLinkedIn.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaLinkedIn.label"));
-        socialMediaLinkedIn.setMaxLength(1024);
-        socialMediaLinkedIn.setRequired(false);
-        socialMediaLinkedIn.setId("socialMediaLinkedInTextField");
-
-        TextField socialMediaXing = new TextField();
-        socialMediaXing.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaXing.label"));
-        socialMediaXing.setMaxLength(1024);
-        socialMediaXing.setRequired(false);
-        socialMediaXing.setId("socialMediaXingTextField");
-
-        TextField socialMediaX = new TextField();
-        socialMediaX.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaX.label"));
-        socialMediaX.setMaxLength(1024);
-        socialMediaX.setRequired(false);
-        socialMediaX.setId("socialMediaXTextField");
-
-        TextField socialMediaInstagram = new TextField();
-        socialMediaInstagram.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaInstagram.label"));
-        socialMediaInstagram.setMaxLength(1024);
-        socialMediaInstagram.setRequired(false);
-        socialMediaInstagram.setId("socialMediaInstagramTextField");
-
-        TextField socialMediaFacebook = new TextField();
-        socialMediaFacebook.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaFacebook.label"));
-        socialMediaFacebook.setMaxLength(1024);
-        socialMediaFacebook.setRequired(false);
-        socialMediaFacebook.setId("socialMediaFacebookTextField");
-
-        TextField socialMediaTikTok = new TextField();
-        socialMediaTikTok.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaTikTok.label"));
-        socialMediaTikTok.setMaxLength(1024);
-        socialMediaTikTok.setRequired(false);
-        socialMediaTikTok.setId("socialMediaTikTokTextField");
+        // Tab: Profil
+        VerticalLayout profileLayout = new VerticalLayout();
+        Avatar avatar = new Avatar();
+        byte[] profilePicture = company.getPicture();
+        if(profilePicture != null) {
+            StreamResource streamResource = new StreamResource("profilePicture", () -> new ByteArrayInputStream(profilePicture));
+            avatar.setImageResource(streamResource);
+        }
+        avatar.setWidth("80px");
+        avatar.setHeight("80px");
 
         MemoryBuffer buffer = new MemoryBuffer();
         Upload uploadProfilePicture = new Upload(buffer);
-        uploadProfilePicture.setDropLabel(new Label(this.getTranslation("view.createCompanyProfile.profilePicture.label")));
+        uploadProfilePicture.setDropLabel(new Label(this.getTranslation("view.createStudentProfile.profilePicture.label")));
         uploadProfilePicture.setAcceptedFileTypes("image/jpeg", "image/png", "image/gif", "image/svg+xml");
         uploadProfilePicture.setMaxFileSize(1024 * 1024);
         uploadProfilePicture.addSucceededListener(event -> {
@@ -149,13 +72,156 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
         });
         uploadProfilePicture.setId("uploadProfilePicture");
 
-        Button save = new Button();
-        save.setText(this.getTranslation("view.createCompanyProfile.save.text"));
-        save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        save.addClickListener(event -> {
+        TextField companyName = new TextField();
+        companyName.setLabel(this.getTranslation("view.createCompanyProfile.companyName.label"));
+        companyName.setMaxLength(256);
+        companyName.setRequired(true);
+        companyName.setReadOnly(true);
+        companyName.setValue(company.getName());
+        companyName.setId("companyNameTextField");
+
+        TextField industry = new TextField();
+        industry.setLabel(this.getTranslation("view.createCompanyProfile.industry.label"));
+        industry.setMaxLength(128);
+        industry.setRequired(true);
+        industry.setReadOnly(true);
+        industry.setValue(company.getIndustry());
+        industry.setId("industryTextField");
+
+        TextArea description = new TextArea();
+        description.setLabel(this.getTranslation("view.createCompanyProfile.description.label"));
+        description.setRequired(false);
+        description.setReadOnly(true);
+        description.setValue(Objects.requireNonNullElse(company.getDescription(), ""));
+        description.setMaxLength(4096);
+        description.setHeight("10em");
+        description.setId("descriptionTextArea");
+
+        TextField zipcode = new TextField();
+        zipcode.setLabel(this.getTranslation("view.createCompanyProfile.zipcode.label"));
+        zipcode.setMaxLength(8);
+        zipcode.setRequired(true);
+        zipcode.setReadOnly(true);
+        zipcode.setValue(company.getPostalCode());
+        zipcode.setId("zipcodeTextField");
+
+        TextField city = new TextField();
+        city.setLabel(this.getTranslation("view.createCompanyProfile.city.label"));
+        city.setMaxLength(64);
+        city.setRequired(true);
+        city.setReadOnly(true);
+        city.setValue(company.getTown());
+        city.setId("cityTextField");
+
+        TextField street = new TextField();
+        street.setLabel(this.getTranslation("view.createCompanyProfile.street.label"));
+        street.setMaxLength(256);
+        street.setRequired(true);
+        street.setReadOnly(true);
+        street.setValue(company.getStreet());
+        street.setId("streetTextField");
+
+        TextField houseNumber = new TextField();
+        houseNumber.setLabel(this.getTranslation("view.createCompanyProfile.houseNumber.label"));
+        houseNumber.setMaxLength(8);
+        houseNumber.setRequired(true);
+        houseNumber.setReadOnly(true);
+        houseNumber.setValue(company.getHouseNumber());
+        houseNumber.setId("houseNumberTextField");
+
+        EmailField email = new EmailField();
+        email.setLabel(this.getTranslation("view.createCompanyProfile.email.label"));
+        email.setMaxLength(256);
+        email.setRequiredIndicatorVisible(true);
+        email.setReadOnly(true);
+        email.setValue(company.getEmail());
+        email.setId("emailTextField");
+
+        TextField telephone = new TextField();
+        telephone.setLabel(this.getTranslation("view.createCompanyProfile.telephone.label"));
+        telephone.setMaxLength(32);
+        telephone.setRequired(false);
+        telephone.setReadOnly(true);
+        telephone.setValue(Objects.requireNonNullElse(company.getPhone_number(), ""));
+        telephone.setId("telephoneTextField");
+
+        TextField socialMediaLinkedIn = new TextField();
+        socialMediaLinkedIn.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaLinkedIn.label"));
+        socialMediaLinkedIn.setMaxLength(1024);
+        socialMediaLinkedIn.setRequired(false);
+        socialMediaLinkedIn.setReadOnly(true);
+        socialMediaLinkedIn.setValue(Objects.requireNonNullElse(company.getSocialMediaLinkedIn(), ""));
+        socialMediaLinkedIn.setId("socialMediaLinkedInTextField");
+
+        TextField socialMediaXing = new TextField();
+        socialMediaXing.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaXing.label"));
+        socialMediaXing.setMaxLength(1024);
+        socialMediaXing.setRequired(false);
+        socialMediaXing.setReadOnly(true);
+        socialMediaXing.setValue(Objects.requireNonNullElse(company.getSocialMediaXing(), ""));
+        socialMediaXing.setId("socialMediaXingTextField");
+
+        TextField socialMediaX = new TextField();
+        socialMediaX.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaX.label"));
+        socialMediaX.setMaxLength(1024);
+        socialMediaX.setRequired(false);
+        socialMediaX.setReadOnly(true);
+        socialMediaX.setValue(Objects.requireNonNullElse(company.getSocialMediaX(), ""));
+        socialMediaX.setId("socialMediaXTextField");
+
+        TextField socialMediaInstagram = new TextField();
+        socialMediaInstagram.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaInstagram.label"));
+        socialMediaInstagram.setMaxLength(1024);
+        socialMediaInstagram.setRequired(false);
+        socialMediaInstagram.setReadOnly(true);
+        socialMediaInstagram.setValue(Objects.requireNonNullElse(company.getSocialMediaInstagram(), ""));
+        socialMediaInstagram.setId("socialMediaInstagramTextField");
+
+        TextField socialMediaFacebook = new TextField();
+        socialMediaFacebook.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaFacebook.label"));
+        socialMediaFacebook.setMaxLength(1024);
+        socialMediaFacebook.setRequired(false);
+        socialMediaFacebook.setReadOnly(true);
+        socialMediaFacebook.setValue(Objects.requireNonNullElse(company.getSocialMediaFacebook(), ""));
+        socialMediaFacebook.setId("socialMediaFacebookTextField");
+
+        TextField socialMediaTikTok = new TextField();
+        socialMediaTikTok.setLabel(this.getTranslation("view.createCompanyProfile.socialMediaTikTok.label"));
+        socialMediaTikTok.setMaxLength(1024);
+        socialMediaTikTok.setRequired(false);
+        socialMediaTikTok.setReadOnly(true);
+        socialMediaTikTok.setValue(Objects.requireNonNullElse(company.getSocialMediaTikTok(), ""));
+        socialMediaTikTok.setId("socialMediaTikTokTextField");
+
+        Button buttonEdit = new Button("Profil editieren");
+        buttonEdit.setId("buttonEdit");
+        buttonEdit.addClickListener(event -> {
+            if(buttonEdit.getText().equals("Profil editieren")) {
+                companyName.setReadOnly(false);
+                industry.setReadOnly(false);
+                description.setReadOnly(false);
+                zipcode.setReadOnly(false);
+                city.setReadOnly(false);
+                street.setReadOnly(false);
+                houseNumber.setReadOnly(false);
+                email.setReadOnly(false);
+                telephone.setReadOnly(false);
+                socialMediaLinkedIn.setReadOnly(false);
+                socialMediaXing.setReadOnly(false);
+                socialMediaX.setReadOnly(false);
+                socialMediaInstagram.setReadOnly(false);
+                socialMediaFacebook.setReadOnly(false);
+                socialMediaTikTok.setReadOnly(false);
+
+                buttonEdit.setText("Profil speichern");
+                profileLayout.remove(avatar);
+                profileLayout.addComponentAsFirst(uploadProfilePicture);
+                return;
+            }
+
             try {
-                this.registrationControl.registerCompany(
-                        (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
+                this.profileControl.editCompany(
+                        company,
                         companyName.getValue(),
                         industry.getValue(),
                         description.getValue(),
@@ -173,7 +239,7 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                         socialMediaTikTok.getValue(),
                         picture
                 );
-                this.navigateToMain();
+                UI.getCurrent().getPage().reload();
             } catch (CompanyDoesNotMatchRegexException companyDoesNotMatchRegexException) {
                 companyName.setErrorMessage(this.getTranslation("view.createCompanyProfile.exception.companyName"));
                 companyName.setInvalid(true);
@@ -203,23 +269,21 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
                 companyName.setInvalid(true);
             }
         });
-        save.setId("saveButton");
 
-        Button cancel = new Button();
-        cancel.setText(this.getTranslation("view.register.cancel"));
-        cancel.addClickListener(event -> this.navigateToLogin());
-        cancel.setId("cancelButton");
+        Button buttonDeactivate = new Button("Profil deaktivieren");
+        buttonEdit.setId("buttonDeactivate");
+        buttonDeactivate.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
+        buttonDeactivate.addClickListener(event -> {
+            this.showDeleteAccountPopUp();
+        });
 
         Label space1 = new Label("");
         space1.setHeight("1em");
         Label space2 = new Label("");
         space2.setHeight("1em");
-        Label space3 = new Label("");
-        space3.setHeight("3em");
 
         FormLayout formlayout = new FormLayout();
-        formlayout.add(title, companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, socialMediaLinkedIn, socialMediaXing, socialMediaX, socialMediaInstagram, socialMediaFacebook, socialMediaTikTok, space1, uploadProfilePicture, space2, save, cancel, space3);
-        formlayout.setColspan(title, 4);
+        formlayout.add(companyName, industry, description, zipcode, city, street, houseNumber, email, telephone, socialMediaLinkedIn, socialMediaXing, socialMediaX, socialMediaInstagram, socialMediaFacebook, socialMediaTikTok, space1, buttonEdit, space2, buttonDeactivate);
         formlayout.setColspan(companyName, 2);
         formlayout.setColspan(industry, 2);
         formlayout.setColspan(description, 4);
@@ -236,39 +300,60 @@ public class CreateCompanyProfileView extends Composite<VerticalLayout> implemen
         formlayout.setColspan(socialMediaInstagram, 4);
         formlayout.setColspan(socialMediaFacebook, 4);
         formlayout.setColspan(socialMediaTikTok, 4);
-        formlayout.setColspan(save, 4);
-        formlayout.setColspan(cancel, 4);
+        formlayout.setColspan(buttonEdit, 4);
+        formlayout.setColspan(buttonDeactivate, 4);
         formlayout.setMaxWidth("700px");
         formlayout.getStyle().set("align-self", "center");
         formlayout.setResponsiveSteps(new FormLayout.ResponsiveStep("500px", 4));
+        profileLayout.add(avatar);
+        profileLayout.add(formlayout);
+        profileLayout.setAlignItems(FlexComponent.Alignment.CENTER);
 
-        VerticalLayout layout = getContent();
-        layout.add(formlayout);
-        layout.setAlignItems(FlexComponent.Alignment.CENTER);
-        layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+        /* - - - - - - - - - - - - - - - */
+
+        // Tab:
+
+        /* - - - - - - - - - - - - - - - */
+
+        TabSheet tabSheet = new TabSheet();
+        tabSheet.add("Profil", profileLayout);
+        tabSheet.add("Test", new TextField("TEST2"));
+        tabSheet.add("Test", new TextField("TEST3"));
+        tabSheet.setSizeFull();
+        tabSheet.addThemeVariants(TabSheetVariant.LUMO_TABS_CENTERED);
+
+        VerticalLayout mainLayout = getContent();
+        mainLayout.add(tabSheet);
+        mainLayout.setSizeFull();
     }
 
-    private void navigateToMain() {
-        UI.getCurrent().navigate(CompanyMainView.class);
-    }
+    private void showDeleteAccountPopUp() {
+        Dialog dialog = new Dialog();
+        VerticalLayout dialogLayout = new VerticalLayout();
 
-    private void navigateToLogin() {
-        UI.getCurrent().navigate(LoginView.class);
-    }
+        Button buttonDelete = new Button(this.getTranslation("view.deleteProfileFinallyView.delete-finally"));
+        buttonDelete.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        buttonDelete.setWidthFull();
+        buttonDelete.setId("deleteButton"); // Added ID to the delete button
+        buttonDelete.addClickListener( event -> {
+            try {
+                this.profileControl.deprecateUser();
+                authenticationService.logout();
+                System.out.println("User Status: gelöscht");
 
-    @Override
-    public void beforeEnter(BeforeEnterEvent beforeEnterEvent) {
-        String role =(String) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE);
-        if(role != null){
-            beforeEnterEvent.rerouteTo(MainView.class);
-        }
-        if(UI.getCurrent().getSession().getAttribute("provisionalUserDTO") == null) {
-            beforeEnterEvent.rerouteTo(LoginView.class);
-        }
-    }
+            } catch (UserDeprecatedException e) {
+                System.out.println("User already deprecated");
+            }
+        });
 
-    @Override
-    public void beforeLeave(BeforeLeaveEvent beforeLeaveEvent) {
-        UI.getCurrent().getSession().setAttribute("provisionalUserDTO", null);
+        Button buttonCancel = new Button("Abbrechen");
+        buttonCancel.addClickListener(event -> {
+            dialog.close();
+        });
+        buttonCancel.setWidthFull();
+
+        dialogLayout.add(buttonDelete, buttonCancel);
+        dialog.add(dialogLayout);
+        dialog.open();
     }
 }

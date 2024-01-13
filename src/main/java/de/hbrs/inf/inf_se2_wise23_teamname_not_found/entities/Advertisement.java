@@ -1,6 +1,8 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
@@ -9,10 +11,14 @@ import java.util.UUID;
 
 @Entity
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Advertisement {
+
     @Id
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID advertisementId;
 
     @Column(nullable = false)
@@ -46,7 +52,7 @@ public class Advertisement {
     @Column(nullable = false, length = 8192)
     private String workDescription;
 
-    @Column(nullable = false, length = 8192)
+    @Column(length = 8192)
     private String benefits;
 
     @Column(nullable = false, length = 64)
@@ -59,6 +65,6 @@ public class Advertisement {
     private Double maxSalary;
 
     @ManyToOne
-    @JoinColumn(nullable = false)
+    @JoinColumn
     private EmploymentType employmentType;
 }

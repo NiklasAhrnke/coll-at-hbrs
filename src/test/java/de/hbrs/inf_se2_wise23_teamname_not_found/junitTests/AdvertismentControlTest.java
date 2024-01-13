@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.UUID;
 
 import static com.helger.commons.mock.CommonsAssert.assertEquals;
-import static org.mockito.Mockito.when;
 
 public class AdvertismentControlTest {
     @Mock
@@ -50,7 +49,8 @@ public class AdvertismentControlTest {
         List<String> nameList = new LinkedList<>();
         nameList.add("name");
         LinkedList<AdvertisementCategory> categoryList = new LinkedList<>();
-        categoryList.add(new AdvertisementCategory(new UUID(12, 12), "name"));
+        categoryList.add(new AdvertisementCategory(new UUID(12, 12),
+                1));
         Mockito.when(advertisementCategoryRepository.findAll()).thenReturn(categoryList);
         assertEquals(nameList, advertisementControl.getNameList());
     }

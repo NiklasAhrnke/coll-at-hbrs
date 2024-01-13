@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
@@ -17,6 +17,8 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordD
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserNotFoundException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.registration.RegisterView;
 import org.springframework.beans.factory.annotation.Value;
 
 @Route("login")

@@ -81,11 +81,12 @@ public class RegistrationControl {
             String socialMediaTikTok,
             byte[] picture
             ) throws CompanyDoesNotMatchRegexException, IndustryDoesNotMatchRegexException, TownDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, EmailDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException {
-        Pattern pattern = Pattern.compile(".{1,256}");
+
+        Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
         if(!pattern.matcher(companyName).matches()) {
             throw new CompanyDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,128}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,128}");
         if(!pattern.matcher(industry).matches()) {
             throw new IndustryDoesNotMatchRegexException();
         }
@@ -93,15 +94,15 @@ public class RegistrationControl {
         if(!pattern.matcher(zipCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,64}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if(!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,256}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
         if(!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\d{1,8}");
+        pattern = Pattern.compile("\\d{1,7}[a-zA-Z]?");
         if(!pattern.matcher(houseNumber).matches()) {
             throw new HouseNumberDoesNotMatchRegexException();
         }
@@ -118,23 +119,23 @@ public class RegistrationControl {
                 UUID.randomUUID(),
                 companyName,
                 industry,
-                socialMediaLinkedIn.equals("") ? null : socialMediaLinkedIn,
-                socialMediaXing.equals("") ? null : socialMediaXing,
-                socialMediaX.equals("") ? null : socialMediaX,
-                socialMediaInstagram.equals("") ? null : socialMediaInstagram,
-                socialMediaFacebook.equals("") ? null : socialMediaFacebook,
-                socialMediaTikTok.equals("") ? null : socialMediaTikTok,
+                socialMediaLinkedIn.isEmpty() ? null : socialMediaLinkedIn,
+                socialMediaXing.isEmpty() ? null : socialMediaXing,
+                socialMediaX.isEmpty() ? null : socialMediaX,
+                socialMediaInstagram.isEmpty() ? null : socialMediaInstagram,
+                socialMediaFacebook.isEmpty() ? null : socialMediaFacebook,
+                socialMediaTikTok.isEmpty() ? null : socialMediaTikTok,
                 -1.0,
                 0,
                 UUID.randomUUID(),
                 provisionalUserDTO.getUsername(),
                 passwordEncoder.encode(provisionalUserDTO.getPassword()),
-                description.equals("") ? null : description,
+                description.isEmpty() ? null : description,
                 picture,
                 false,
                 UUID.randomUUID(),
                 email,
-                telephone.equals("") ? null : telephone,
+                telephone.isEmpty() ? null : telephone,
                 UUID.randomUUID(),
                 street,
                 houseNumber,
@@ -148,6 +149,7 @@ public class RegistrationControl {
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
             this.grantRoles(companyDTO.getUsername(), companyDTO.getPassword(), Roles.COMPANY);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
+
         } catch (Exception e) {
             System.out.println("provisional exception printing");
         }
@@ -170,19 +172,20 @@ public class RegistrationControl {
             String town,
             byte[] curriculumVitaeData
     ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
-        Pattern pattern = Pattern.compile(".{1,64}");
+
+        Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if(!pattern.matcher(firstName).matches()) {
             throw new FirstNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,64}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if(!pattern.matcher(lastName).matches()) {
             throw new LastNameDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,256}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
         if(!pattern.matcher(degreeProgram).matches()) {
             throw new DegreeProgramDoesNotMatchRegexException();
         }
-        if(dateOfBirth == null) {
+        if(dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())) {
             throw new DateOfBirthIsNullException();
         }
         pattern = Pattern.compile("\\d{7}");
@@ -193,15 +196,15 @@ public class RegistrationControl {
         if(!pattern.matcher(postalCode).matches()) {
             throw new ZipCodeDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,64}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if(!pattern.matcher(town).matches()) {
             throw new TownDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile(".{1,256}");
+        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
         if(!pattern.matcher(street).matches()) {
             throw new StreetDoesNotMatchRegexException();
         }
-        pattern = Pattern.compile("\\d{1,8}");
+        pattern = Pattern.compile("\\d{1,7}[a-zA-Z]?");
         if(!pattern.matcher(houseNumber).matches()) {
             throw new HouseNumberDoesNotMatchRegexException();
         }
@@ -239,12 +242,12 @@ public class RegistrationControl {
                 UUID.randomUUID(),
                 provisionalUserDTO.getUsername(),
                 passwordEncoder.encode(provisionalUserDTO.getPassword()),
-                description.equals("") ? null : description,
+                description.isEmpty() ? null : description,
                 picture,
                 false,
                 UUID.randomUUID(),
                 email,
-                phone_number.equals("") ? null : phone_number,
+                phone_number.isEmpty() ? null : phone_number,
                 UUID.randomUUID(),
                 street,
                 houseNumber,

@@ -13,6 +13,7 @@ public class AdvertisementClicks {
     @Id
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID advertisementClicksId;
 
     @ManyToOne
