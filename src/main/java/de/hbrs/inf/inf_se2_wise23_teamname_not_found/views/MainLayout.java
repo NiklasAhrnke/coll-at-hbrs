@@ -1,15 +1,18 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
-import com.google.common.io.ByteStreams;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.server.StreamResource;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.H1;
@@ -41,9 +44,14 @@ public class MainLayout extends AppLayout {
         hbrs_logo.setWidth("75px");
         hbrs_logo.setId("hbrsLogoImage"); // Added ID to the hbrs logo
         hbrs_logo.addClickListener(event -> {
-            UI.getCurrent().navigate(MainView.class);
+            if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+                UI.getCurrent().navigate(MainView.class);
+            } else {
+                UI.getCurrent().navigate(CompanyMainView.class);
+            }
         });
 
+        Div avatarContainer = new Div();
         Avatar avatar = new Avatar();
         avatar.setHeight("40px");
         avatar.setWidth("40px");
@@ -61,23 +69,25 @@ public class MainLayout extends AppLayout {
             StreamResource streamResource = new StreamResource("profilePicture", () -> new ByteArrayInputStream(profilePicture));
             avatar.setImageResource(streamResource);
         }
-
-        avatar.addClassName("pointerClass");
-
-        Icon chat = VaadinIcon.CHAT.create();
-        chat.setSize("40px");
-        chat.setColor("#808080");
-        chat.addClickListener(event -> {
-            UI.getCurrent().navigate(MainView.class);
+        avatarContainer.add(avatar);
+        avatarContainer.setId("avatarContainer");
+        avatarContainer.addClickListener(divClickEvent -> {
+            if(role.equals(Roles.STUDENT)) {
+                UI.getCurrent().navigate(AppStudentView.class);
+            } else if(role.equals(Roles.COMPANY)) {
+                UI.getCurrent().navigate(AppCompanyView.class);
+            }
         });
-        chat.setId("chat");
-        chat.addClassName("pointerClass");
 
         Icon notifications = new Icon("lumo", "bell");
         notifications.setSize("50px");
         notifications.setColor("#808080");
         notifications.addClickListener(event -> {
-            UI.getCurrent().navigate(MainView.class);
+            if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+                UI.getCurrent().navigate(MainView.class);
+            } else {
+                UI.getCurrent().navigate(CompanyMainView.class);
+            }
         });
         notifications.setId("notificationsIcon"); // Added ID to the notifications icon
         notifications.addClassName("pointerClass");
@@ -86,32 +96,22 @@ public class MainLayout extends AppLayout {
         home.setSize("40px");
         home.setColor("#808080");
         home.addClickListener(event -> {
-            UI.getCurrent().navigate(MainView.class);
-        });
-
-        Icon settings = new Icon("lumo", "cog");
-        settings.setSize("50px");
-        settings.setColor("#808080");
-        settings.addClickListener(event -> {
-            if(role.equals(Roles.STUDENT)) {
-                UI.getCurrent().navigate(AppStudentView.class);
-            } else if(role.equals(Roles.COMPANY)) {
-                UI.getCurrent().navigate(AppCompanyView.class);
+            if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+                UI.getCurrent().navigate(MainView.class);
+            } else {
+                UI.getCurrent().navigate(CompanyMainView.class);
             }
-            UI.getCurrent().navigate(ActualAppStudentView.class);
         });
-        settings.setId("settingsIcon"); // Added ID to the settings icon
-        settings.addClassName("pointerClass");
 
         Icon logout = new Icon("lumo", "arrow-right");
         logout.setSize("50px");
         logout.setColor("#808080");
-        logout.addClickListener(event -> this.authenticationService.logout());
+        logout.addClickListener(event -> this.showConfirmationDialog());
         logout.setId("logoutIcon"); // Added ID to the logout icon
         logout.addClassName("pointerClass");
 
         HorizontalLayout header_buttons = new HorizontalLayout();
-        header_buttons.add(avatar, chat, notifications, settings, logout);
+        header_buttons.add(avatarContainer, home, notifications, logout);
         header_buttons.setAlignItems(FlexComponent.Alignment.CENTER);
         header_buttons.setId("headerButtonsLayout"); // Added ID to the header buttons layout
 
@@ -127,5 +127,27 @@ public class MainLayout extends AppLayout {
         header.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
 
         addToNavbar(header);
+    }
+
+    private void showConfirmationDialog() {
+        Dialog dialog = new Dialog();
+        VerticalLayout dialogLayout = new VerticalLayout();
+
+        Button buttonDelete = new Button("Ausloggen");
+        buttonDelete.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        buttonDelete.setWidthFull();
+        buttonDelete.addClickListener(event -> {
+            authenticationService.logout();
+        });
+
+        Button buttonCancel = new Button("Abbrechen");
+        buttonCancel.addClickListener(event -> {
+            dialog.close();
+        });
+        buttonCancel.setWidthFull();
+
+        dialogLayout.add(buttonDelete, buttonCancel);
+        dialog.add(dialogLayout);
+        dialog.open();
     }
 }
