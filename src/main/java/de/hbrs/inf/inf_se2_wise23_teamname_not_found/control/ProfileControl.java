@@ -127,9 +127,6 @@ public class ProfileControl {
         }
 
         try {
-            contactRepository.save(ContactFactory.createContact(companyDTO));
-            addressRepository.save(AddressFactory.createAddress(companyDTO));
-            userRepository.save(UserFactory.createUser(companyDTO));
             companyRepository.save(CompanyFactory.createCompany(companyDTO));
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
         } catch (Exception e) {
@@ -208,9 +205,6 @@ public class ProfileControl {
         studentDTO.setTown(town);
 
         try {
-            contactRepository.save(ContactFactory.createContact(studentDTO));
-            addressRepository.save(AddressFactory.createAddress(studentDTO));
-            userRepository.save(UserFactory.createUser(studentDTO));
             studentRepository.save(StudentFactory.createStudent(studentDTO));
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
         } catch (Exception e) {
