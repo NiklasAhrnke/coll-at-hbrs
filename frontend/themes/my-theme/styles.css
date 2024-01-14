@@ -24,6 +24,14 @@ h6 {
     background-color: #E3E3E3;
 }
 
-#hbrsLogoImage, vaadin-icon, vaadin-button {
+#hbrsLogoImage, vaadin-icon, vaadin-button, vaadin-avatar, #avatarContainer {
     cursor: pointer;
+}
+
+#avatarContainer {
+    height: 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    align-content: center;
 }
