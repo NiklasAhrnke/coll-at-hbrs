@@ -17,4 +17,20 @@ public class ApplicationFactory {
 
         return application;
     }
+
+    public static ApplicationDTO createApplicationDTO(Application application) {
+        return new ApplicationDTO(
+                application.getTitle(),
+                application.getCurriculumVitae() == null ? null : CurriculumVitaeFactory.createCurriculumVitaeDTO(application.getCurriculumVitae()),
+                application.getApplicationLetter(),
+                AdvertisementFactory.createAdvertisementDTO(application.getAdvertisement()),
+                StudentFactory.createStudentDTO(
+                        application.getStudent(),
+                        application.getStudent().getUser(),
+                        application.getStudent().getUser().getContact(),
+                        application.getStudent().getUser().getAddress(),
+                        application.getStudent().getCurriculumVitae()),
+                application.getCreationDate()
+        );
+    }
 }
