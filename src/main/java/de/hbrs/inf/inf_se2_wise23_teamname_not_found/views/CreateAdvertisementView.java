@@ -97,6 +97,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         Button createAdvertisementButton = new Button(this.getTranslation("view.CreateAdvertisementView.button.text"));
         createAdvertisementButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        createAdvertisementButton.setId("createAdvertisementButton");
 
         //User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
