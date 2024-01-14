@@ -1,10 +1,12 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Application;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.CurriculumVitae;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ApplicationFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CurriculumVitaeRepository;
@@ -22,9 +24,7 @@ import org.springframework.stereotype.Component;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
-import java.util.EnumSet;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.regex.Pattern;
 
 @Component
@@ -115,5 +115,14 @@ public class ApplicationControl {
 
         //TODO trigger Notification of Client of Successfully applying
         return errors;
+    }
+
+    public List<ApplicationDTO> getApplicationsOfCompany(UUID companyID) {
+        List<Application> applicationList = this.applicationRepository.findApplicationsByAdvertisement_Company_CompanyId(companyID);
+        List<ApplicationDTO> applicationDTOList = new ArrayList<>();
+        for (Application application : applicationList) {
+            applicationDTOList.add(ApplicationFactory.createApplicationDTO(application));
+        }
+        return applicationDTOList;
     }
 }
