@@ -34,11 +34,12 @@ public class RegisterAndLoginTests {
     protected String username = "";
     protected String email = "";
     protected String password = "";
+
     @BeforeEach
-    public void setup(){
+    public void setup() {
         username = "testUser" + random.nextInt(0, Integer.MAX_VALUE);
         email = username + "@h-brs.de";
-        password = "test"+ random.nextInt(0, Integer.MAX_VALUE) + "!";
+        password = "test" + random.nextInt(0, Integer.MAX_VALUE) + "!";
     }
 
     protected final WebDriver driver;
@@ -58,7 +59,7 @@ public class RegisterAndLoginTests {
     @Order(1)
     public void testRegisterAndLoginStudent() {
         String host = getHost();
-        driver.get(host+"/register");
+        driver.get(host + "/register");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
         // wait until register form is loaded
@@ -124,7 +125,7 @@ public class RegisterAndLoginTests {
     @Order(2)
     public void testRegisterAndLoginUnternehmen() {
         String host = getHost();
-        driver.get(host+"/register");
+        driver.get(host + "/register");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
         // wait until register form is loaded
@@ -172,12 +173,22 @@ public class RegisterAndLoginTests {
         // enter email
         driver.findElement(By.xpath("//*[@id=\"emailTextField\"]/input"))
                 .sendKeys(email);
+        // enter phone number
+        driver.findElement(By.xpath("//*[@id=\"telephoneTextField\"]/input"))
+                .sendKeys("0178589490654");
+        // enter social media links
+        driver.findElement(By.xpath("//*[@id=\"socialMediaLinkedInTextField\"]/input")).sendKeys("https://linkedin.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaXingTextField\"]/input")).sendKeys("https://xing.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaXTextField\"]/input")).sendKeys("https://x.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaInstagramTextField\"]/input")).sendKeys("https://instagram.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaFacebookTextField\"]/input")).sendKeys("https://facebook.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaTikTokTextField\"]/input")).sendKeys("https://tiktok.com");
         // press submit button
         driver.findElement(By.xpath("//*[@id=\"saveButton\"]")).click();
 
         // wait until main page is loaded
         wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("vaadin-icon[icon=\"lumo:bell\"]")));
 
-        assertEquals(host + "/", driver.getCurrentUrl());
+        assertEquals(host + "/companyMainView", driver.getCurrentUrl());
     }
 }
