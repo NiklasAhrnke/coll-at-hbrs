@@ -70,6 +70,9 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         employmentType.setRequired(true);
         employmentType.setId("employmentTypeComboBox");
 
+        employmentType.setItems(this.getTranslation("view.CreateAdvertisementView.employmentType.full-time"), this.getTranslation("view.CreateAdvertisementView.employmentType.part-time"), this.getTranslation("view.CreateAdvertisementView.employmentType.mini-job"));
+        employmentType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item))));
+
         TextField work_hours = new TextField(this.getTranslation("view.CreateAdvertisementView.work-hours.label"));
         work_hours.setRequired(true);
         work_hours.setId("workHoursTextField");
