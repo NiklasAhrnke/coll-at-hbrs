@@ -52,11 +52,11 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         TextField min_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.min_salary.label"));
         min_salary.setRequired(true);
-        min_salary.setId("salaryTextField");
+        min_salary.setId("minSalaryTextField");
 
         TextField max_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.max_salary.label"));
         max_salary.setRequired(true);
-        max_salary.setId("salaryTextField");
+        max_salary.setId("maxSalaryTextField");
 
         advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"), this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
         advertisementType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item))));
@@ -69,6 +69,9 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         employmentType.setLabel(this.getTranslation("view.CreateAdvertisementView.employmentType.label"));
         employmentType.setRequired(true);
         employmentType.setId("employmentTypeComboBox");
+
+        employmentType.setItems(this.getTranslation("view.CreateAdvertisementView.employmentType.full-time"), this.getTranslation("view.CreateAdvertisementView.employmentType.part-time"), this.getTranslation("view.CreateAdvertisementView.employmentType.mini-job"));
+        employmentType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item))));
 
         TextField work_hours = new TextField(this.getTranslation("view.CreateAdvertisementView.work-hours.label"));
         work_hours.setRequired(true);
@@ -97,6 +100,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         Button createAdvertisementButton = new Button(this.getTranslation("view.CreateAdvertisementView.button.text"));
         createAdvertisementButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        createAdvertisementButton.setId("createAdvertisementButton");
 
         //User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
 
