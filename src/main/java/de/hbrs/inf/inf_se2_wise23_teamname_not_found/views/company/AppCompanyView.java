@@ -307,7 +307,7 @@ public class AppCompanyView extends Composite<VerticalLayout> {
         });
 
         Button buttonDeactivate = new Button("Profil deaktivieren");
-        buttonEdit.setId("buttonDeactivate");
+        buttonDeactivate.setId("deactivateButton");
         buttonDeactivate.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
         buttonDeactivate.addClickListener(event -> {
             this.showDeleteAccountPopUp();

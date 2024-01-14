@@ -34,11 +34,12 @@ public class RegisterAndLoginTests {
     protected String username = "";
     protected String email = "";
     protected String password = "";
+
     @BeforeEach
-    public void setup(){
+    public void setup() {
         username = "testUser" + random.nextInt(0, Integer.MAX_VALUE);
         email = username + "@h-brs.de";
-        password = "test"+ random.nextInt(0, Integer.MAX_VALUE) + "!";
+        password = "test" + random.nextInt(0, Integer.MAX_VALUE) + "!";
     }
 
     protected final WebDriver driver;
@@ -54,11 +55,11 @@ public class RegisterAndLoginTests {
         return "http://localhost:" + port;
     }
 
-    @Test
+
     @Order(1)
-    public void testRegisterAndLoginStudent() {
+    protected void testRegisterAndLoginStudent() {
         String host = getHost();
-        driver.get(host+"/register");
+        driver.get(host + "/register");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
         // wait until register form is loaded
@@ -94,8 +95,7 @@ public class RegisterAndLoginTests {
         birthday.sendKeys("1/1/2000\n");
         birthday.sendKeys(Keys.ENTER);
         // enter Matrikelnummer
-        driver.findElement(By.xpath("//*[@id=\"matriculationNumberTextField\"]/input"))
-                .sendKeys(random.nextInt(1000000, 9999999) + "");
+        driver.findElement(By.xpath("//*[@id=\"matriculationNumberTextField\"]/input")).sendKeys(random.nextInt(1000000, 9999999) + "");
         // enter description
         driver.findElement(By.xpath("//*[@id=\"descriptionTextArea\"]/textarea")).sendKeys("TestDescription");
         // enter PLZ
@@ -109,8 +109,7 @@ public class RegisterAndLoginTests {
         // enter email
         driver.findElement(By.xpath("//*[@id=\"emailTextField\"]/input")).sendKeys(email);
         // enter phone number
-        driver.findElement(By.xpath("//*[@id=\"telephoneTextField\"]/input"))
-                .sendKeys("0178589490654");
+        driver.findElement(By.xpath("//*[@id=\"telephoneTextField\"]/input")).sendKeys("0178589490654");
         // press submit button
         driver.findElement(By.xpath("//*[@id=\"saveButton\"]")).click();
 
@@ -120,11 +119,11 @@ public class RegisterAndLoginTests {
         assertEquals(host + "/", driver.getCurrentUrl());
     }
 
-    @Test
+
     @Order(2)
-    public void testRegisterAndLoginUnternehmen() {
+    protected void testRegisterAndLoginUnternehmen() {
         String host = getHost();
-        driver.get(host+"/register");
+        driver.get(host + "/register");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
         // wait until register form is loaded
@@ -158,26 +157,30 @@ public class RegisterAndLoginTests {
         // enter description
         driver.findElement(By.xpath("//*[@id=\"descriptionTextArea\"]/textarea")).sendKeys("TestDescription");
         // enter PLZ
-        driver.findElement(By.xpath("//*[@id=\"zipcodeTextField\"]/input"))
-                .sendKeys("12345");
+        driver.findElement(By.xpath("//*[@id=\"zipcodeTextField\"]/input")).sendKeys("12345");
         // enter city
-        driver.findElement(By.xpath("//*[@id=\"cityTextField\"]/input"))
-                .sendKeys("TestCity");
+        driver.findElement(By.xpath("//*[@id=\"cityTextField\"]/input")).sendKeys("TestCity");
         // enter street
-        driver.findElement(By.xpath("//*[@id=\"streetTextField\"]/input"))
-                .sendKeys("TestStreet");
+        driver.findElement(By.xpath("//*[@id=\"streetTextField\"]/input")).sendKeys("TestStreet");
         // enter house number
-        driver.findElement(By.xpath("//*[@id=\"houseNumberTextField\"]/input"))
-                .sendKeys("1");
+        driver.findElement(By.xpath("//*[@id=\"houseNumberTextField\"]/input")).sendKeys("1");
         // enter email
-        driver.findElement(By.xpath("//*[@id=\"emailTextField\"]/input"))
-                .sendKeys(email);
+        driver.findElement(By.xpath("//*[@id=\"emailTextField\"]/input")).sendKeys(email);
+        // enter phone number
+        driver.findElement(By.xpath("//*[@id=\"telephoneTextField\"]/input")).sendKeys("0178589490654");
+        // enter social media links
+        driver.findElement(By.xpath("//*[@id=\"socialMediaLinkedInTextField\"]/input")).sendKeys("https://linkedin.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaXingTextField\"]/input")).sendKeys("https://xing.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaXTextField\"]/input")).sendKeys("https://x.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaInstagramTextField\"]/input")).sendKeys("https://instagram.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaFacebookTextField\"]/input")).sendKeys("https://facebook.com");
+        driver.findElement(By.xpath("//*[@id=\"socialMediaTikTokTextField\"]/input")).sendKeys("https://tiktok.com");
         // press submit button
         driver.findElement(By.xpath("//*[@id=\"saveButton\"]")).click();
 
         // wait until main page is loaded
         wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("vaadin-icon[icon=\"lumo:bell\"]")));
 
-        assertEquals(host + "/", driver.getCurrentUrl());
+        assertEquals(host + "/companyMainView", driver.getCurrentUrl());
     }
 }

@@ -125,7 +125,10 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisementGrid.addColumn(AdvertisementDTO::getAdvertisement_category_name).setHeader("Kategorie").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addColumn(AdvertisementDTO::getTitle).setHeader("Titel").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addColumn(advertisementDTO -> advertisementDTO.getCompany().getName()).setHeader("Unternehmen").setAutoWidth(true).setFlexGrow(0);
-        advertisementGrid.addColumn(AdvertisementDTO::getCreationDate).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0);
+        advertisementGrid.addColumn(AdvertisementDTO -> AdvertisementDTO.getCompany().getTown()).setHeader("Standort").setAutoWidth(true).setFlexGrow(0);
+        advertisementGrid.addColumn(advertisementDTO -> {
+            return  "vor " + ChronoUnit.HOURS.between(advertisementDTO.getCreationDate(), Instant.now()) + " Stunden";
+        }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);
         advertisementGrid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
         advertisementGrid.setAllRowsVisible(true);
 
@@ -140,8 +143,10 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         //Example Companys
         CompanyDTO company1 = new CompanyDTO();
         company1.setName("Cyberdyne Systems");
+        company1.setTown("Fremont");
         CompanyDTO company2 = new CompanyDTO();
         company2.setName("Dunder Mifflin Paper Company, Inc.");
+        company2.setTown("Scranton");
 
         //Example Advertisements
         AdvertisementDTO advertisement1 = new AdvertisementDTO();
