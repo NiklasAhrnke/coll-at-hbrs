@@ -50,7 +50,7 @@ public class Company {
     @Column(nullable = false)
     private Integer ratingNumber;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(nullable = false)
     private User user;
 

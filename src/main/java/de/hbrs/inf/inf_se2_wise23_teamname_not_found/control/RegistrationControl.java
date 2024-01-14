@@ -5,6 +5,8 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
@@ -142,14 +144,10 @@ public class RegistrationControl {
                 zipCode,
                 town);
         try {
-            contactRepository.save(ContactFactory.createContact(companyDTO));
-            addressRepository.save(AddressFactory.createAddress(companyDTO));
-            userRepository.save(UserFactory.createUser(companyDTO));
-            companyRepository.save(CompanyFactory.createCompany(companyDTO));
-            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, companyDTO);
+            Company newCompany = companyRepository.save(CompanyFactory.createCompany(companyDTO));
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, CompanyFactory.createCompanyDTO(newCompany, newCompany.getUser(), newCompany.getUser().getContact(), newCompany.getUser().getAddress()));
             this.grantRoles(companyDTO.getUsername(), companyDTO.getPassword(), Roles.COMPANY);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.COMPANY);
-
         } catch (Exception e) {
             System.out.println("provisional exception printing");
         }
@@ -224,7 +222,7 @@ public class RegistrationControl {
         if(curriculumVitaeData != null) {
             try {
                 MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                byte[] byteHash = messageDigest.digest(picture);
+                byte[] byteHash = messageDigest.digest(curriculumVitaeData);
                 hash = new String(Hex.encode(byteHash));
 
             } catch (NoSuchAlgorithmException e) {
@@ -253,17 +251,13 @@ public class RegistrationControl {
                 houseNumber,
                 postalCode,
                 town,
-                UUID.randomUUID(),
+                curriculumVitaeData == null ? null : UUID.randomUUID(),
                 hash,
                 curriculumVitaeData
         );
         try {
-            contactRepository.save(ContactFactory.createContact(studentDTO));
-            addressRepository.save(AddressFactory.createAddress(studentDTO));
-            curriculumVitaeRepository.save(CurriculumVitaeFactory.createCurriculumVitae(studentDTO));
-            userRepository.save(UserFactory.createUser(studentDTO));
-            studentRepository.save(StudentFactory.createStudent(studentDTO));
-            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
+            Student newStudent = studentRepository.save(StudentFactory.createStudent(studentDTO));
+            UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, StudentFactory.createStudentDTO(newStudent, newStudent.getUser(), newStudent.getUser().getContact(), newStudent.getUser().getAddress(), newStudent.getCurriculumVitae() == null ? null : newStudent.getCurriculumVitae()));
             this.grantRoles(studentDTO.getUsername(), studentDTO.getPassword(), Roles.STUDENT);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);
         } catch (Exception e) {

@@ -1,11 +1,15 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student;
 
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.*;
@@ -26,6 +30,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationServ
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainLayout;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
@@ -39,6 +44,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
     private final ProfileControl profileControl;
     private final AuthenticationService authenticationService;
     private byte[] picture;
+    private byte[] cV;
 
     public AppStudentView(ProfileControl profileControl, AuthenticationService authenticationService) {
         this.profileControl = profileControl;
@@ -72,6 +78,21 @@ public class AppStudentView extends Composite<VerticalLayout> {
             }
         });
         uploadProfilePicture.setId("uploadProfilePicture");
+
+        MemoryBuffer buffer2 = new MemoryBuffer();
+        Upload uploadCV = new Upload(buffer2);
+        uploadCV.setDropLabel(new Label(this.getTranslation("view.createStudentProfile.cV.label")));
+        uploadCV.setAcceptedFileTypes("application/pdf");
+        uploadCV.setMaxFileSize(3 * 1024 * 1024);
+        uploadCV.addSucceededListener(event -> {
+            try {
+                if(buffer2.getInputStream() != null && buffer2.getInputStream().available() > 0) {
+                    this.cV = buffer2.getInputStream().readAllBytes();
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        });
 
         TextField firstname = new TextField();
         firstname.setLabel(this.getTranslation("view.createStudentProfile.firstname.label"));
@@ -110,7 +131,6 @@ public class AppStudentView extends Composite<VerticalLayout> {
         matriculationNumber.setRequired(true);
         matriculationNumber.setReadOnly(true);
         matriculationNumber.setValue(student.getRegistrationNumber().toString());
-        matriculationNumber.setPattern("^[0-9]{7}$");
         matriculationNumber.setId("matriculationNumberTextField");
 
         TextArea description = new TextArea();
@@ -170,6 +190,17 @@ public class AppStudentView extends Composite<VerticalLayout> {
         telephone.setValue(Objects.requireNonNullElse(student.getPhone_number(), ""));
         telephone.setId("telephoneTextField");
 
+        Icon cVInformationIcon = new Icon(student.getCurriculumVitaeId() == null ? VaadinIcon.CLOSE : VaadinIcon.CHECK);
+        cVInformationIcon.setColor(student.getCurriculumVitaeId() == null ? "red" : "green");
+        TextField cVInformation = new TextField();
+        cVInformation.setLabel("Lebenslauf");
+        cVInformation.setRequired(false);
+        cVInformation.setReadOnly(true);
+        cVInformation.setPrefixComponent(cVInformationIcon);
+        cVInformation.setValue(student.getCurriculumVitaeId() == null ? "Kein Lebenslauf hochgeladen" : "Lebenslauf vorhanden");
+
+        FormLayout formLayout = new FormLayout();
+
         Button buttonEdit = new Button("Profil editieren");
         buttonEdit.setId("buttonEdit");
         buttonEdit.addClickListener(event -> {
@@ -187,10 +218,13 @@ public class AppStudentView extends Composite<VerticalLayout> {
                 telephone.setReadOnly(false);
 
                 buttonEdit.setText("Profil speichern");
-                profileLayout.remove(avatar);
-                profileLayout.addComponentAsFirst(uploadProfilePicture);
+                profileLayout.replace(avatar, uploadProfilePicture);
+                formLayout.remove(cVInformation);
+                formLayout.getElement().insertChild(12, uploadCV.getElement());
                 return;
             }
+
+            boolean failed = true;
 
             try {
                 this.profileControl.editStudent(
@@ -206,8 +240,10 @@ public class AppStudentView extends Composite<VerticalLayout> {
                         street.getValue(),
                         houseNumber.getValue(),
                         zipcode.getValue(),
-                        city.getValue()
+                        city.getValue(),
+                        cV
                 );
+                failed = false;
                 UI.getCurrent().getPage().reload();
             } catch (FirstNameDoesNotMatchRegexException firstNameDoesNotMatchRegexException) {
                 firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.firstName"));
@@ -242,6 +278,10 @@ public class AppStudentView extends Composite<VerticalLayout> {
             } catch (Exception exception) {
                 firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.default"));
                 firstname.setInvalid(true);
+            } finally {
+                if(failed) {
+                    NotificationComponent.createNotificationComponent("Speichern fehlgeschlagen");
+                }
             }
         });
 
@@ -257,9 +297,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
         Label space2 = new Label("");
         space2.setHeight("1em");
 
-        FormLayout formLayout = new FormLayout();
-        formLayout.add(firstname, lastname, studyProgramme, dateOfBirth, matriculationNumber, description, zipcode, city, street, houseNumber, email, telephone, space1, buttonEdit, space2, buttonDeactivate);
-        formLayout.setColspan(avatar, 4);
+        formLayout.add(firstname, lastname, studyProgramme, dateOfBirth, matriculationNumber, description, zipcode, city, street, houseNumber, email, telephone, cVInformation, space1, buttonEdit, space2, buttonDeactivate);
         formLayout.setColspan(firstname, 4);
         formLayout.setColspan(lastname, 4);
         formLayout.setColspan(studyProgramme, 4);
@@ -272,6 +310,8 @@ public class AppStudentView extends Composite<VerticalLayout> {
         formLayout.setColspan(houseNumber, 1);
         formLayout.setColspan(email, 4);
         formLayout.setColspan(telephone, 4);
+        formLayout.setColspan(cVInformation, 4);
+        formLayout.setColspan(uploadCV, 4);
         formLayout.setColspan(buttonEdit, 4);
         formLayout.setColspan(buttonDeactivate, 4);
         formLayout.setMaxWidth("700px");
@@ -280,14 +320,6 @@ public class AppStudentView extends Composite<VerticalLayout> {
         profileLayout.add(avatar);
         profileLayout.add(formLayout);
         profileLayout.setAlignItems(Alignment.CENTER);
-
-        /* - - - - - - - - - - - - - - - */
-
-        // Tab: Unterlagen
-        VerticalLayout unterlagenLayout = new VerticalLayout();
-
-
-        unterlagenLayout.setAlignItems(Alignment.CENTER);
 
         /* - - - - - - - - - - - - - - - */
 
@@ -300,7 +332,6 @@ public class AppStudentView extends Composite<VerticalLayout> {
 
         TabSheet tabSheet = new TabSheet();
         tabSheet.add("Profil", profileLayout);
-        tabSheet.add("Unterlagen", new TextField("TEST2"));
         tabSheet.add("Bewerbungen", new TextField("TEST3"));
         tabSheet.setSizeFull();
         tabSheet.addThemeVariants(TabSheetVariant.LUMO_TABS_CENTERED);
