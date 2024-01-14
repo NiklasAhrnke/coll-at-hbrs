@@ -5,7 +5,6 @@ import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
-import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
@@ -21,13 +20,10 @@ import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import net.bytebuddy.matcher.IsNamedMatcher;
-import org.checkerframework.checker.units.qual.C;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import javax.annotation.security.RolesAllowed;
-import java.awt.*;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 
 @Route(value = "searchResults", layout = MainLayout.class)
 @RolesAllowed({Roles.STUDENT})

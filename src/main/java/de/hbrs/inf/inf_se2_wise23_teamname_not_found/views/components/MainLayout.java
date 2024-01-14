@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components;
 
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
@@ -20,7 +20,10 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.AppCompanyView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyMainView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.AppStudentView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
 
 import java.io.ByteArrayInputStream;
 
