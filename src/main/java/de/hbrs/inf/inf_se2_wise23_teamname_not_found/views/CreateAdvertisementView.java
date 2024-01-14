@@ -52,11 +52,11 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         TextField min_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.min_salary.label"));
         min_salary.setRequired(true);
-        min_salary.setId("salaryTextField");
+        min_salary.setId("minSalaryTextField");
 
         TextField max_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.max_salary.label"));
         max_salary.setRequired(true);
-        max_salary.setId("salaryTextField");
+        max_salary.setId("maxSalaryTextField");
 
         advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"), this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
         advertisementType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item))));

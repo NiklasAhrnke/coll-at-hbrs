@@ -44,13 +44,14 @@ public class AdvertisementCreationTests extends RegisterAndLoginTests {
             driver.findElement(By.xpath("//*[@id=\"qualificationsTextArea\"]/textarea")).sendKeys("Qualifications " + i);
             driver.findElement(By.xpath("//*[@id=\"workDescriptionTextArea\"]/textarea")).sendKeys("Work Description " + i);
             driver.findElement(By.xpath("//*[@id=\"benefitsTextArea\"]/textarea")).sendKeys("Benefits " + i);
-            driver.findElement(By.xpath("//*[@id=\"salaryTextField\"]/input")).sendKeys("1000"); // Min wage
-            driver.findElement(By.xpath("//*[@id=\"salaryTextField\"]/input")).sendKeys("2000"); // Max wage
+            driver.findElement(By.xpath("//*[@id=\"minSalaryTextField\"]/input")).sendKeys("1000"); // Min wage
+            driver.findElement(By.xpath("//*[@id=\"maxSalaryTextField\"]/input")).sendKeys("2000"); // Max wage
 
             // Set employment type
             WebElement employmentType = driver.findElement(By.xpath("//*[@id=\"employmentTypeComboBox\"]/input"));
             employmentType.click(); // click on the combo box
-            employmentType.sendKeys("unbefristed");
+            employmentType.sendKeys(Keys.ARROW_DOWN);
+            employmentType.sendKeys(Keys.ENTER);
 
             // Set starts at value
             WebElement startsAt = driver.findElement(By.xpath("//*[@id=\"startOffDatePicker\"]/input"));
