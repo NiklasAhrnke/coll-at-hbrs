@@ -11,10 +11,14 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import lombok.AllArgsConstructor;
 
+import org.bouncycastle.util.encoders.Hex;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.LocalDate;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
 @Component
@@ -147,7 +151,8 @@ public class ProfileControl {
             String street,
             String houseNumber,
             String postalCode,
-            String town
+            String town,
+            byte[] curriculumVitaeData
     ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
         Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
         if (!pattern.matcher(firstName).matches()) {
@@ -189,6 +194,17 @@ public class ProfileControl {
             throw new PhoneNumberDoesNotMatchRegexException();
         }
 
+        String hash = null;
+        if(curriculumVitaeData != null) {
+            try {
+                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                byte[] byteHash = messageDigest.digest(curriculumVitaeData);
+                hash = new String(Hex.encode(byteHash));
+            } catch (NoSuchAlgorithmException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         studentDTO.setFirstName(firstName);
         studentDTO.setLastName(lastName);
         studentDTO.setDegreeProgram(degreeProgram);
@@ -203,9 +219,17 @@ public class ProfileControl {
         studentDTO.setPostalCode(postalCode);
         studentDTO.setHouseNumber(houseNumber);
         studentDTO.setTown(town);
+        if(curriculumVitaeData != null) {
+            studentDTO.setCurriculumVitaeId(studentDTO.getCurriculumVitaeId() != null ? studentDTO.getCurriculumVitaeId() : UUID.randomUUID());
+            studentDTO.setCurriculumVitaeData(curriculumVitaeData);
+            studentDTO.setHash(hash);
+        }
 
         try {
-            studentRepository.save(StudentFactory.createStudent(studentDTO));
+            Student updatedStudent = studentRepository.save(StudentFactory.createStudent(studentDTO));
+            if(curriculumVitaeData != null) {
+                studentDTO.setCurriculumVitaeId(updatedStudent.getCurriculumVitae().getCurriculumVitaeId());
+            }
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
         } catch (Exception e) {
             System.out.println("provisional exception printing");
