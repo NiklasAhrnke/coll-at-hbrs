@@ -31,21 +31,6 @@ public class ProfileControl {
     private final ContactRepository contactRepository;
     private final AddressRepository addressRepository;
 
-    // TODO: Deprecated (Needs to be deleted)
-    public void updateProfile(StudentDTO studentDTO) {
-        Student student = StudentFactory.createStudent(studentDTO);
-        Contact contact = ContactFactory.createContact(studentDTO);
-        studentRepository.save(student);
-        contactRepository.save(contact);
-
-    }
-
-    // TODO: Deprecated (Needs to be deleted)
-    public void updateProfile(CompanyDTO companyDTO){
-        Company company = CompanyFactory.createCompany(companyDTO);
-        companyRepository.save(company);
-    }
-
     public void deprecateUser() throws UserDeprecatedException {
         String userName = SecurityContextHolder.getContext().getAuthentication().getName();
         User currentUser = userRepository.findUserByUsername(userName);
