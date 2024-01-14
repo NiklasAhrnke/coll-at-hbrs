@@ -221,7 +221,7 @@ public class RegistrationControl {
         if(curriculumVitaeData != null) {
             try {
                 MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                byte[] byteHash = messageDigest.digest(picture);
+                byte[] byteHash = messageDigest.digest(curriculumVitaeData);
                 hash = new String(Hex.encode(byteHash));
 
             } catch (NoSuchAlgorithmException e) {

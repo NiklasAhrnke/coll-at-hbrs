@@ -143,7 +143,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         Upload uploadCV = new Upload(buffer2);
         uploadCV.setDropLabel(new Label(this.getTranslation("view.createStudentProfile.cV.label")));
         uploadCV.setAcceptedFileTypes("application/pdf");
-        uploadProfilePicture.setMaxFileSize(3 * 1024 * 1024);
+        uploadCV.setMaxFileSize(3 * 1024 * 1024);
         uploadCV.addSucceededListener(event -> {
             try {
                 if(buffer2.getInputStream() != null && buffer2.getInputStream().available() > 0) {
