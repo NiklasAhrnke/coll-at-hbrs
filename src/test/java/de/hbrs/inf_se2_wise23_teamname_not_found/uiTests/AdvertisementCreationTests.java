@@ -4,6 +4,8 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementR
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -44,7 +46,24 @@ public class AdvertisementCreationTests extends RegisterAndLoginTests {
             driver.findElement(By.xpath("//*[@id=\"benefitsTextArea\"]/textarea")).sendKeys("Benefits " + i);
             driver.findElement(By.xpath("//*[@id=\"salaryTextField\"]/input")).sendKeys("1000"); // Min wage
             driver.findElement(By.xpath("//*[@id=\"salaryTextField\"]/input")).sendKeys("2000"); // Max wage
-            new Select(driver.findElement(By.xpath("//*[@id=\"advertisementTypeComboBox\"]"))).selectByIndex(i); // Type of advertisement
+
+            // Set employment type
+            WebElement employmentType = driver.findElement(By.xpath("//*[@id=\"employmentTypeComboBox\"]/input"));
+            employmentType.click(); // click on the combo box
+            employmentType.sendKeys("unbefristed");
+
+            // Set starts at value
+            WebElement startsAt = driver.findElement(By.xpath("//*[@id=\"startOffDatePicker\"]/input"));
+            startsAt.sendKeys("1/1/2025\n");
+            startsAt.sendKeys(Keys.ENTER);
+
+            // Select type of advertisement
+            WebElement comboBox = driver.findElement(By.xpath("//*[@id=\"advertisementTypeComboBox\"]/input"));
+            comboBox.click(); // click on the combo box
+            for (int j = 0; j <= i; j++) {
+                comboBox.sendKeys(Keys.ARROW_DOWN); // press the arrow down key the required number of times
+            }
+            comboBox.sendKeys(Keys.ENTER); // confirm the selection with the enter key
 
             // Submit the form to create the job advertisement
             driver.findElement(By.xpath("//*[@id=\"createAdvertisementButton\"]")).click();
