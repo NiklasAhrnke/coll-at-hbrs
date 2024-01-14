@@ -50,7 +50,9 @@ public class AdvertisementCreationTests extends RegisterAndLoginTests {
             // Set employment type
             WebElement employmentType = driver.findElement(By.xpath("//*[@id=\"employmentTypeComboBox\"]/input"));
             employmentType.click(); // click on the combo box
-            employmentType.sendKeys(Keys.ARROW_DOWN);
+            for (int j = 0; j <= i; j++) {
+                employmentType.sendKeys(Keys.ARROW_DOWN); // press the arrow down key the required number of times
+            }
             employmentType.sendKeys(Keys.ENTER);
 
             // Set starts at value
