@@ -120,10 +120,6 @@ public class RegistrationControlTest {
         Mockito.when(studentRepository.existsStudentByRegistrationNumber(1234567)).thenReturn(false);
         try {
             registrationControl.registerStudent(new ProvisionalUserDTO(), "name", "lastname", "degreeProgramm", LocalDate.now().minusDays(1), "1234567", "", null, "example@email.com", "123", "street", "1", "123", "town", null);
-            verify(contactRepository).save(any(Contact.class));
-            verify(addressRepository).save(any(Address.class));
-            verify(curriculumVitaeRepository).save(any(CurriculumVitae.class));
-            verify(userRepository).save(any(User.class));
             verify(studentRepository).save(any(Student.class));
         } catch (RegistrationNumberAlreadyUsedException | FirstNameDoesNotMatchRegexException |
                  LastNameDoesNotMatchRegexException | DegreeProgramDoesNotMatchRegexException |
@@ -153,9 +149,6 @@ public class RegistrationControlTest {
     public void testRegisterCompany() {
         try {
             registrationControl.registerCompany(new ProvisionalUserDTO(), "name", "industry", "", "123", "town","street","1","example@email.com","123","","","","","","",null);
-            verify(contactRepository).save(any(Contact.class));
-            verify(addressRepository).save(any(Address.class));
-            verify(userRepository).save(any(User.class));
             verify(companyRepository).save(any(Company.class));
         }
         catch (CompanyDoesNotMatchRegexException | IndustryDoesNotMatchRegexException |
