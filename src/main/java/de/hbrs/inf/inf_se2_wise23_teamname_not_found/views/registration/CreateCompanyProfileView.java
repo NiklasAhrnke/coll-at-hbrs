@@ -22,6 +22,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.CompanyMainView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.MainView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
 
