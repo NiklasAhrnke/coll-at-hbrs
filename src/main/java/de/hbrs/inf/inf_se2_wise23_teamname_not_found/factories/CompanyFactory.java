@@ -55,4 +55,5 @@ public class CompanyFactory {
                 address.getTown()
         );
     }
+
 }
