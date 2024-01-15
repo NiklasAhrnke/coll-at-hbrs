@@ -35,11 +35,9 @@ public class AdvertisementFactory {
     public static AdvertisementDTO createAdvertisementDTO(Advertisement advertisement){
         AdvertisementDTO advertisementDTO = new AdvertisementDTO();
         advertisementDTO.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategoryDTO(advertisement.getAdvertisementCategory()));
-        advertisementDTO.setAddress(null);
-        /*        advertisementDTO.setAddress(AddressFactory.createAddressDTO(advertisement.getAddress()));*/
+        advertisementDTO.setAddress(AddressFactory.createAddressDTO(CompanyFactory.createCompanyDTO(advertisement.getCompany(), advertisement.getCompany().getUser(), advertisement.getContact(),advertisement.getAddress())));
         advertisementDTO.setBenefits(advertisement.getBenefits());
-        advertisementDTO.setCompany(null);
-/*        advertisementDTO.setCompany(CompanyFactory.createCompanyDTO(advertisement.getCompany()));*/
+        advertisementDTO.setCompany(CompanyFactory.createCompanyDTO(advertisement.getCompany(), advertisement.getCompany().getUser(), advertisement.getContact(),advertisement.getAddress()));
         advertisementDTO.setContact(ContactFactory.createContactDTO(advertisement.getContact()));
         advertisementDTO.setCreationDate(advertisement.getCreationDate());
         advertisementDTO.setEmploymentType(EmploymentTypeFactory.createEmploymentTypeDTO(advertisement.getEmploymentType()));
