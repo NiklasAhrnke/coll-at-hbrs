@@ -1,5 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyMainView;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -34,7 +35,9 @@ public class AdvertisementDTO {
     private AdvertisementCategoryDTO advertisementCategory;
     private long advertisement_category_name;
     private UUID advertisement_category_id;
-    public String getAdvertisement_catergory_asString(String[] categories){
-        return categories[(int) advertisement_category_name];
+
+    public String getAdvertisement_category_name_AsString(String[] category) {
+        System.out.println(category[(int)advertisementCategory.getName()]);
+        return category[(int)advertisementCategory.getName()];
     }
 }

@@ -23,6 +23,7 @@ import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.AdvertisementControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.AdvertisementFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyMainView;
@@ -113,8 +114,8 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         createAdvertisementButton.addClickListener(e -> {
             CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-            advertisementControl.createAdvertisement(currentUser, null, getIndex(categories,advertisementType), jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
-                    work_description.getValue(), benefits.getValue(), work_hours.getValue(), Double.parseDouble(min_salary.getValue()), Double.parseDouble(max_salary.getValue()), getIndex(employment_types,employmentType));
+            advertisementControl.createAdvertisement(currentUser, null, AdvertisementFactory.getIndex(categories,advertisementType), jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
+                    work_description.getValue(), benefits.getValue(), work_hours.getValue(), Double.parseDouble(min_salary.getValue()), Double.parseDouble(max_salary.getValue()), AdvertisementFactory.getIndex(employment_types,employmentType));
             UI.getCurrent().navigate(CompanyMainView.class);
         });
 
@@ -141,14 +142,5 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
-    }
-
-    private long getIndex(String[] categories, ComboBox<String> advertisementType) {
-        for(int i = 0; i < categories.length; i++){
-            if(categories[i].equals(advertisementType.getValue())){
-                return i;
-            }
-        }
-        return -1;
     }
 }

@@ -1,7 +1,9 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 
+import com.vaadin.flow.component.UI;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementCategoryDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
@@ -11,6 +13,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyReposit
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.EmploymentTypeRepository;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.TranslationProvider;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import lombok.AllArgsConstructor;
 
 import org.springframework.stereotype.Component;
@@ -67,5 +70,11 @@ public class AdvertisementControl {
                 company1.getUser().getContact(), company1.getUser().getAddress(), company1, qualifications, workDescription, benefits, workHours, minSalary, maxSalary, employmentType1);
 
         this.advertisementRepository.save(advertisement);
+    }
+
+    public List<AdvertisementDTO> getAllForCurrentUser() {
+        CompanyDTO user = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+        List<Advertisement> advertisement = this.advertisementRepository.findAdvertisementsByCompany_CompanyId(user.getCompanyID());
+        return AdvertisementFactory.createAdvertisementDTO(advertisement);
     }
 }

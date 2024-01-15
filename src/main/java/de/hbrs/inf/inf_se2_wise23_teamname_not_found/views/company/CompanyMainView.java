@@ -12,12 +12,17 @@ import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.AdvertisementControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.CreateAdvertisementView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import javax.annotation.security.RolesAllowed;
+import java.util.LinkedList;
+import java.util.List;
 
 @Route(value = "companyMainView", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY})
@@ -28,7 +33,7 @@ public class CompanyMainView extends Composite<VerticalLayout> implements HasDyn
         return this.getTranslation("view.companyMain.title");
     }
 
-    public CompanyMainView() {
+    public CompanyMainView(AdvertisementControl advertisementControl) {
 
         //Title
         H2 title = new H2("Meine Anzeigen");
@@ -36,8 +41,13 @@ public class CompanyMainView extends Composite<VerticalLayout> implements HasDyn
         //Grid
         Grid<AdvertisementDTO> advertisementGrid = new Grid<>();
         advertisementGrid.setSelectionMode(Grid.SelectionMode.NONE);
+        String[] categories = {this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"),
+                this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"),
+                this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis")
 
-        advertisementGrid.addColumn(AdvertisementDTO::getAdvertisement_category_name).setHeader("Kategorie");
+        };
+
+        advertisementGrid.addColumn(event -> (event.getAdvertisement_category_name_AsString(categories))).setHeader("Kategorie");
         advertisementGrid.addColumn(AdvertisementDTO::getTitle).setHeader("Titel").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addComponentColumn(AdvertisementDTO -> {
             Button editButton = new Button("Edit");
@@ -56,8 +66,8 @@ public class CompanyMainView extends Composite<VerticalLayout> implements HasDyn
         newAdvertismentButton.addClickListener(event -> {
             UI.getCurrent().navigate(CreateAdvertisementView.class);
         });
-
-        advertisementGrid.setItems();
+        List<AdvertisementDTO> advertisementDTOS = advertisementControl.getAllForCurrentUser();
+        advertisementGrid.setItems(advertisementDTOS);
 
         //TODO: Erstellte Anzeigen vom angemeldeten Unternehmen laden und mit .setItems dem Grid hinzufügen
 
