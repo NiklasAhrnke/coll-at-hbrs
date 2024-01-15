@@ -106,6 +106,7 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
                 AdvertisementDTO advertisement = new AdvertisementDTO();
                 Long l = (Long) advertisementDTO.getAdvertisementCategory().getName();
                 advertisement.setAdvertisement_category_name(Long.parseLong(l.toString()));
+                advertisement.setEmploymentType(advertisementDTO.getEmploymentType());
                 advertisement.setMinSalary(advertisementDTO.getMinSalary());
                 advertisement.setMaxSalary(advertisementDTO.getMaxSalary());
                 advertisement.setStartOffDate(advertisementDTO.getStartOffDate());
