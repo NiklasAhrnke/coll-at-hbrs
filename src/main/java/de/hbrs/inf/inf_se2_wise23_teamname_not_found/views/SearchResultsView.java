@@ -59,66 +59,6 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         });
         searchButton.setId("searchButton"); // Added ID to the search button
 
-        //Example Dialog
-        Dialog example_dialog = new Dialog();
-        example_dialog.setHeaderTitle("Softwareentwickler - Künstliche Intelligenz (KI) (m/w/d)");
-
-        HorizontalLayout firstRow = new HorizontalLayout();
-        TextField arbeitsverhältnis = new TextField("Arbeitsverhältnis");
-        arbeitsverhältnis.setValue("Vollzeit");
-        arbeitsverhältnis.setReadOnly(true);
-        TextField min_gehalt = new TextField("Minimum Gehalt");
-        min_gehalt.setValue("12€ pro Stunde");
-        min_gehalt.setReadOnly(true);
-        TextField max_gehalt = new TextField("Maximum Gehalt");
-        max_gehalt.setValue("14€ pro Stunde");
-        max_gehalt.setReadOnly(true);
-        TextField arbeitsbeginn = new TextField("Arbeitsbeginn");
-        arbeitsbeginn.setValue("01.12.2023");
-        arbeitsbeginn.setReadOnly(true);
-        firstRow.add(arbeitsverhältnis, min_gehalt, max_gehalt, arbeitsbeginn);
-
-        TextArea qualifikationen = new TextArea("Qualifikationen");
-        qualifikationen.setValue("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.");
-        qualifikationen.setReadOnly(true);
-        qualifikationen.setWidthFull();
-        TextArea tätigkeitsbeschreibung = new TextArea("Tätigkeitsbeschreibung");
-        tätigkeitsbeschreibung.setValue("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.");
-        tätigkeitsbeschreibung.setReadOnly(true);
-        tätigkeitsbeschreibung.setWidthFull();
-        TextArea vorteile = new TextArea("Vorteile");
-        vorteile.setValue("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.");
-        vorteile.setReadOnly(true);
-        vorteile.setWidthFull();
-
-        TextField unternehmen = new TextField("Unternehmen");
-        unternehmen.setValue("Cyberdyne Systems");
-        unternehmen.setReadOnly(true);
-
-        VerticalLayout dialogLayout = new VerticalLayout();
-        dialogLayout.add(firstRow, qualifikationen, tätigkeitsbeschreibung, vorteile, unternehmen);
-        example_dialog.add(dialogLayout);
-
-        Button apply = new Button("Bewerben");
-        apply.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        apply.addClickListener(event -> {
-            //TODO: Navigate to ApplicationView
-        });
-
-        Button back = new Button("Zurück");
-        back.addClickListener(event -> {
-            example_dialog.close();
-        });
-
-        Button report = new Button("Melden");
-        report.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
-        report.getStyle().set("margin-right", "auto");
-        report.addClickListener(event -> {
-            //TODO: implement report function
-        });
-
-        example_dialog.getFooter().add(report, back, apply);
-
         //Search Results Grid
         Grid<AdvertisementDTO> advertisementGrid = new Grid<>();
         advertisementGrid.setSelectionMode(Grid.SelectionMode.NONE);
@@ -135,11 +75,6 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
         advertisementGrid.getStyle().set("margin-top", "50px");
         advertisementGrid.getStyle().set("line-height", "50px");
-
-        advertisementGrid.addItemClickListener(item -> {
-            example_dialog.open();
-            //TODO: open the respective dialog
-        });
 
         //Example Companys
         CompanyDTO company1 = new CompanyDTO();
@@ -165,6 +100,10 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
         //TODO: Anzeigen entsprechend der Suche laden und mit .setItems dem Grid hinzufügen
 
+        advertisementGrid.addItemClickListener(item -> {
+            AdvertisementDetailsComponent.createAdvertisementDetailsComponent(advertisement1);
+            //TODO: open the respective dialog
+        });
 
         //Layouts
         HorizontalLayout searchArea = new HorizontalLayout();
