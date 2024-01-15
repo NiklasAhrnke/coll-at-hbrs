@@ -14,22 +14,9 @@ import javax.annotation.security.RolesAllowed;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.router.Route;
-import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.listbox.MultiSelectListBox;
-import com.vaadin.flow.router.Route;
-import com.vaadin.flow.component.Composite;
-import com.vaadin.flow.component.dependency.Uses;
-import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
-import com.vaadin.flow.theme.lumo.LumoUtility.Gap;
 import com.vaadin.flow.component.combobox.ComboBox;
-import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.router.Route;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 @Route(value = "AnzeigeSuchen", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY,Roles.STUDENT})
