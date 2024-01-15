@@ -20,6 +20,7 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.ChatView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.AppCompanyView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyMainView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.AppStudentView;
@@ -47,7 +48,7 @@ public class MainLayout extends AppLayout {
         hbrs_logo.setWidth("75px");
         hbrs_logo.setId("hbrsLogoImage"); // Added ID to the hbrs logo
         hbrs_logo.addClickListener(event -> {
-            if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+            if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
                 UI.getCurrent().navigate(MainView.class);
             } else {
                 UI.getCurrent().navigate(CompanyMainView.class);
@@ -61,23 +62,23 @@ public class MainLayout extends AppLayout {
         avatar.setId("avatarIcon");
         Object currentUser = UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
         byte[] profilePicture;
-        if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+        if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
             StudentDTO user = (StudentDTO) currentUser;
             profilePicture = user.getPicture();
         } else {
             CompanyDTO user = (CompanyDTO) currentUser;
             profilePicture = user.getPicture();
         }
-        if(profilePicture != null) {
+        if (profilePicture != null) {
             StreamResource streamResource = new StreamResource("profilePicture", () -> new ByteArrayInputStream(profilePicture));
             avatar.setImageResource(streamResource);
         }
         avatarContainer.add(avatar);
         avatarContainer.setId("avatarContainer");
         avatarContainer.addClickListener(divClickEvent -> {
-            if(role.equals(Roles.STUDENT)) {
+            if (role.equals(Roles.STUDENT)) {
                 UI.getCurrent().navigate(AppStudentView.class);
-            } else if(role.equals(Roles.COMPANY)) {
+            } else if (role.equals(Roles.COMPANY)) {
                 UI.getCurrent().navigate(AppCompanyView.class);
             }
         });
@@ -86,7 +87,7 @@ public class MainLayout extends AppLayout {
         notifications.setSize("50px");
         notifications.setColor("#808080");
         notifications.addClickListener(event -> {
-            if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+            if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
                 UI.getCurrent().navigate(MainView.class);
             } else {
                 UI.getCurrent().navigate(CompanyMainView.class);
@@ -99,11 +100,18 @@ public class MainLayout extends AppLayout {
         home.setSize("40px");
         home.setColor("#808080");
         home.addClickListener(event -> {
-            if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+            if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
                 UI.getCurrent().navigate(MainView.class);
             } else {
                 UI.getCurrent().navigate(CompanyMainView.class);
             }
+        });
+
+        Icon chat = VaadinIcon.CHAT.create();
+        chat.setSize("40px");
+        chat.setColor("#808080");
+        chat.addClickListener(event -> {
+            UI.getCurrent().navigate(ChatView.class);
         });
 
         Icon logout = new Icon("lumo", "arrow-right");
@@ -114,7 +122,7 @@ public class MainLayout extends AppLayout {
         logout.addClassName("pointerClass");
 
         HorizontalLayout header_buttons = new HorizontalLayout();
-        header_buttons.add(avatarContainer, home, notifications, logout);
+        header_buttons.add(avatarContainer, home, chat, notifications, logout);
         header_buttons.setAlignItems(FlexComponent.Alignment.CENTER);
         header_buttons.setId("headerButtonsLayout"); // Added ID to the header buttons layout
 

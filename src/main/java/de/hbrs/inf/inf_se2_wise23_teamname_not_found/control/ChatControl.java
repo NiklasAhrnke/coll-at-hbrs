@@ -20,6 +20,15 @@ public class ChatControl {
     @Autowired
     ChatMessageRepository chatMessageRepository;
 
+    public User getUserByUsername(String name) {
+        return userRepository.findUserByUsername(name);
+    }
+
+    public Set<User> getChatableUsers() {
+        Set<User> users = new HashSet<User>(userRepository.findAll());
+        return users;
+    }
+
 
     public User getPeerUser2(UUID uuid) {
         User user = userRepository.findUserByUserId(uuid);
