@@ -1,8 +1,10 @@
 package de.hbrs.inf_se2_wise23_teamname_not_found.junitTests;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ApplicationFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CurriculumVitaeRepository;
@@ -15,9 +17,9 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.Spy;
 
-import java.util.EnumSet;
-import java.util.Set;
-import java.util.UUID;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.times;
@@ -107,6 +109,20 @@ public class ApplicationControlTest {
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(true);
         assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", new byte[0]));
         verify(applicationRepository, times(1)).save(Mockito.any());
+    }
+
+    @DisplayName("Test GetApplicationsOfCompany method returns correct list of ApplicationDTOs")
+    @Test
+    public void testGetApplicationsOfCompany(){
+        List<ApplicationDTO> applicationDTOS = new ArrayList<>();
+        List<Application> applications = new ArrayList<>();
+        Application application = new Application(new UUID(12,12),"", new CurriculumVitae(), "", new Advertisement(), new Student(new UUID(12,12), "", "",  "", LocalDate.now(), 1, new User(new UUID(12, 12), "", "", "", null, false, new Contact(), new Address()), new CurriculumVitae()), Instant.now());
+        application.setAdvertisement(new Advertisement(new UUID(12,12), "title", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(), "qualifications", "workDescription", "benefits", "workHours", 0.0, 0.0, new EmploymentType()));
+        ApplicationDTO applicationDTODTO =  ApplicationFactory.createApplicationDTO(application);
+        applicationDTOS.add(applicationDTODTO);
+        applications.add(application);
+        Mockito.when(applicationRepository.findApplicationsByAdvertisement_Company_CompanyId(Mockito.any())).thenReturn(applications);
+        assertEquals(applicationDTOS, applicationControl.getApplicationsOfCompany(UUID.randomUUID()));
     }
 
 
