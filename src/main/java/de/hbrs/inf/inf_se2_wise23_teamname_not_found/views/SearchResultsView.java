@@ -108,7 +108,7 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
                 AdvertisementDTO advertisement = new AdvertisementDTO();
                 Long l = (Long) advertisementDTO.getAdvertisementCategory().getName();
-                advertisement.setAdvertisement_category_name(l.toString());
+                advertisement.setAdvertisement_category_name(Long.parseLong(l.toString()));
                 advertisement.setTitle(advertisementDTO.getTitle());
                 advertisement.setCompany(company);
                 advertisement.setCreationDate(advertisementDTO.getCreationDate().minusSeconds(3600));
@@ -117,6 +117,8 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
             }
 
         advertisementGrid.setItems(searchResultsGrid);
+
+
 
         //TODO: Anzeigen entsprechend der Suche laden und mit .setItems dem Grid hinzufügen
 

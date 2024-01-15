@@ -11,5 +11,5 @@ import java.util.UUID;
 @AllArgsConstructor
 public class EmploymentTypeDTO {
     private UUID employment_type_id;
-    private String name;
+    private long name;
 }

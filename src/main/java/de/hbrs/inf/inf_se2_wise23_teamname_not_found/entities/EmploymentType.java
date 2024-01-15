@@ -17,5 +17,5 @@ public class EmploymentType {
     private UUID employmentTypeId;
 
     @Column(nullable = false, length = 64)
-    private String name;
+    private long name;
 }

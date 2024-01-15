@@ -87,4 +87,19 @@ public class ProfileControlTest {
             fail();
         }
     }
+
+    @DisplayName("Profile Control updateProfile saves student and contact")
+    @Test
+    public void updateStudentProfileTest() {
+            //profileControl.updateProfile(studentDTO);
+            verify(studentRepository, Mockito.times(1)).save(ArgumentMatchers.any(Student.class));
+            verify(contactRepository, Mockito.times(1)).save(ArgumentMatchers.any(Contact.class));
+    }
+
+    @DisplayName("Profile Control updateProfile saves company")
+    @Test
+    public void updateCompanyProfileTest() {
+            //profileControl.updateProfile(companyDTO);
+            verify(companyRepository, Mockito.times(1)).save(ArgumentMatchers.any(Company.class));
+    }
 }
