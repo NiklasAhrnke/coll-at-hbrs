@@ -25,6 +25,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyMainView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import javax.annotation.security.RolesAllowed;
@@ -57,8 +58,12 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         TextField max_salary = new TextField(this.getTranslation("view.CreateAdvertisementView.max_salary.label"));
         max_salary.setRequired(true);
         max_salary.setId("maxSalaryTextField");
+        String[] categories = {this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"),
+                               this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"),
+                this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis")
 
-        advertisementType.setItems(this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"), this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"), this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis"));
+        };
+        advertisementType.setItems(categories);
         advertisementType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item))));
 
         TextField jobTitle = new TextField(this.getTranslation("view.CreateAdvertisementView.job-title.label"));
@@ -69,8 +74,10 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         employmentType.setLabel(this.getTranslation("view.CreateAdvertisementView.employmentType.label"));
         employmentType.setRequired(true);
         employmentType.setId("employmentTypeComboBox");
-
-        employmentType.setItems(this.getTranslation("view.CreateAdvertisementView.employmentType.full-time"), this.getTranslation("view.CreateAdvertisementView.employmentType.part-time"), this.getTranslation("view.CreateAdvertisementView.employmentType.mini-job"));
+        String[] employment_types = {this.getTranslation("view.CreateAdvertisementView.employmentType.full-time"),
+                this.getTranslation("view.CreateAdvertisementView.employmentType.part-time"),
+                this.getTranslation("view.CreateAdvertisementView.employmentType.mini-job")};
+        employmentType.setItems((employment_types));
         employmentType.setRenderer(new ComponentRenderer<>(item -> new HorizontalLayout(new Text(item))));
 
         TextField work_hours = new TextField(this.getTranslation("view.CreateAdvertisementView.work-hours.label"));
@@ -106,8 +113,9 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         createAdvertisementButton.addClickListener(e -> {
             CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-            advertisementControl.createAdvertisement(currentUser, null, 1, jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
-                    work_description.getValue(), null, work_hours.getValue(), 0.0D, 0.0D, null);
+            advertisementControl.createAdvertisement(currentUser, null, getIndex(categories,advertisementType), jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
+                    work_description.getValue(), benefits.getValue(), work_hours.getValue(), Double.parseDouble(min_salary.getValue()), Double.parseDouble(max_salary.getValue()), getIndex(employment_types,employmentType));
+            UI.getCurrent().navigate(CompanyMainView.class);
         });
 
         FormLayout formlayout = new FormLayout();
@@ -133,5 +141,14 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         layout.setSizeFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+    }
+
+    private long getIndex(String[] categories, ComboBox<String> advertisementType) {
+        for(int i = 0; i < categories.length; i++){
+            if(categories[i].equals(advertisementType.getValue())){
+                return i;
+            }
+        }
+        return -1;
     }
 }

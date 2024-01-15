@@ -24,6 +24,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout
 
 import javax.annotation.security.RolesAllowed;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Route(value = "searchResults", layout = MainLayout.class)
 @RolesAllowed({Roles.STUDENT})
@@ -150,12 +151,12 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
         //Example Advertisements
         AdvertisementDTO advertisement1 = new AdvertisementDTO();
-        advertisement1.setAdvertisement_category_name("Praktikum");
+        advertisement1.setAdvertisement_category_name(1);
         advertisement1.setTitle("Softwareentwickler - Künstliche Intelligenz (KI) (m/w/d)");
         advertisement1.setCompany(company1);
         advertisement1.setCreationDate(Instant.now().minusSeconds(3600));
         AdvertisementDTO advertisement2 = new AdvertisementDTO();
-        advertisement2.setAdvertisement_category_name("Berufseinsteiger");
+        advertisement2.setAdvertisement_category_name(2);
         advertisement2.setTitle("Sachbearbeiterinnen und Sachbearbeiter (m/w/d)");
         advertisement2.setCompany(company2);
         advertisement2.setCreationDate(Instant.now().minusSeconds(7200));

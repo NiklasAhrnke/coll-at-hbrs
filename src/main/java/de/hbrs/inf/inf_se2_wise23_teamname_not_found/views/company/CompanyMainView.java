@@ -1,6 +1,7 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company;
 
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
@@ -13,6 +14,7 @@ import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.CreateAdvertisementView;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import javax.annotation.security.RolesAllowed;
@@ -52,18 +54,10 @@ public class CompanyMainView extends Composite<VerticalLayout> implements HasDyn
         Button newAdvertismentButton = new Button("Neue Anzeige");
         newAdvertismentButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         newAdvertismentButton.addClickListener(event -> {
-            //TODO: open CreateAdvertisementView
+            UI.getCurrent().navigate(CreateAdvertisementView.class);
         });
 
-        //Example Advertisements
-        AdvertisementDTO advertisement1 = new AdvertisementDTO();
-        advertisement1.setAdvertisement_category_name("Praktikum");
-        advertisement1.setTitle("Softwareentwickler - Künstliche Intelligenz (KI) (m/w/d)");
-        AdvertisementDTO advertisement2 = new AdvertisementDTO();
-        advertisement2.setAdvertisement_category_name("Berufseinsteiger");
-        advertisement2.setTitle("Sachbearbeiterinnen und Sachbearbeiter (m/w/d)");
-
-        advertisementGrid.setItems(advertisement1, advertisement2);
+        advertisementGrid.setItems();
 
         //TODO: Erstellte Anzeigen vom angemeldeten Unternehmen laden und mit .setItems dem Grid hinzufügen
 

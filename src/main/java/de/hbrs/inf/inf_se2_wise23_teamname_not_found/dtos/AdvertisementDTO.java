@@ -32,6 +32,9 @@ public class AdvertisementDTO {
 
     //AdvertisementCategory Attributes
     private AdvertisementCategoryDTO advertisementCategory;
-    private String advertisement_category_name;
+    private long advertisement_category_name;
     private UUID advertisement_category_id;
+    public String getAdvertisement_catergory_asString(String[] categories){
+        return categories[(int) advertisement_category_name];
+    }
 }
