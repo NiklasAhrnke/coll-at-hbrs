@@ -2,9 +2,9 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Div;
@@ -12,24 +12,30 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
-
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.EmptySearchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.AdvertisementDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
 @Route(value = "searchResults", layout = MainLayout.class)
 @RolesAllowed({Roles.STUDENT})
 public class SearchResultsView extends Composite<VerticalLayout> implements HasDynamicTitle {
+
+    ArrayList<AdvertisementDTO> searchResults;
+    @Autowired
+    SearchControl searchControl;
 
     @Override
     public String getPageTitle() {
@@ -37,6 +43,8 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
     }
 
     public SearchResultsView() {
+
+        searchResults = (ArrayList<AdvertisementDTO>) UI.getCurrent().getSession().getAttribute("searchResults");
 
         //SearchField
         TextField searchInput = new TextField();
@@ -56,6 +64,14 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         searchButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         searchButton.setWidth("10%");
         searchButton.addClickListener(event -> {
+            List<AdvertisementDTO> advertisementDTOList = null;
+            try {
+                advertisementDTOList = searchControl.searchResults(searchInput.getValue(), locationInput.getValue());
+            } catch (EmptySearchException e) {
+                throw new RuntimeException(e);
+            }
+            UI.getCurrent().getSession().setAttribute("searchResults", advertisementDTOList);
+            UI.getCurrent().getPage().reload();
             //TODO
         });
         searchButton.setId("searchButton"); // Added ID to the search button
@@ -77,32 +93,37 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisementGrid.getStyle().set("margin-top", "50px");
         advertisementGrid.getStyle().set("line-height", "50px");
 
-        //Example Companys
-        CompanyDTO company1 = new CompanyDTO();
-        company1.setName("Cyberdyne Systems");
-        company1.setTown("Fremont");
-        CompanyDTO company2 = new CompanyDTO();
-        company2.setName("Dunder Mifflin Paper Company, Inc.");
-        company2.setTown("Scranton");
+        advertisementGrid.addItemClickListener(item -> {
+            //example_dialog.open();
+            //TODO: open the respective dialog
+        });
+        AdvertisementDTO[] searchResultsGrid = new AdvertisementDTO [searchResults.size()];
+        int i = 0;
 
-        //Example Advertisements
-        AdvertisementDTO advertisement1 = new AdvertisementDTO();
-        advertisement1.setAdvertisement_category_name("Praktikum");
-        advertisement1.setTitle("Softwareentwickler - Künstliche Intelligenz (KI) (m/w/d)");
-        advertisement1.setCompany(company1);
-        advertisement1.setCreationDate(Instant.now().minusSeconds(3600));
-        AdvertisementDTO advertisement2 = new AdvertisementDTO();
-        advertisement2.setAdvertisement_category_name("Berufseinsteiger");
-        advertisement2.setTitle("Sachbearbeiterinnen und Sachbearbeiter (m/w/d)");
-        advertisement2.setCompany(company2);
-        advertisement2.setCreationDate(Instant.now().minusSeconds(7200));
+            for (AdvertisementDTO advertisementDTO : searchResults) {
+                System.out.println(advertisementDTO.getTitle());
+                CompanyDTO company = new CompanyDTO();
+                company.setName(advertisementDTO.getCompany().getName());
+                company.setTown(advertisementDTO.getAddress().getTown());
 
-        advertisementGrid.setItems(advertisement1, advertisement2);
+                AdvertisementDTO advertisement = new AdvertisementDTO();
+                Long l = (Long) advertisementDTO.getAdvertisementCategory().getName();
+                advertisement.setAdvertisement_category_name(l.toString());
+                advertisement.setTitle(advertisementDTO.getTitle());
+                advertisement.setCompany(company);
+                advertisement.setCreationDate(advertisementDTO.getCreationDate().minusSeconds(3600));
+
+                searchResultsGrid[i++] = advertisement;
+            }
+
+        advertisementGrid.setItems(searchResultsGrid);
+
+
 
         //TODO: Anzeigen entsprechend der Suche laden und mit .setItems dem Grid hinzufügen
 
         advertisementGrid.addItemClickListener(item -> {
-            AdvertisementDetailsComponent.createAdvertisementDetailsComponent(advertisement1);
+           // AdvertisementDetailsComponent.createAdvertisementDetailsComponent(advertisement1);
             //TODO: open the respective dialog
         });
 

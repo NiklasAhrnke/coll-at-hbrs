@@ -102,8 +102,6 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
         createAdvertisementButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         createAdvertisementButton.setId("createAdvertisementButton");
 
-        //User currentUser = (User) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-
         createAdvertisementButton.addClickListener(e -> {
             CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
             advertisementControl.createAdvertisement(currentUser, null, 1, jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
