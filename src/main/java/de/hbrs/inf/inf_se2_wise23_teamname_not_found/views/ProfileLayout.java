@@ -5,6 +5,7 @@ import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.ParentLayout;
 import com.vaadin.flow.component.button.Button;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 @ParentLayout(MainLayout.class)
 public class ProfileLayout extends AppLayout {

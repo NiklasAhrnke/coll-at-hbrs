@@ -1,18 +1,21 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
+import com.vaadin.flow.component.avatar.AvatarVariant;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
-import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.GridVariant;
+import com.vaadin.flow.component.grid.dataview.GridListDataView;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.icon.Icon;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
+import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -23,19 +26,30 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
+import com.vaadin.flow.data.provider.DataView;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Route(value = "company", layout = MainLayout.class)
@@ -43,14 +57,22 @@ import java.util.Objects;
 public class AppCompanyView extends Composite<VerticalLayout> {
 
     private final ProfileControl profileControl;
+    private final ApplicationControl applicationControl;
     private final AuthenticationService authenticationService;
     private byte[] picture;
 
-    public AppCompanyView(ProfileControl profileControl, AuthenticationService authenticationService) {
+    public AppCompanyView(ProfileControl profileControl, AuthenticationService authenticationService, ApplicationControl applicationControl) {
         this.profileControl = profileControl;
         this.authenticationService = authenticationService;
+        this.applicationControl = applicationControl;
 
         CompanyDTO company = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+        List<ApplicationDTO> applicationDTOList = new ArrayList<>();
+        try {
+            applicationDTOList = this.applicationControl.getApplicationsOfCompany(company.getCompanyID());
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
 
         // Tab: Profil
         VerticalLayout profileLayout = new VerticalLayout();
@@ -325,14 +347,56 @@ public class AppCompanyView extends Composite<VerticalLayout> {
 
         /* - - - - - - - - - - - - - - - */
 
-        // Tab:
+        // Tab: Bewerbungen
+        VerticalLayout applicationLayout = new VerticalLayout();
+        Grid<ApplicationDTO> applicationGrid = new Grid<>();
+        applicationGrid.setSelectionMode(Grid.SelectionMode.NONE);
+        applicationGrid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
+        applicationGrid.addColumn(applicationDTO -> applicationDTO.getAdvertisement().getTitle()).setHeader("Anzeigentitel").setSortable(true).setTextAlign(ColumnTextAlign.START);
+        applicationGrid.addColumn(applicationDTO -> applicationDTO.getStudent().getLastName() + ", " + applicationDTO.getStudent().getFirstName()).setHeader("Bewerber").setSortable(true);
+        applicationGrid.addColumn(applicationDTO -> applicationDTO.getStudent().getEmail()).setHeader("Email-Adresse").setSortable(true);
+        applicationGrid.addColumn(applicationDTO -> {
+            String creationDate = applicationDTO.getCreationDate().toString();
+            return creationDate.substring(8,10) + "." + creationDate.substring(5,7) + "." + creationDate.substring(0,4);
+        }).setHeader("Eingangsdatum").setSortable(true);
+        applicationGrid.addComponentColumn(applicationDTO -> {
+            Button editButton = new Button("Einsehen");
+            editButton.addClickListener(event -> {
+                //TODO: open EditAdvertismentView
+            });
+            return editButton;
+        }).setTextAlign(ColumnTextAlign.CENTER);
+        GridListDataView<ApplicationDTO> applicationDataView = applicationGrid.setItems(applicationDTOList);
+
+
+
+        TextField applicationSearch = new TextField();
+        applicationSearch.setWidth("50%");
+        applicationSearch.setPlaceholder("Suche");
+        applicationSearch.setPrefixComponent(new Icon(VaadinIcon.SEARCH));
+        applicationSearch.setValueChangeMode(ValueChangeMode.LAZY);
+        applicationSearch.addValueChangeListener(e -> applicationDataView.refreshAll());
+        applicationDataView.addFilter(applicationDTO -> {
+            String searchTerm = applicationSearch.getValue();
+            if(searchTerm.isEmpty()) {
+                return true;
+            }
+            String date = applicationDTO.getCreationDate().toString();
+
+            boolean matchesTitle = applicationDTO.getAdvertisement().getTitle().contains(searchTerm);
+            boolean matchesApplicant = (applicationDTO.getStudent().getLastName() + ", " + applicationDTO.getStudent().getFirstName()).contains(searchTerm);
+            boolean matchesMail = applicationDTO.getStudent().getEmail().contains(searchTerm);
+            boolean matchesDate = (date.substring(8,10) + "." + date.substring(5,7) + "." + date.substring(0,4)).contains(searchTerm);
+            return matchesTitle || matchesApplicant || matchesMail || matchesDate;
+        });
+
+        applicationLayout.add(applicationSearch, applicationGrid);
 
         /* - - - - - - - - - - - - - - - */
 
         TabSheet tabSheet = new TabSheet();
         tabSheet.add("Profil", profileLayout);
-        tabSheet.add("Test", new TextField("TEST2"));
-        tabSheet.add("Test", new TextField("TEST3"));
+        tabSheet.add("Eingegangene Bewerbungen", applicationLayout);
         tabSheet.setSizeFull();
         tabSheet.addThemeVariants(TabSheetVariant.LUMO_TABS_CENTERED);
 
