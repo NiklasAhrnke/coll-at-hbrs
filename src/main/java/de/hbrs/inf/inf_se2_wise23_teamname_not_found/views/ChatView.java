@@ -3,6 +3,7 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
+import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.AnchorTarget;
 import com.vaadin.flow.component.html.H6;
@@ -13,10 +14,7 @@ import com.vaadin.flow.component.messages.MessageListItem;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.router.BeforeEnterEvent;
-import com.vaadin.flow.router.BeforeEnterObserver;
-import com.vaadin.flow.router.HasDynamicTitle;
-import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ChatControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
@@ -26,19 +24,16 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
-
 import javax.annotation.security.RolesAllowed;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Route(value = "chat/:peerUUID?", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY, Roles.STUDENT})
 public class ChatView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
-
-    MessageList list = new MessageList();
-    MessageInput input = new MessageInput();
 
     User myself;
     User peer;
@@ -73,12 +68,34 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
     }
 
     public void createView() {
+        MessageList list = new MessageList();
+        MessageInput input = new MessageInput();
+
+
         HorizontalLayout PersonItem1 = new HorizontalLayout();
+
+        ComboBox<String> comboBox = new ComboBox<>("User:");
+
+        List<String> usernames = chatControl.getChatableUsers().stream().map(User::getUsername).collect(Collectors.toList());
+        comboBox.setItems(usernames);
+        comboBox.setPlaceholder("Select chat peer!");
         if (peer != null) {
             var peerUsername = peer.getUsername();
-            PersonItem1.add(new Avatar(peerUsername), new H6(peerUsername));
-            PersonItem1.setAlignItems(FlexComponent.Alignment.CENTER);
+            comboBox.setValue(peerUsername);
         }
+        PersonItem1.add(comboBox);
+
+        comboBox.addValueChangeListener(submitEvent -> {
+            var nameSelected = submitEvent.getValue();
+            User userSelected = chatControl.getUserByUsername(nameSelected);
+
+            var redirectUrl = "chat/" + String.valueOf(userSelected.getUserId());
+            UI.getCurrent().getPage().executeJs("document.location = '/ " + redirectUrl + "';");
+            // UI.getCurrent().navigate(ChatView.class, new RouteParameters("peerUUID", String.valueOf(userSelected.getUserId())));
+        });
+
+        PersonItem1.setAlignItems(FlexComponent.Alignment.CENTER);
+
         VerticalLayout PersonItemList = new VerticalLayout();
         PersonItemList.add(PersonItem1, new Hr());
 
