@@ -27,7 +27,7 @@ public class AdvertisementDetailsComponent {
         //First Row
         HorizontalLayout firstRow = new HorizontalLayout();
         TextField employmentType = new TextField("Arbeitsverhältnis");
-        employmentType.setValue(advertisement.getEmployment_type_name());
+        employmentType.setValue(new String (String.valueOf(advertisement.getAdvertisement_category_name())));
         employmentType.setReadOnly(true);
         TextField minSalary = new TextField("Minimum Gehalt");
         minSalary.setValue(advertisement.getMinSalary().toString() + "€ pro Stunde");
