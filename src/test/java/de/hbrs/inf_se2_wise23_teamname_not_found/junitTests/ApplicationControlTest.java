@@ -51,7 +51,7 @@ public class ApplicationControlTest {
     public void testApplyIDErrors() {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
         errors.add(ApplicationError.INVALID_ADVERTISEMENT_ID);
-        assertEquals(errors ,applicationControl.apply(new StudentDTO(), null, null, null, null));
+        assertEquals(errors ,applicationControl.apply(new StudentDTO(), null, null, null));
     }
 
     @DisplayName("Test apply method with invalid UUID returns Advertisement_Does_Not_Exist, Already_Applied, Subject_IS_EMPTY and DESCRIPTION_IS_EMPTY errors correctly")
@@ -63,7 +63,7 @@ public class ApplicationControlTest {
         errors.add(ApplicationError.Already_Applied);
         errors.add(ApplicationError.Subject_IS_EMPTY);
         errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
-        assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), null, null, null));
+        assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), null, null));
     }
 
     @DisplayName("Test apply method with no CV returns No_cV_found error")
@@ -74,7 +74,7 @@ public class ApplicationControlTest {
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
         errors.add(ApplicationError.No_cV_found);
-        assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", null));
+        assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", null));
 
     }
 
@@ -85,7 +85,7 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(false);
-        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", new byte[0]));
+        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(curriculumVitaeRepository, times(1)).save(Mockito.any());
     }
 
@@ -96,7 +96,7 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(true);
-        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", new byte[0]));
+        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(curriculumVitaeRepository, times(1)).findCurriculumVitaeByHash(Mockito.any());
     }
 
@@ -107,7 +107,7 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(true);
-        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", new byte[0]));
+        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(applicationRepository, times(1)).save(Mockito.any());
     }
 

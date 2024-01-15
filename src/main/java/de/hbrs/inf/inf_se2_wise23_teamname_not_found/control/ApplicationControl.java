@@ -36,7 +36,7 @@ public class ApplicationControl {
     private final CurriculumVitaeRepository curriculumVitaeRepository;
     private final StudentRepository studentRepository;
 
-    public Set<ApplicationError> apply(@NonNull StudentDTO studentDTO, String advertisementUUID, String subject, String applicationLetter, byte[] cV) {
+    public Set<ApplicationError> apply(@NonNull StudentDTO studentDTO, String advertisementUUID, String applicationLetter, byte[] cV) {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
 
         Student student = this.studentRepository.findStudentByUser_UserId(studentDTO.getUserId());
@@ -58,9 +58,9 @@ public class ApplicationControl {
 
         Advertisement advertisement = this.advertisementRepository.findAdvertisementByAdvertisementId(UUID.fromString(advertisementUUID));
 
-        if(subject == null || subject.isEmpty()) {
+        /*if(subject == null || subject.isEmpty()) {
             errors.add(ApplicationError.Subject_IS_EMPTY);
-        }
+        }*/
 
         if(applicationLetter == null || applicationLetter.isEmpty()) {
             errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
@@ -75,10 +75,7 @@ public class ApplicationControl {
         //Check if cV was submitted, if not check if Global cV exists. If both Fail -> Error
         if(cV == null) {
             //Check if Global was uploaded
-            if(student.getCurriculumVitae() == null) {
-                errors.add(ApplicationError.No_cV_found);
-
-            } else {
+            if(student.getCurriculumVitae() != null) {
                 curriculumVitae = student.getCurriculumVitae();
             }
 
@@ -109,7 +106,7 @@ public class ApplicationControl {
             return errors;
         }
 
-        Application application = new Application(null, subject, curriculumVitae, applicationLetter, advertisement, student, Instant.now());
+        Application application = new Application(null, advertisement.getTitle(), curriculumVitae, applicationLetter, advertisement, student, Instant.now());
 
         this.applicationRepository.save(application);
 
