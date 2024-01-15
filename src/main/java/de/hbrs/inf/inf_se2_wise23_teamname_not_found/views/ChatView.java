@@ -90,7 +90,7 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
             User userSelected = chatControl.getUserByUsername(nameSelected);
 
             var redirectUrl = "chat/" + String.valueOf(userSelected.getUserId());
-            UI.getCurrent().getPage().executeJs("document.location = '/ " + redirectUrl + "';");
+            UI.getCurrent().getPage().executeJs("document.location = '/" + redirectUrl + "';");
             // UI.getCurrent().navigate(ChatView.class, new RouteParameters("peerUUID", String.valueOf(userSelected.getUserId())));
         });
 

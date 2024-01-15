@@ -15,6 +15,8 @@ import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ChatControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
@@ -25,6 +27,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 
@@ -40,6 +43,9 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
     private final AdvertisementRepository advertisementRepository;
 
     private final ApplicationControl applicationControl;
+
+    @Autowired
+    private final ChatControl chatControl;
 
     @Override
     public String getPageTitle() {
@@ -112,6 +118,8 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
             Set<ApplicationError> errors = this.applicationControl.apply((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER), advertisementID, applicationLetter.getValue(), null);
 
             if(errors.isEmpty()) {
+                var msg = String.format("Vielen Dank %s %s für ihre Bewerbung auf die Anzeige %s. Wir werden uns bei Ihnen melden.",  student.getFirstName(), student.getLastName(), advertisement.getTitle());
+                chatControl.sendMessage(msg, advertisement.getCompany().getUser(), chatControl.getPeerUser2(student.getUserId()));
                 UI.getCurrent().navigate(MainView.class);
                 return;
             }
