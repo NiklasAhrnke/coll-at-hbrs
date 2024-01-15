@@ -8,5 +8,5 @@ import java.util.UUID;
 
 @Component
 public interface EmploymentTypeRepository extends JpaRepository<EmploymentType, UUID> {
-    EmploymentType findEmploymentTypeByName(String name);
+    EmploymentType findEmploymentTypeByName(long name);
 }

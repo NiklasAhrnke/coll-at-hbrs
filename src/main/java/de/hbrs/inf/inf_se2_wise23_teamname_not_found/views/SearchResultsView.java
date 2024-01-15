@@ -87,7 +87,7 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
         //Example Advertisements
         AdvertisementDTO advertisement1 = new AdvertisementDTO();
-        advertisement1.setAdvertisement_category_name("Praktikum");
+        advertisement1.setAdvertisement_category_name(1);
         advertisement1.setTitle("Softwareentwickler - Künstliche Intelligenz (KI) (m/w/d)");
         advertisement1.setCompany(company1);
         advertisement1.setCreationDate(Instant.now().minusSeconds(3600));
@@ -99,7 +99,7 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisement1.setWorkDescription("Lorem Ipsum");
         advertisement1.setBenefits("Lorem Ipsum");
         AdvertisementDTO advertisement2 = new AdvertisementDTO();
-        advertisement2.setAdvertisement_category_name("Berufseinsteiger");
+        advertisement2.setAdvertisement_category_name(2);
         advertisement2.setTitle("Sachbearbeiterinnen und Sachbearbeiter (m/w/d)");
         advertisement2.setCompany(company2);
         advertisement2.setCreationDate(Instant.now().minusSeconds(7200));

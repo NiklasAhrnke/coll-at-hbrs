@@ -1,8 +1,12 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories;
 
+import com.vaadin.flow.component.combobox.ComboBox;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
 import lombok.NoArgsConstructor;
+
+import java.util.LinkedList;
+import java.util.List;
 
 @NoArgsConstructor
 public class AdvertisementFactory {
@@ -48,5 +52,28 @@ public class AdvertisementFactory {
         advertisementDTO.setWorkHours(advertisement.getWorkHours());
 
         return advertisementDTO;
+    }
+    public static List<AdvertisementDTO> createAdvertisementDTO(List<Advertisement> advertisementList){
+        List<AdvertisementDTO> advertisementDTOList = new LinkedList<>();
+        for(Advertisement advertisement : advertisementList){
+            advertisementDTOList.add(createAdvertisementDTO(advertisement));
+        }
+        return  advertisementDTOList;
+    }
+    public static List<Advertisement> createAdvertisement(List<AdvertisementDTO> advertisementDTOList){
+        List<Advertisement> advertisementList = new LinkedList<>();
+        for(AdvertisementDTO advertisementDTO : advertisementDTOList){
+            advertisementList.add(createAdvertisement(advertisementDTO));
+        }
+        return  advertisementList;
+    }
+
+    public static <S> int getIndex(S[] categories, ComboBox<S> advertisementType) {
+        for(int i = 0; i < categories.length; i++){
+            if(categories[i].equals(advertisementType.getValue())){
+                return i;
+            }
+        }
+        return -1;
     }
 }
