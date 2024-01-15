@@ -23,16 +23,21 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.textfield.TextField;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
+import org.springframework.data.jpa.convert.threeten.Jsr310JpaConverters;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Objects;
+import java.util.UUID;
 
 
 @Route(value = "alleEinstellungen", layout = MainLayout.class)
@@ -328,9 +333,34 @@ public class AppStudentView extends Composite<VerticalLayout> {
 
         /* - - - - - - - - - - - - - - - */
 
+        //Test Student
+        LocalDate date = LocalDate.of(1997, 4, 27);
+        StudentDTO korus = new StudentDTO();
+        korus.setFirstName("Valentin");
+        korus.setLastName("Korushny");
+        korus.setDegreeProgram("Geographie");
+        korus.setDateOfBirth(date);
+        korus.setPostalCode("24547");
+        korus.setTown("Leipzig");
+        korus.setStreet("Eisenbahnstraße");
+        korus.setHouseNumber("1");
+        korus.setEmail("Korus@hotmail.com");
+        korus.setPhone_number("015156465456");
+        //Test Application
+        ApplicationDTO application1 = new ApplicationDTO();
+        application1.setTitle("Bewerbung zum Chefkoch beim Restaurant Ritter");
+        application1.setApplicationLetter("Hallo, Ich will mich etzala bewerben bei ihnen!");
+        application1.setStudent(korus);
+
+
+        Button test = new Button("TEST");
+        test.addClickListener(event -> {
+            ApplicationDetailsComponent.createApplicationDetailsComponent(application1);
+        });
+
         TabSheet tabSheet = new TabSheet();
         tabSheet.add("Profil", profileLayout);
-        tabSheet.add("Bewerbungen", new TextField("TEST3"));
+        tabSheet.add("Bewerbungen", test);
         tabSheet.setSizeFull();
         tabSheet.addThemeVariants(TabSheetVariant.LUMO_TABS_CENTERED);
 
