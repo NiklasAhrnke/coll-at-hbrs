@@ -24,6 +24,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout
 
 import javax.annotation.security.RolesAllowed;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Route(value = "searchResults", layout = MainLayout.class)
 @RolesAllowed({Roles.STUDENT})
