@@ -20,6 +20,7 @@ import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.AdvertisementDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import javax.annotation.security.RolesAllowed;

@@ -28,6 +28,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.ApplicationDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
 import org.springframework.data.jpa.convert.threeten.Jsr310JpaConverters;
