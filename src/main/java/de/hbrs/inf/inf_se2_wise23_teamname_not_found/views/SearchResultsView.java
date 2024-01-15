@@ -118,6 +118,24 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
         advertisementGrid.setItems(searchResultsGrid);
 
+        //Example Advertisements
+        AdvertisementDTO advertisement1 = new AdvertisementDTO();
+        advertisement1.setAdvertisement_category_name("Praktikum");
+        advertisement1.setTitle("Softwareentwickler - Künstliche Intelligenz (KI) (m/w/d)");
+        advertisement1.setCompany(company1);
+        advertisement1.setCreationDate(Instant.now().minusSeconds(3600));
+        advertisement1.setEmployment_type_name("Vollzeit");
+        advertisement1.setMinSalary(12.0);
+        advertisement1.setMaxSalary(14.0);
+        advertisement1.setStartOffDate(Instant.now());
+        advertisement1.setQualifications("Lorem Ipsmum");
+        advertisement1.setWorkDescription("Lorem Ipsum");
+        advertisement1.setBenefits("Lorem Ipsum");
+        AdvertisementDTO advertisement2 = new AdvertisementDTO();
+        advertisement2.setAdvertisement_category_name("Berufseinsteiger");
+        advertisement2.setTitle("Sachbearbeiterinnen und Sachbearbeiter (m/w/d)");
+        advertisement2.setCompany(company2);
+        advertisement2.setCreationDate(Instant.now().minusSeconds(7200));
 
 
         //TODO: Anzeigen entsprechend der Suche laden und mit .setItems dem Grid hinzufügen

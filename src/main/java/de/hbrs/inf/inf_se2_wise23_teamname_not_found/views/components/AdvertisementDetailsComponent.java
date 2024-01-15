@@ -9,52 +9,58 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+
 public class AdvertisementDetailsComponent {
+
+    private static final String PATTERN_FORMAT = "dd.MM.yyyy";
+    private static DateTimeFormatter formatter = DateTimeFormatter.ofPattern(PATTERN_FORMAT).withZone(ZoneId.systemDefault());
 
     public static void createAdvertisementDetailsComponent(AdvertisementDTO advertisement) {
 
         //Header
         Dialog advertisementDetails = new Dialog();
-        advertisementDetails.setHeaderTitle("Softwareentwickler - Künstliche Intelligenz (KI) (m/w/d)");
+        advertisementDetails.setHeaderTitle(advertisement.getTitle());
 
         //Dialog Content
         //First Row
         HorizontalLayout firstRow = new HorizontalLayout();
-        TextField arbeitsverhältnis = new TextField("Arbeitsverhältnis");
-        arbeitsverhältnis.setValue("Vollzeit");
-        arbeitsverhältnis.setReadOnly(true);
-        TextField min_gehalt = new TextField("Minimum Gehalt");
-        min_gehalt.setValue("12€ pro Stunde");
-        min_gehalt.setReadOnly(true);
-        TextField max_gehalt = new TextField("Maximum Gehalt");
-        max_gehalt.setValue("14€ pro Stunde");
-        max_gehalt.setReadOnly(true);
-        TextField arbeitsbeginn = new TextField("Arbeitsbeginn");
-        arbeitsbeginn.setValue("01.12.2023");
-        arbeitsbeginn.setReadOnly(true);
-        firstRow.add(arbeitsverhältnis, min_gehalt, max_gehalt, arbeitsbeginn);
+        TextField employmentType = new TextField("Arbeitsverhältnis");
+        employmentType.setValue(advertisement.getEmployment_type_name());
+        employmentType.setReadOnly(true);
+        TextField minSalary = new TextField("Minimum Gehalt");
+        minSalary.setValue(advertisement.getMinSalary().toString() + "€ pro Stunde");
+        minSalary.setReadOnly(true);
+        TextField maxSalary = new TextField("Maximum Gehalt");
+        maxSalary.setValue(advertisement.getMaxSalary().toString() + "€ pro Stunde");
+        maxSalary.setReadOnly(true);
+        TextField startOffDate = new TextField("Arbeitsbeginn");
+        startOffDate.setValue(formatter.format(advertisement.getStartOffDate()));
+        startOffDate.setReadOnly(true);
+        firstRow.add(employmentType, minSalary, maxSalary, startOffDate);
 
         //Second Row
-        TextArea qualifikationen = new TextArea("Qualifikationen");
-        qualifikationen.setValue("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.");
-        qualifikationen.setReadOnly(true);
-        qualifikationen.setWidthFull();
-        TextArea tätigkeitsbeschreibung = new TextArea("Tätigkeitsbeschreibung");
-        tätigkeitsbeschreibung.setValue("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.");
-        tätigkeitsbeschreibung.setReadOnly(true);
-        tätigkeitsbeschreibung.setWidthFull();
-        TextArea vorteile = new TextArea("Vorteile");
-        vorteile.setValue("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.");
-        vorteile.setReadOnly(true);
-        vorteile.setWidthFull();
+        TextArea qualifications = new TextArea("Qualifikationen");
+        qualifications.setValue(advertisement.getQualifications());
+        qualifications.setReadOnly(true);
+        qualifications.setWidthFull();
+        TextArea workDescription = new TextArea("Tätigkeitsbeschreibung");
+        workDescription.setValue(advertisement.getWorkDescription());
+        workDescription.setReadOnly(true);
+        workDescription.setWidthFull();
+        TextArea benefits = new TextArea("Vorteile");
+        benefits.setValue(advertisement.getBenefits());
+        benefits.setReadOnly(true);
+        benefits.setWidthFull();
 
         //Third Row
-        TextField unternehmen = new TextField("Unternehmen");
-        unternehmen.setValue("Cyberdyne Systems");
-        unternehmen.setReadOnly(true);
+        TextField company = new TextField("Unternehmen");
+        company.setValue(advertisement.getCompany().getName());
+        company.setReadOnly(true);
 
         VerticalLayout dialogLayout = new VerticalLayout();
-        dialogLayout.add(firstRow, qualifikationen, tätigkeitsbeschreibung, vorteile, unternehmen);
+        dialogLayout.add(firstRow, qualifications, workDescription, benefits, company);
         advertisementDetails.add(dialogLayout);
 
         //Footer
