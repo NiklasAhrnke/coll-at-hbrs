@@ -22,7 +22,7 @@ public class SearchControl {
         List<Advertisement> advertisementEntities = new ArrayList<>();
         List<AdvertisementDTO> advertisementDTOs = new ArrayList<>();
 
-        if(searchTerm != null & !searchTerm.isEmpty()) {
+        if (!(searchTerm == null || searchTerm.isEmpty())) {
             advertisementEntities = advertisementRepository.findByWorkDescriptionContainingIgnoreCaseOrTitleContainingIgnoreCase(searchTerm, searchTerm);
         }
         for (Advertisement advertisement : advertisementEntities) {
@@ -36,7 +36,7 @@ public class SearchControl {
         List<Advertisement> advertisementEntities = new ArrayList<>();
         List<AdvertisementDTO> advertisementDTOs = new ArrayList<>();
 
-        if(location != null & !location.isEmpty()) {
+        if (!(location == null || location.isEmpty())) {
             advertisementEntities = advertisementRepository.findByAddressTownContainingIgnoreCase(location);
         }
         for (Advertisement advertisement : advertisementEntities) {
@@ -46,11 +46,11 @@ public class SearchControl {
     }
 
     public List<AdvertisementDTO> searchResults(String searchTerm, String location) throws EmptySearchException {
-        List<AdvertisementDTO> resultsCombined = new ArrayList<>();
-        List<AdvertisementDTO> locationResults = new ArrayList<>();
+        List<AdvertisementDTO> resultsCombined;
+        List<AdvertisementDTO> locationResults;
 
         if((searchTerm == null || searchTerm.isEmpty())
-            & (location == null || location.isEmpty())){
+            && (location == null || location.isEmpty())){
             throw new EmptySearchException();
         }
         resultsCombined = this.searchAdvertisementByTerm(searchTerm);
