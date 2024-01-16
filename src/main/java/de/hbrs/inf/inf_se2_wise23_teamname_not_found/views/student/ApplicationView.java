@@ -5,6 +5,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
@@ -16,7 +17,6 @@ import com.vaadin.flow.router.Route;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ChatControl;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
@@ -108,7 +108,7 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
         TextArea applicationLetter = new TextArea();
         applicationLetter.setRequired(true);
         applicationLetter.setLabel("Bewerbungsschreiben");
-        applicationLetter.setWidth("40%");
+        applicationLetter.setWidth("100%");
 
         Button apply = new Button();
 
@@ -161,10 +161,12 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
         VerticalLayout layout = new VerticalLayout();
         layout.add(title, firstName, lastName, degreeProgramme, email, telephoneNumber, applicationLetter, apply);
         layout.setSpacing(false);
+        layout.setAlignItems(FlexComponent.Alignment.STRETCH);
+        layout.setWidth("70%");
 
         this.getContent().add(layout);
-        //this.getContent().setSizeFull();
-        //this.getContent().setAlignItems(FlexComponent.Alignment.CENTER);
-        //this.getContent().setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+        this.getContent().setSizeFull();
+        this.getContent().setAlignItems(FlexComponent.Alignment.CENTER);
+        this.getContent().setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
     }
 }

@@ -1,5 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components;
 
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -7,7 +8,10 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.RouteParameters;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.ApplicationView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -67,7 +71,9 @@ public class AdvertisementDetailsComponent {
         Button apply = new Button("Bewerben");
         apply.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         apply.addClickListener(event -> {
-            //TODO: Navigate to ApplicationView
+            advertisementDetails.close();
+            var adId = String.valueOf(advertisement.getAdvertisementID());
+            UI.getCurrent().navigate(ApplicationView.class, new RouteParameters("advertisementID", adId));
         });
 
         Button back = new Button("Zurück");

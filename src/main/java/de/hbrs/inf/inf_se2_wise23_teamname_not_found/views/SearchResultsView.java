@@ -88,43 +88,24 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisementGrid.addColumn(advertisementDTO -> {
             return  "vor " + ChronoUnit.HOURS.between(advertisementDTO.getCreationDate(), Instant.now()) + " Stunden";
         }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);
+
+
+        advertisementGrid.addComponentColumn(item -> {
+            Button editButton = new Button("mehr");
+            editButton.addClickListener(e -> {
+                AdvertisementDetailsComponent.createAdvertisementDetailsComponent(item);
+            });
+            return editButton;
+        }).setWidth("150px").setFlexGrow(0);
+
         advertisementGrid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
         advertisementGrid.setAllRowsVisible(true);
 
         advertisementGrid.getStyle().set("margin-top", "50px");
         advertisementGrid.getStyle().set("line-height", "50px");
 
-        AdvertisementDTO[] searchResultsGrid = new AdvertisementDTO [searchResults.size()];
-        int i = 0;
+        advertisementGrid.setItems(searchResults);
 
-            for (AdvertisementDTO advertisementDTO : searchResults) {
-                System.out.println(advertisementDTO.getTitle());
-                CompanyDTO company = new CompanyDTO();
-                company.setName(advertisementDTO.getCompany().getName());
-                company.setTown(advertisementDTO.getAddress().getTown());
-
-                AdvertisementDTO advertisement = new AdvertisementDTO();
-                Long l = (Long) advertisementDTO.getAdvertisementCategory().getName();
-                advertisement.setAdvertisement_category_name(Long.parseLong(l.toString()));
-                advertisement.setEmploymentType(advertisementDTO.getEmploymentType());
-                advertisement.setMinSalary(advertisementDTO.getMinSalary());
-                advertisement.setMaxSalary(advertisementDTO.getMaxSalary());
-                advertisement.setStartOffDate(advertisementDTO.getStartOffDate());
-                advertisement.setWorkDescription(advertisementDTO.getWorkDescription());
-                advertisement.setQualifications(advertisementDTO.getQualifications());
-                advertisement.setBenefits(advertisementDTO.getBenefits());
-                advertisement.setTitle(advertisementDTO.getTitle());
-                advertisement.setCompany(company);
-                advertisement.setCreationDate(advertisementDTO.getCreationDate().minusSeconds(3600));
-
-                searchResultsGrid[i++] = advertisement;
-            }
-
-        advertisementGrid.setItems(searchResultsGrid);
-
-        advertisementGrid.addItemClickListener(item -> {
-            AdvertisementDetailsComponent.createAdvertisementDetailsComponent(item.getItem());
-        });
 
         //Layouts
         HorizontalLayout searchArea = new HorizontalLayout();

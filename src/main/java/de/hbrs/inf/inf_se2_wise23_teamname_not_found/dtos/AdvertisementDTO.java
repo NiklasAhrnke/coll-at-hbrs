@@ -12,6 +12,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AdvertisementDTO {
+    private UUID advertisementID;
     private String title;
 
     private Instant creationDate;
