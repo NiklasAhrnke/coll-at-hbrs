@@ -11,7 +11,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CurriculumVita
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ApplicationError;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
