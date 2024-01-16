@@ -33,6 +33,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.ApplicationDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
 
@@ -345,11 +346,11 @@ public class AppCompanyView extends Composite<VerticalLayout> {
             return creationDate.substring(8,10) + "." + creationDate.substring(5,7) + "." + creationDate.substring(0,4);
         }).setHeader("Eingangsdatum").setSortable(true);
         applicationGrid.addComponentColumn(applicationDTO -> {
-            Button editButton = new Button("Einsehen");
-            editButton.addClickListener(event -> {
-                //TODO: open EditAdvertismentView
+            Button viewButton = new Button("Einsehen");
+            viewButton.addClickListener(event -> {
+                ApplicationDetailsComponent.createApplicationDetailsComponent(applicationDTO);
             });
-            return editButton;
+            return viewButton;
         }).setTextAlign(ColumnTextAlign.CENTER);
         GridListDataView<ApplicationDTO> applicationDataView = applicationGrid.setItems(applicationDTOList);
 

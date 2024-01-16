@@ -16,6 +16,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 
 import javax.validation.constraints.Email;
+import java.util.Objects;
 import java.util.UUID;
 
 public class ApplicationDetailsComponent {
@@ -64,12 +65,12 @@ public class ApplicationDetailsComponent {
         email.setValue(application.getStudent().getEmail());
         email.setReadOnly(true);
         TextField phone_number = new TextField("Telefonnummer");
-        phone_number.setValue(application.getStudent().getPhone_number());
+        phone_number.setValue(Objects.requireNonNullElse(application.getStudent().getPhone_number(), ""));
         phone_number.setReadOnly(true);
 
         //Sixth Row
         TextArea applicationLetter = new TextArea("Bewerbungsschreiben");
-        applicationLetter.setValue(application.getApplicationLetter());
+        applicationLetter.setValue(Objects.requireNonNullElse(application.getApplicationLetter(), ""));
         applicationLetter.setReadOnly(true);
 
         Label spacer = new Label("");
