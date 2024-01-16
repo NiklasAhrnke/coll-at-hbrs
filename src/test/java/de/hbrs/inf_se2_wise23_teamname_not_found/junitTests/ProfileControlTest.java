@@ -5,9 +5,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ContactRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -31,12 +28,7 @@ public class ProfileControlTest {
 
     @Spy
     private UserRepository userRepository;
-    @Spy
-    private StudentRepository studentRepository;
-    @Spy
-    private CompanyRepository companyRepository;
-    @Spy
-    private ContactRepository contactRepository;
+
     private SecurityContextImpl securityContext;
     @InjectMocks
     private ProfileControl profileControl;
