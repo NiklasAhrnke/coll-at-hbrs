@@ -3,10 +3,7 @@ package de.hbrs.inf_se2_wise23_teamname_not_found.junitTests;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.EmptySearchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.*;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.AdvertisementCategory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Contact;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.EmploymentType;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.AdvertisementFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -18,9 +15,11 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.UUID;
 
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,10 +41,9 @@ public class SearchControlTests {
     void setup(){
         advertisements = new LinkedList<>();
         advertisementDTOS = new ArrayList<>();
-        advertisement = new Advertisement();
-        advertisement.setAdvertisementCategory(new AdvertisementCategory());
-        advertisement.setContact(new Contact());
-        advertisement.setEmploymentType(new EmploymentType());
+        advertisement = new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(
+                new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()
+        ), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType());
         AdvertisementDTO advertisementDTO = AdvertisementFactory.createAdvertisementDTO(advertisement);
         advertisements.add(advertisement);
         advertisementDTOS.add(advertisementDTO);
