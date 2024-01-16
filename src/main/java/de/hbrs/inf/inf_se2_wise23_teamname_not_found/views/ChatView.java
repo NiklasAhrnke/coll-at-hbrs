@@ -7,10 +7,16 @@ import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.html.*;
 import com.vaadin.flow.component.messages.MessageInput;
 import com.vaadin.flow.component.messages.MessageList;
+import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.messages.MessageListItem;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Paragraph;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.theme.lumo.LumoUtility.Gap;
 import com.vaadin.flow.router.*;
 import com.vaadin.flow.shared.Registration;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ChatControl;
@@ -33,152 +39,162 @@ import java.util.stream.Collectors;
 @RolesAllowed({Roles.COMPANY, Roles.STUDENT})
 public class ChatView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
 
-    User myself;
-    User peer;
+  User myself;
+  User peer;
 
-    private final ChatControl chatControl;
+  private final ChatControl chatControl;
 
-    VerticalLayout nestedList = new VerticalLayout();
+  private int counter = 0;
 
-    MessageList chatMessageList = new MessageList();
-    MessageInput chatInput = new MessageInput();
+  VerticalLayout nestedList = new VerticalLayout();
 
-    ComboBox<String> peerComboBox = new ComboBox<>("User:");
+  MessageList chatMessageList = new MessageList();
+  MessageInput chatInput = new MessageInput();
 
-    Registration comboBoxRegistration;
+  ComboBox<String> peerComboBox = new ComboBox<>("User:");
+  Button button = new Button("User melden");
 
-    @Override
-    public String getPageTitle() {
-        return this.getTranslation("view.ChatView.title");
+  Registration comboBoxRegistration;
+
+  @Override
+  public String getPageTitle() {
+    return this.getTranslation("view.ChatView.title");
+  }
+
+  public ChatView(ChatControl chatControl) {
+    this.chatControl = chatControl;
+
+    Object currentUser = UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+    if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
+      StudentDTO user = (StudentDTO) currentUser;
+      myself = this.chatControl.getPeerUser2(user.getUserId());
+    } else {
+      CompanyDTO user = (CompanyDTO) currentUser;
+      myself = this.chatControl.getPeerUser2(user.getUserId());
     }
 
-    public ChatView(ChatControl chatControl) {
-        this.chatControl = chatControl;
+    createView();
+  }
 
-        Object currentUser = UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-        if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
-            StudentDTO user = (StudentDTO) currentUser;
-            myself = this.chatControl.getPeerUser2(user.getUserId());
+  @Override
+  public void beforeEnter(BeforeEnterEvent event) {
+    event.getRouteParameters().get("peerUUID").ifPresent(parameter -> {
+      UUID peerUUID = UUID.fromString(parameter);
+      var peer = this.chatControl.getPeerUser2(peerUUID);
+      if (!myself.equals(peer)) {
+        this.peer = peer;
+      }
+    });
+    updateChat();
+  }
+
+  private void updateChat() {
+    if (peer != null) {
+      var peerUsername = peer.getUsername();
+      comboBoxRegistration.remove();
+      peerComboBox.setValue(peerUsername);
+      updateComboBoxRegistration();
+
+      List<MessageListItem> messageListItems = new ArrayList<>();
+      for (ChatMessage chatMessage : this.chatControl.getTupleChatHistory(myself, peer)) {
+        MessageListItem message = new MessageListItem(
+                chatMessage.getText(),
+                chatMessage.getTimeStamp().toInstant(ZoneOffset.UTC),
+                chatMessage.getSender().getUsername());
+
+        if (chatMessage.getSender().equals(myself)) {
+          message.setUserColorIndex(1);
         } else {
-            CompanyDTO user = (CompanyDTO) currentUser;
-            myself = this.chatControl.getPeerUser2(user.getUserId());
+          message.setUserColorIndex(2);
         }
-
-        createView();
+        messageListItems.add(message);
+      }
+      chatMessageList.setItems(messageListItems);
+      chatInput.setEnabled(true);
+    } else {
+      chatMessageList.setItems();
+      chatInput.setEnabled(false);
     }
+  }
 
-    @Override
-    public void beforeEnter(BeforeEnterEvent event) {
-        event.getRouteParameters().get("peerUUID").ifPresent(parameter -> {
-            UUID peerUUID = UUID.fromString(parameter);
-            var peer = this.chatControl.getPeerUser2(peerUUID);
-            if(!myself.equals(peer)) {
-                this.peer = peer;
-            }
-        });
-        updateChat();
+  private void updateComboBoxRegistration() {
+    comboBoxRegistration = peerComboBox.addValueChangeListener(submitEvent -> {
+      var nameSelected = submitEvent.getValue();
+      User userSelected = chatControl.getUserByUsername(nameSelected);
+      UI.getCurrent().navigate(ChatView.class, new RouteParameters("peerUUID", String.valueOf(userSelected.getUserId())));
+    });
+  }
+
+  private void updateLeftSideNavNestedList() {
+    for (User user : this.chatControl.getPastChatPeers(myself)) {
+      HorizontalLayout PersonItem2 = new HorizontalLayout();
+      var name = user.getUsername();
+      var param = new RouteParameters("peerUUID", String.valueOf(user.getUserId()));
+      RouterLink anchor = new RouterLink(name, ChatView.class, param);
+
+      PersonItem2.add(new Avatar(name), anchor);
+      PersonItem2.setAlignItems(FlexComponent.Alignment.CENTER);
+      nestedList.add(PersonItem2);
     }
+  }
 
-    private void updateChat() {
-        if (peer != null) {
-            var peerUsername = peer.getUsername();
-            comboBoxRegistration.remove();
-            peerComboBox.setValue(peerUsername);
-            updateComboBoxRegistration();
+  private void createView() {
+    HorizontalLayout PersonItem1 = new HorizontalLayout();
 
-            List<MessageListItem> messageListItems = new ArrayList<>();
-            for (ChatMessage chatMessage : this.chatControl.getTupleChatHistory(myself, peer)) {
-                MessageListItem message = new MessageListItem(
-                        chatMessage.getText(),
-                        chatMessage.getTimeStamp().toInstant(ZoneOffset.UTC),
-                        chatMessage.getSender().getUsername());
+    List<String> usernames = chatControl.getChatableUsers().stream().map(User::getUsername).collect(Collectors.toList());
+    peerComboBox.setItems(usernames);
+    peerComboBox.setPlaceholder("Select chat peer!");
+    PersonItem1.add(peerComboBox);
 
-                if (chatMessage.getSender().equals(myself)) {
-                    message.setUserColorIndex(1);
-                } else {
-                    message.setUserColorIndex(2);
-                }
-                messageListItems.add(message);
-            }
-            chatMessageList.setItems(messageListItems);
-            chatInput.setEnabled(true);
-        } else {
-            chatMessageList.setItems();
-            chatInput.setEnabled(false);
-        }
-    }
+    updateComboBoxRegistration();
+    HorizontalLayout h = new HorizontalLayout();
 
-    private void updateComboBoxRegistration() {
-        comboBoxRegistration = peerComboBox.addValueChangeListener(submitEvent -> {
-            var nameSelected = submitEvent.getValue();
-            User userSelected = chatControl.getUserByUsername(nameSelected);
-            UI.getCurrent().navigate(ChatView.class, new RouteParameters("peerUUID", String.valueOf(userSelected.getUserId())));
-        });
-    }
-
-    private void updateLeftSideNavNestedList() {
-        for (User user : this.chatControl.getPastChatPeers(myself)) {
-            HorizontalLayout PersonItem2 = new HorizontalLayout();
-            var name = user.getUsername();
-            var param = new RouteParameters("peerUUID",String.valueOf(user.getUserId()));
-            RouterLink anchor = new RouterLink(name, ChatView.class, param);
-
-            PersonItem2.add(new Avatar(name), anchor);
-            PersonItem2.setAlignItems(FlexComponent.Alignment.CENTER);
-            nestedList.add(PersonItem2);
-        }
-    }
-
-    private void createView() {
-        HorizontalLayout PersonItem1 = new HorizontalLayout();
-
-        List<String> usernames = chatControl.getChatableUsers().stream().map(User::getUsername).collect(Collectors.toList());
-        peerComboBox.setItems(usernames);
-        peerComboBox.setPlaceholder("Select chat peer!");
-        PersonItem1.add(peerComboBox);
-
-        updateComboBoxRegistration();
-
-        PersonItem1.setAlignItems(FlexComponent.Alignment.CENTER);
-
-        VerticalLayout leftSideNav = new VerticalLayout();
-        leftSideNav.add(PersonItem1, new Hr());
-
-        updateLeftSideNavNestedList();
-
-        leftSideNav.add(nestedList);
-        leftSideNav.addClassName("PersonItemList");
-        leftSideNav.setWidth("30%");
-
-        List<MessageListItem> messageListItems = new ArrayList<>();
-
-        chatInput.addSubmitListener(submitEvent -> {
-            this.chatControl.sendMessage(submitEvent.getValue(), myself, peer);
-            nestedList.removeAll();
-            updateLeftSideNavNestedList();
-            updateChat();
-        });
-        chatInput.setEnabled(false);
-        chatInput.setWidthFull();
+    button.addClickListener(clickEvent ->
+            counter += 1);
+    button.getStyle().set("margin", "10px 20px 20px 20px"); // top right bottom left
 
 
-        chatMessageList.setItems(messageListItems);
-        chatMessageList.setWidthFull();
+    PersonItem1.setAlignItems(FlexComponent.Alignment.CENTER);
 
-        VerticalLayout chatBox = new VerticalLayout(chatMessageList, chatInput);
-        chatBox.expand(chatMessageList);
-        chatBox.setClassName("Chat");
+    VerticalLayout leftSideNav = new VerticalLayout();
+    leftSideNav.add(PersonItem1, new Hr());
 
-        chatBox.setWidth("70%");
-        HorizontalLayout chatLayout = new HorizontalLayout();
-        chatLayout.add(leftSideNav, chatBox);
-        chatLayout.setHeight("700px");
-        chatLayout.setWidth("1100px");
-        chatLayout.setSpacing(false);
+    updateLeftSideNavNestedList();
 
-        this.getContent().add(chatLayout);
-        this.getContent().setSizeFull();
-        this.getContent().setAlignItems(FlexComponent.Alignment.CENTER);
-        this.getContent().setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
-    }
+    leftSideNav.add(nestedList);
+    leftSideNav.addClassName("PersonItemList");
+    leftSideNav.setWidth("30%");
+
+    List<MessageListItem> messageListItems = new ArrayList<>();
+
+    chatInput.addSubmitListener(submitEvent -> {
+      this.chatControl.sendMessage(submitEvent.getValue(), myself, peer);
+      nestedList.removeAll();
+      updateLeftSideNavNestedList();
+      updateChat();
+    });
+    chatInput.setEnabled(false);
+    chatInput.setWidthFull();
+
+
+    chatMessageList.setItems(messageListItems);
+    chatMessageList.setWidthFull();
+
+
+    VerticalLayout chatBox = new VerticalLayout(chatMessageList, chatInput, button);
+    chatBox.expand(chatMessageList);
+    chatBox.setClassName("Chat");
+
+    chatBox.setWidth("70%");
+    HorizontalLayout chatLayout = new HorizontalLayout();
+    chatLayout.add(leftSideNav, chatBox);
+    chatLayout.setHeight("700px");
+    chatLayout.setWidth("1100px");
+    chatLayout.setSpacing(false);
+
+    this.getContent().add(chatLayout);
+    this.getContent().setSizeFull();
+    this.getContent().setAlignItems(FlexComponent.Alignment.CENTER);
+    this.getContent().setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+  }
 }
