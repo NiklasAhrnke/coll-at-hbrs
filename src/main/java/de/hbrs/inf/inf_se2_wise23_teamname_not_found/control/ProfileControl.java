@@ -8,6 +8,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.PatternMatching;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import lombok.AllArgsConstructor;
 
@@ -63,38 +64,10 @@ public class ProfileControl {
             String socialMediaTikTok,
             byte[] picture
     ) throws CompanyDoesNotMatchRegexException, IndustryDoesNotMatchRegexException, TownDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, EmailDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException {
-        Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
-        if(!pattern.matcher(companyName).matches()) {
-            throw new CompanyDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,128}");
-        if(!pattern.matcher(industry).matches()) {
-            throw new IndustryDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("\\d{1,8}");
-        if(!pattern.matcher(zipCode).matches()) {
-            throw new ZipCodeDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
-        if(!pattern.matcher(town).matches()) {
-            throw new TownDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
-        if(!pattern.matcher(street).matches()) {
-            throw new StreetDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("\\d{1,7}[a-zA-Z]?");
-        if(!pattern.matcher(houseNumber).matches()) {
-            throw new HouseNumberDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("^\\S{1,140}@\\S{1,102}\\.\\S{1,14}$");
-        if(!pattern.matcher(email).matches()) {
-            throw new EmailDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("\\d{0,64}");
-        if(!pattern.matcher(telephone).matches()) {
-            throw new PhoneNumberDoesNotMatchRegexException();
-        }
+        if(!PatternMatching.checkPattern("[a-zA-Z\\s]{1,256}", companyName)) throw new CompanyDoesNotMatchRegexException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\s]{1,128}", industry)) throw new IndustryDoesNotMatchRegexException();
+        checkRegexAddress(zipCode, town, street, houseNumber);
+        checkRegexContact(email, telephone);
 
         companyDTO.setName(companyName);
         companyDTO.setIndustry(industry);
@@ -139,45 +112,16 @@ public class ProfileControl {
             String town,
             byte[] curriculumVitaeData
     ) throws FirstNameDoesNotMatchRegexException, LastNameDoesNotMatchRegexException, ZipCodeDoesNotMatchRegexException, RegistrationNumberDoesNotMatchRegexException, DegreeProgramDoesNotMatchRegexException, EmailDoesNotMatchRegexException, TownDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException, RegistrationNumberAlreadyUsedException, DateOfBirthIsNullException {
-        Pattern pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
-        if (!pattern.matcher(firstName).matches()) {
-            throw new FirstNameDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
-        if (!pattern.matcher(lastName).matches()) {
-            throw new LastNameDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
-        if (!pattern.matcher(degreeProgram).matches()) {
-            throw new DegreeProgramDoesNotMatchRegexException();
-        }
-        if (dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())) {
+
+
+        if(!PatternMatching.checkPattern("[a-zA-Z\\s]{1,64}", firstName)) throw new FirstNameDoesNotMatchRegexException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\s]{1,64}", lastName)) throw new LastNameDoesNotMatchRegexException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\s]{1,256}", degreeProgram)) throw new DegreeProgramDoesNotMatchRegexException();
+        if(dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())) {
             throw new DateOfBirthIsNullException();
         }
-        pattern = Pattern.compile("\\d{1,8}");
-        if (!pattern.matcher(postalCode).matches()) {
-            throw new ZipCodeDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,64}");
-        if (!pattern.matcher(town).matches()) {
-            throw new TownDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("[a-zA-Z\\s]{1,256}");
-        if (!pattern.matcher(street).matches()) {
-            throw new StreetDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("\\d{1,7}[a-zA-Z]?");
-        if (!pattern.matcher(houseNumber).matches()) {
-            throw new HouseNumberDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("^\\S{1,140}@\\S{1,102}\\.\\S{1,14}$");
-        if (!pattern.matcher(email).matches()) {
-            throw new EmailDoesNotMatchRegexException();
-        }
-        pattern = Pattern.compile("\\d{0,64}");
-        if (!pattern.matcher(phone_number).matches()) {
-            throw new PhoneNumberDoesNotMatchRegexException();
-        }
+        checkRegexAddress(postalCode, town, street, houseNumber);
+        checkRegexContact(email, phone_number);
 
         String hash = null;
         if(curriculumVitaeData != null) {
@@ -219,5 +163,17 @@ public class ProfileControl {
         } catch (Exception e) {
             System.out.println("provisional exception printing");
         }
+    }
+
+    private void checkRegexAddress(String postalCode, String town, String street, String houseNumber) throws ZipCodeDoesNotMatchRegexException, TownDoesNotMatchRegexException, StreetDoesNotMatchRegexException, HouseNumberDoesNotMatchRegexException {
+        if(!PatternMatching.checkPattern("\\d{1,8}", postalCode)) throw new ZipCodeDoesNotMatchRegexException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\s]{1,64}", town)) throw new TownDoesNotMatchRegexException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\s]{1,256}", street)) throw new StreetDoesNotMatchRegexException();
+        if(!PatternMatching.checkPattern("\\d{1,7}[a-zA-Z]?", houseNumber)) throw new HouseNumberDoesNotMatchRegexException();
+    }
+
+    private void checkRegexContact(String email, String telephone) throws EmailDoesNotMatchRegexException, PhoneNumberDoesNotMatchRegexException {
+        if(!PatternMatching.checkPattern("^\\S{1,140}@\\S{1,102}\\.\\S{1,14}$", email)) throw new EmailDoesNotMatchRegexException();
+        if(!PatternMatching.checkPattern("\\d{0,64}", telephone)) throw new PhoneNumberDoesNotMatchRegexException();
     }
 }
