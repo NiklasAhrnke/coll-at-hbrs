@@ -41,10 +41,10 @@ public class SortResultsControlTest {
     @DisplayName("sortByCreationTime sorts the given list in order of creation and returns sorted list when given sorted list")
     @Test
     void testSortByCreationDate(){
-        advertisementDTO1.setCreationDate(LocalDate.now().minusDays(1));
-        advertisementDTO2.setCreationDate(LocalDate.now().minusDays(2));
-        advertisementDTO3.setCreationDate(LocalDate.now().minusDays(3));
-        advertisementDTO4.setCreationDate(LocalDate.now());
+        advertisementDTO1.setCreationDate(LocalDate.now());
+        advertisementDTO2.setCreationDate(LocalDate.now().minusDays(1));
+        advertisementDTO3.setCreationDate(LocalDate.now().minusDays(2));
+        advertisementDTO4.setCreationDate(LocalDate.now().plusDays(1));
         sortedAdvertisementDTOS.add(advertisementDTO4);
         sortedAdvertisementDTOS.add(advertisementDTO1);
         sortedAdvertisementDTOS.add(advertisementDTO2);
