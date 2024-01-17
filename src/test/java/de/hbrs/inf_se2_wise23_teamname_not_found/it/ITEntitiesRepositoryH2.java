@@ -9,7 +9,10 @@ import org.springframework.test.context.TestPropertySource;
 @ActiveProfiles("local")
 @Rollback(false)
 @TestPropertySource(
-        properties = {"spring.datasource.url=jdbc:h2:mem:testdb;INIT=CREATE SCHEMA IF NOT EXISTS test_dbs_se2\\\\;SET SCHEMA test_dbs_se2;"}
+        properties = {
+                "spring.datasource.url=jdbc:h2:mem:testdb;INIT=CREATE SCHEMA IF NOT EXISTS dbs_se2\\\\;SET SCHEMA dbs_se2;",
+                "spring.jpa.properties.hibernate.default_schema=dbs_se2"
+        }
 )
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 public class ITEntitiesRepositoryH2 extends ITEntitiesRepository {
