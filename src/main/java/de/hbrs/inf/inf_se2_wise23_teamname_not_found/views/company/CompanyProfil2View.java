@@ -7,6 +7,7 @@ import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.theme.lumo.LumoUtility.Gap;
 import com.vaadin.flow.component.details.Details;
 import com.vaadin.flow.component.UI;
@@ -23,6 +24,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import javax.annotation.security.RolesAllowed;
+import java.io.ByteArrayInputStream;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.UUID;
@@ -73,7 +75,14 @@ public class CompanyProfil2View extends Composite<VerticalLayout> implements Has
         Company company = this.companyRepository.findCompanyByCompanyId(advertisementId);
 
         VerticalLayout layoutColumn2 = new VerticalLayout();
-        Avatar avatar = new Avatar(); // Bild vom Unternehmen
+        Avatar avatar = new Avatar();
+        byte[] profilePicture = company.getUser().getPicture();
+
+        if (profilePicture != null) {
+            StreamResource streamResource = new StreamResource("profilePicture", () -> new ByteArrayInputStream(profilePicture));
+            avatar.setImageResource(streamResource);
+        }
+
         H1 h1 = new H1();
         H4 h4 = new H4();
         H6 h6 = new H6();

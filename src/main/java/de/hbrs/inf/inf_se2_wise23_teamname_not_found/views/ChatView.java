@@ -16,18 +16,22 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.*;
 import com.vaadin.flow.shared.Registration;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ChatControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ReportControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.ChatMessage;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ReportError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
 
 import javax.annotation.security.RolesAllowed;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -35,28 +39,29 @@ import java.util.stream.Collectors;
 @RolesAllowed({Roles.COMPANY, Roles.STUDENT})
 public class ChatView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
 
-    User myself;
-    User peer;
+    private final User myself;
+    private User peer;
 
     private final ChatControl chatControl;
+    private final ReportControl reportControl;
 
+    private final VerticalLayout nestedList = new VerticalLayout();
 
-    VerticalLayout nestedList = new VerticalLayout();
+    private final MessageList chatMessageList = new MessageList();
+    private final MessageInput chatInput = new MessageInput();
 
-    MessageList chatMessageList = new MessageList();
-    MessageInput chatInput = new MessageInput();
+    private final ComboBox<String> peerComboBox = new ComboBox<>("User:");
 
-    ComboBox<String> peerComboBox = new ComboBox<>("User:");
-
-    Registration comboBoxRegistration;
+    private Registration comboBoxRegistration;
 
     @Override
     public String getPageTitle() {
         return this.getTranslation("view.ChatView.title");
     }
 
-    public ChatView(ChatControl chatControl) {
+    public ChatView(ChatControl chatControl, ReportControl reportControl) {
         this.chatControl = chatControl;
+        this.reportControl = reportControl;
 
         Object currentUser = UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
         if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
@@ -145,7 +150,17 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
 
         Button button = new Button("Melden", VaadinIcon.FLAG.create());
         button.addClickListener(clickEvent -> {
-            //TODO: implement user report function
+            Set<ReportError> errors = this.reportControl.report(peer, myself);
+
+            for (ReportError error : errors) {
+                if(error.equals(ReportError.ALREADY_REPORTED)) {
+                    NotificationComponent.createNotificationComponent("Sie haben den Nutzer bereits Reportet");
+                }
+
+                if(error.equals(ReportError.USER_ALREADY_DEPRECATED)) {
+                    NotificationComponent.createNotificationComponent("Der User wurde bereits gesperrt");
+                }
+            }
         });
 
         HorizontalLayout topRow = new HorizontalLayout(PersonItem1, button);
