@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.time.Instant;
+
 import java.time.LocalDate;
 import java.util.*;
 import java.util.regex.Pattern;
@@ -58,10 +58,6 @@ public class ApplicationControl {
         }
 
         Advertisement advertisement = this.advertisementRepository.findAdvertisementByAdvertisementId(UUID.fromString(advertisementUUID));
-
-        /*if(subject == null || subject.isEmpty()) {
-            errors.add(ApplicationError.Subject_IS_EMPTY);
-        }*/
 
         if (applicationLetter == null || applicationLetter.isEmpty()) {
             errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
