@@ -6,12 +6,9 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
@@ -35,7 +32,7 @@ public class CompanyProfileDeletionTest extends RegisterAndLoginTests {
     @Order(1)
     public void testCompanyProfileDeletion() {
         // Register and login as a company
-        testRegisterAndLoginUnternehmen();
+        testRegisterCompany();
 
         // Navigate to the profile settings view
         driver.get(getHost() + "/company");

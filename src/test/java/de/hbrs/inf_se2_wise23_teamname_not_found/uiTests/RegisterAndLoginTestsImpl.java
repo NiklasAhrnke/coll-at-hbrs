@@ -7,6 +7,8 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 public class RegisterAndLoginTestsImpl extends RegisterAndLoginTests {
 
     @Autowired
@@ -21,23 +23,37 @@ public class RegisterAndLoginTestsImpl extends RegisterAndLoginTests {
 
     @Test
     @Override
-    protected void testRegisterAndLoginStudent() {
-        super.testRegisterAndLoginStudent();
+    protected void testRegisterStudent() {
+        super.testRegisterStudent();
 
         // Assert that a company with the given username exists in the database
         Assert.isTrue(studentRepository.findAll().stream()
                         .anyMatch(student -> student.getUser().getUsername().equals(username)),
                 "Student with username " + username + " does not exist in the database");
+        assertNotNull(userRepository.findUserByUsername(username));
     }
 
     @Test
     @Override
-    protected void testRegisterAndLoginUnternehmen() {
-        super.testRegisterAndLoginUnternehmen();
+    protected void testRegisterCompany() {
+        super.testRegisterCompany();
 
         // Assert that a company with the given username exists in the database
         Assert.isTrue(companyRepository.findAll().stream()
                         .anyMatch(company -> company.getUser().getUsername().equals(username)),
                 "Company with username " + username + " does not exist in the database");
+        assertNotNull(userRepository.findUserByUsername(username));
+    }
+
+    @Test
+    @Override
+    protected void testLoginStudent() {
+        super.testLoginStudent();
+    }
+
+    @Test
+    @Override
+    protected void testLoginCompany() {
+        super.testLoginCompany();
     }
 }
