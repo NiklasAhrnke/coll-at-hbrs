@@ -135,7 +135,8 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
     private void createView() {
         HorizontalLayout PersonItem1 = new HorizontalLayout();
 
-        List<String> usernames = chatControl.getChatableUsers().stream().map(User::getUsername).collect(Collectors.toList());
+        // List<String> usernames = chatControl.getChatableUsers().stream().map(User::getUsername).collect(Collectors.toList());
+        List<String> usernames = chatControl.getPastChatPeers(myself).stream().map(User::getUsername).collect(Collectors.toList());
         peerComboBox.setItems(usernames);
         peerComboBox.setPlaceholder("Select peer!");
         PersonItem1.add(peerComboBox);
