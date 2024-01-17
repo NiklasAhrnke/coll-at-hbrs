@@ -22,11 +22,11 @@ public class Report {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID reportId;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
     @JoinColumn(nullable = false, name = "Reportee")
     private User reportee;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne
     @JoinColumn(nullable = false, name = "Reporter")
     private User reporter;
 

@@ -21,13 +21,13 @@ import com.vaadin.flow.component.textfield.TextFieldVariant;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ReportControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.EmptySearchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.AdvertisementDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 import java.util.ArrayList;
@@ -38,18 +38,18 @@ import java.util.function.Consumer;
 @RolesAllowed({Roles.STUDENT})
 public class SearchResultsView extends Composite<VerticalLayout> implements HasDynamicTitle {
 
-    ArrayList<AdvertisementDTO> searchResults;
-    @Autowired
-    SearchControl searchControl;
+    private final SearchControl searchControl;
+    private final ReportControl reportControl;
 
     @Override
     public String getPageTitle() {
         return this.getTranslation("view.main.title");
     }
 
-    public SearchResultsView() {
-
-        searchResults = (ArrayList<AdvertisementDTO>) UI.getCurrent().getSession().getAttribute("searchResults");
+    public SearchResultsView(SearchControl searchControl, ReportControl reportControl) {
+        this.searchControl = searchControl;
+        ArrayList<AdvertisementDTO> searchResults1 = (ArrayList<AdvertisementDTO>) UI.getCurrent().getSession().getAttribute("searchResults");
+        this.reportControl = reportControl;
 
         //SearchField
         TextField searchInput = new TextField();
@@ -69,15 +69,14 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         searchButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         searchButton.setWidth("10%");
         searchButton.addClickListener(event -> {
-            List<AdvertisementDTO> advertisementDTOList = null;
+            List<AdvertisementDTO> advertisementDTOList;
             try {
-                advertisementDTOList = searchControl.searchResults(searchInput.getValue(), locationInput.getValue());
+                advertisementDTOList = this.searchControl.searchResults(searchInput.getValue(), locationInput.getValue());
             } catch (EmptySearchException e) {
                 throw new RuntimeException(e);
             }
             UI.getCurrent().getSession().setAttribute("searchResults", advertisementDTOList);
             UI.getCurrent().getPage().reload();
-            //TODO
         });
         searchButton.setId("searchButton"); // Added ID to the search button
 
@@ -106,9 +105,7 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
         advertisementGrid.addComponentColumn(item -> {
             Button editButton = new Button("mehr");
-            editButton.addClickListener(e -> {
-                AdvertisementDetailsComponent.createAdvertisementDetailsComponent(item);
-            });
+            editButton.addClickListener(e -> AdvertisementDetailsComponent.createAdvertisementDetailsComponent(this.reportControl, item));
             return editButton;
         }).setWidth("150px").setFlexGrow(0);
 
