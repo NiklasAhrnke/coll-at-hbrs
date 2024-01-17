@@ -5,6 +5,9 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -21,6 +24,7 @@ import com.vaadin.flow.server.StreamResource;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.textfield.TextField;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
@@ -31,14 +35,10 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.ApplicationDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
-import org.springframework.data.jpa.convert.threeten.Jsr310JpaConverters;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
-import java.time.Instant;
-import java.time.LocalDate;
 import java.util.Objects;
-import java.util.UUID;
 
 
 @Route(value = "alleEinstellungen", layout = MainLayout.class)
@@ -47,20 +47,24 @@ public class AppStudentView extends Composite<VerticalLayout> {
 
     private final ProfileControl profileControl;
     private final AuthenticationService authenticationService;
+    private final ApplicationControl applicationControl;
     private byte[] picture;
     private byte[] cV;
 
-    public AppStudentView(ProfileControl profileControl, AuthenticationService authenticationService) {
+    public AppStudentView(ProfileControl profileControl, AuthenticationService authenticationService, ApplicationControl applicationControl) {
         this.profileControl = profileControl;
         this.authenticationService = authenticationService;
+        this.applicationControl = applicationControl;
+
 
         StudentDTO student = (StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
+        var applicationDTOList = applicationControl.getApplicationsOfStudent(student.getStudentId());
 
         // Tab: Profil
         VerticalLayout profileLayout = new VerticalLayout();
         Avatar avatar = new Avatar();
         byte[] profilePicture = student.getPicture();
-        if(profilePicture != null) {
+        if (profilePicture != null) {
             StreamResource streamResource = new StreamResource("profilePicture", () -> new ByteArrayInputStream(profilePicture));
             avatar.setImageResource(streamResource);
         }
@@ -74,7 +78,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
         uploadProfilePicture.setMaxFileSize(1024 * 1024);
         uploadProfilePicture.addSucceededListener(event -> {
             try {
-                if(buffer.getInputStream() != null && buffer.getInputStream().available() > 0) {
+                if (buffer.getInputStream() != null && buffer.getInputStream().available() > 0) {
                     this.picture = buffer.getInputStream().readAllBytes();
                 }
             } catch (Exception ex) {
@@ -90,7 +94,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
         uploadCV.setMaxFileSize(3 * 1024 * 1024);
         uploadCV.addSucceededListener(event -> {
             try {
-                if(buffer2.getInputStream() != null && buffer2.getInputStream().available() > 0) {
+                if (buffer2.getInputStream() != null && buffer2.getInputStream().available() > 0) {
                     this.cV = buffer2.getInputStream().readAllBytes();
                 }
             } catch (Exception ex) {
@@ -208,7 +212,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
         Button buttonEdit = new Button("Profil editieren");
         buttonEdit.setId("buttonEdit");
         buttonEdit.addClickListener(event -> {
-            if(buttonEdit.getText().equals("Profil editieren")) {
+            if (buttonEdit.getText().equals("Profil editieren")) {
                 firstname.setReadOnly(false);
                 lastname.setReadOnly(false);
                 studyProgramme.setReadOnly(false);
@@ -258,7 +262,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
             } catch (DegreeProgramDoesNotMatchRegexException degreeProgramDoesNotMatchRegexException) {
                 studyProgramme.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.degreeProgram"));
                 studyProgramme.setInvalid(true);
-            }catch (ZipCodeDoesNotMatchRegexException zipCodeDoesNotMatchRegexException){
+            } catch (ZipCodeDoesNotMatchRegexException zipCodeDoesNotMatchRegexException) {
                 zipcode.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.zipCode"));
                 zipcode.setInvalid(true);
             } catch (TownDoesNotMatchRegexException townDoesNotMatchRegexException) {
@@ -283,7 +287,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
                 firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.default"));
                 firstname.setInvalid(true);
             } finally {
-                if(failed) {
+                if (failed) {
                     NotificationComponent.createNotificationComponent("Speichern fehlgeschlagen");
                 }
             }
@@ -328,40 +332,40 @@ public class AppStudentView extends Composite<VerticalLayout> {
         /* - - - - - - - - - - - - - - - */
 
         // Tab: Aktuelle Bewerbungen
-        VerticalLayout bewerbungenLayout = new VerticalLayout();
+        VerticalLayout applicationLayout = new VerticalLayout();
+        Grid<ApplicationDTO> applicationGrid = new Grid<>();
+        applicationGrid.setSelectionMode(Grid.SelectionMode.NONE);
+        applicationGrid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
+        applicationGrid.addColumn(applicationDTO -> applicationDTO.getAdvertisement().getTitle()).setHeader("Anzeigentitel").setSortable(true).setTextAlign(ColumnTextAlign.START);
 
-        bewerbungenLayout.setAlignItems(Alignment.CENTER);
+        applicationGrid.addColumn(applicationDTO -> applicationDTO.getAdvertisement().getCompany().getName()).setHeader("Institution").setSortable(true);
+        applicationGrid.addColumn(applicationDTO -> applicationDTO.getAdvertisement().getCompany().getEmail()).setHeader("E-Mail").setSortable(true);
+        applicationGrid.addColumn(applicationDTO -> {
+            var company = applicationDTO.getAdvertisement().getCompany();
+            return String.format("%s (%s)", company.getTown(), company.getPostalCode());
+        }).setHeader("Standort").setSortable(true);
+
+        applicationGrid.addColumn(applicationDTO -> {
+            String creationDate = applicationDTO.getCreationDate().toString();
+            return creationDate.substring(8, 10) + "." + creationDate.substring(5, 7) + "." + creationDate.substring(0, 4);
+        }).setHeader("Beworben am").setSortable(true);
+        applicationGrid.addComponentColumn(applicationDTO -> {
+            Button viewButton = new Button("Einsehen");
+            viewButton.addClickListener(event -> {
+                ApplicationDetailsComponent.createApplicationDetailsComponent(applicationDTO);
+            });
+            return viewButton;
+        }).setTextAlign(ColumnTextAlign.CENTER);
+        applicationGrid.setItems(applicationDTOList);
+
+        applicationLayout.setAlignItems(Alignment.CENTER);
+        applicationLayout.add(applicationGrid);
 
         /* - - - - - - - - - - - - - - - */
 
-        //Test Student
-        LocalDate date = LocalDate.of(1997, 4, 27);
-        StudentDTO korus = new StudentDTO();
-        korus.setFirstName("Valentin");
-        korus.setLastName("Korushny");
-        korus.setDegreeProgram("Geographie");
-        korus.setDateOfBirth(date);
-        korus.setPostalCode("24547");
-        korus.setTown("Leipzig");
-        korus.setStreet("Eisenbahnstraße");
-        korus.setHouseNumber("1");
-        korus.setEmail("Korus@hotmail.com");
-        korus.setPhone_number("015156465456");
-        //Test Application
-        ApplicationDTO application1 = new ApplicationDTO();
-        application1.setTitle("Bewerbung zum Chefkoch beim Restaurant Ritter");
-        application1.setApplicationLetter("Hallo, Ich will mich etzala bewerben bei ihnen!");
-        application1.setStudent(korus);
-
-
-        Button test = new Button("TEST");
-        test.addClickListener(event -> {
-            ApplicationDetailsComponent.createApplicationDetailsComponent(application1);
-        });
-
         TabSheet tabSheet = new TabSheet();
         tabSheet.add("Profil", profileLayout);
-        tabSheet.add("Bewerbungen", test);
+        tabSheet.add("Bewerbungen", applicationLayout);
         tabSheet.setSizeFull();
         tabSheet.addThemeVariants(TabSheetVariant.LUMO_TABS_CENTERED);
 
@@ -378,7 +382,7 @@ public class AppStudentView extends Composite<VerticalLayout> {
         buttonDelete.addThemeVariants(ButtonVariant.LUMO_ERROR);
         buttonDelete.setWidthFull();
         buttonDelete.setId("deleteButton"); // Added ID to the delete button
-        buttonDelete.addClickListener( event -> {
+        buttonDelete.addClickListener(event -> {
             try {
                 this.profileControl.deprecateUser();
                 authenticationService.logout();
