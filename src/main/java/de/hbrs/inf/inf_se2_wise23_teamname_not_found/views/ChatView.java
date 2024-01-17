@@ -5,6 +5,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.html.*;
+import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.messages.MessageInput;
 import com.vaadin.flow.component.messages.MessageList;
 import com.vaadin.flow.component.button.Button;
@@ -12,11 +13,6 @@ import com.vaadin.flow.component.messages.MessageListItem;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.Paragraph;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.theme.lumo.LumoUtility.Gap;
 import com.vaadin.flow.router.*;
 import com.vaadin.flow.shared.Registration;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ChatControl;
@@ -44,7 +40,6 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
 
   private final ChatControl chatControl;
 
-  private int counter = 0;
 
   VerticalLayout nestedList = new VerticalLayout();
 
@@ -52,7 +47,6 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
   MessageInput chatInput = new MessageInput();
 
   ComboBox<String> peerComboBox = new ComboBox<>("User:");
-  Button button = new Button("User melden");
 
   Registration comboBoxRegistration;
 
@@ -143,21 +137,19 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
 
     List<String> usernames = chatControl.getChatableUsers().stream().map(User::getUsername).collect(Collectors.toList());
     peerComboBox.setItems(usernames);
-    peerComboBox.setPlaceholder("Select chat peer!");
+    peerComboBox.setPlaceholder("Select peer!");
     PersonItem1.add(peerComboBox);
 
     updateComboBoxRegistration();
-    HorizontalLayout h = new HorizontalLayout();
 
-    button.addClickListener(clickEvent ->
-            counter += 1);
-    button.getStyle().set("margin", "10px 20px 20px 20px"); // top right bottom left
+    Button button = new Button("Melden", VaadinIcon.FLAG.create());
+    button.addClickListener(clickEvent -> {
+      //TODO: implement user report function
+    });
 
-
-    PersonItem1.setAlignItems(FlexComponent.Alignment.CENTER);
-
-    VerticalLayout leftSideNav = new VerticalLayout();
-    leftSideNav.add(PersonItem1, new Hr());
+    HorizontalLayout topRow = new HorizontalLayout(PersonItem1, button);
+    topRow.setAlignItems(FlexComponent.Alignment.BASELINE);
+    VerticalLayout leftSideNav = new VerticalLayout(topRow, new Hr());
 
     updateLeftSideNavNestedList();
 
@@ -181,15 +173,15 @@ public class ChatView extends Composite<VerticalLayout> implements HasDynamicTit
     chatMessageList.setWidthFull();
 
 
-    VerticalLayout chatBox = new VerticalLayout(chatMessageList, chatInput, button);
+    VerticalLayout chatBox = new VerticalLayout(chatMessageList, chatInput);
     chatBox.expand(chatMessageList);
     chatBox.setClassName("Chat");
 
     chatBox.setWidth("70%");
     HorizontalLayout chatLayout = new HorizontalLayout();
     chatLayout.add(leftSideNav, chatBox);
-    chatLayout.setHeight("700px");
-    chatLayout.setWidth("1100px");
+    chatLayout.setHeight("100%");
+    chatLayout.setWidth("90%");
     chatLayout.setSpacing(false);
 
     this.getContent().add(chatLayout);
