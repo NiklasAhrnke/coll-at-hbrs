@@ -6,6 +6,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
+import lombok.SneakyThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -81,7 +82,7 @@ public class ProfileControlTest {
         }
     }
 
-    @DisplayName("Profile Control updateProfile saves student and contact")
+    @DisplayName("updateStudentProfile throws correct Exceptions for Regex violations")
     @Test
     public void updateStudentProfileTest() {
 
@@ -98,7 +99,7 @@ public class ProfileControlTest {
 
     }
 
-    @DisplayName("Profile Control updateProfile throws the correct Exceptions")
+    @DisplayName("updateCompanyProfile throws correct Exceptions for Regex violations")
     @Test
     public void updateCompanyProfileRegexTest() {
         assertThrows(CompanyDoesNotMatchRegexException.class, () -> profileControl.editCompany(companyDTO, "wrongregex1", "test", "test", "11111", "test", "test", "1", "test@test.test", "01234567890", "", "", "", "", "", "", null));
@@ -109,6 +110,48 @@ public class ProfileControlTest {
         assertThrows(HouseNumberDoesNotMatchRegexException.class, () -> profileControl.editCompany(companyDTO, "test", "test", "test", "11111", "test", "test", "wrongregex1", "test@test.test", "01234567890", "", "", "", "", "", "", null));
         assertThrows(EmailDoesNotMatchRegexException.class, () -> profileControl.editCompany(companyDTO, "test", "test", "test", "11111", "test", "test", "1", "wrongregex1", "01234567890", "", "", "", "", "", "", null));
         assertThrows(PhoneNumberDoesNotMatchRegexException.class, () -> profileControl.editCompany(companyDTO, "test", "test", "test", "11111", "test", "test", "1", "test@test.test", "wrongregex1", "", "", "", "", "", "", null));
+
+    }
+
+    @SneakyThrows
+    @DisplayName("updateCompanyProfile correctly updates Profile")
+    @Test
+    public void updateCompanyProfileDoesUpdateTest(){
+        profileControl.editCompany(companyDTO, "testname","testind", "testdesc", "11111", "testtown", "teststreet", "1", "test@test.test", "01234567890", "testLI", "testXI", "testTwitter", "testIN", "testFB", "testTT", null);
+        assertEquals("testname", companyDTO.getName());
+        assertEquals("testind", companyDTO.getIndustry());
+        assertEquals("testdesc", companyDTO.getDescription());
+        assertEquals("11111", companyDTO.getPostalCode());
+        assertEquals("testtown", companyDTO.getTown());
+        assertEquals("teststreet", companyDTO.getStreet());
+        assertEquals("1", companyDTO.getHouseNumber());
+        assertEquals("test@test.test", companyDTO.getEmail());
+        assertEquals("01234567890", companyDTO.getPhone_number());
+        assertEquals("testLI", companyDTO.getSocialMediaLinkedIn());
+        assertEquals("testXI", companyDTO.getSocialMediaXing());
+        assertEquals("testTwitter", companyDTO.getSocialMediaX());
+        assertEquals("testIN", companyDTO.getSocialMediaInstagram());
+        assertEquals("testFB", companyDTO.getSocialMediaFacebook());
+        assertEquals("testTT", companyDTO.getSocialMediaTikTok());
+
+    }
+
+    @SneakyThrows
+    @DisplayName("updateStudentProfile correctly updates Profile")
+    @Test
+    public void updateStudentProfileDoesUpdateTest(){
+        profileControl.editStudent(studentDTO, "testFname","testLname", "testStudi",LocalDate.now().minusDays(1) , "testdesc", null, "test@test.test", "01234567890", "testStreet", "1", "11111", "testTown", null);
+        assertEquals("testFname", studentDTO.getFirstName());
+        assertEquals("testLname", studentDTO.getLastName());
+        assertEquals("testStudi", studentDTO.getDegreeProgram());
+        assertEquals(LocalDate.now().minusDays(1), studentDTO.getDateOfBirth());
+        assertEquals("testdesc", studentDTO.getDescription());
+        assertEquals("test@test.test", studentDTO.getEmail());
+        assertEquals("01234567890", studentDTO.getPhone_number());
+        assertEquals("testStreet", studentDTO.getStreet());
+        assertEquals("1", studentDTO.getHouseNumber());
+        assertEquals("11111", studentDTO.getPostalCode());
+        assertEquals("testTown", studentDTO.getTown());
 
     }
 }
