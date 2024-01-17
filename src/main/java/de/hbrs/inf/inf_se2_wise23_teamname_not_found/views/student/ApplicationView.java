@@ -27,7 +27,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 
@@ -41,15 +40,12 @@ import java.util.regex.Pattern;
 public class ApplicationView extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
 
     private final AdvertisementRepository advertisementRepository;
-
     private final ApplicationControl applicationControl;
-
-    @Autowired
     private final ChatControl chatControl;
 
     @Override
     public String getPageTitle() {
-        return this.getTranslation("view.CreateAdvertisementView.title");
+        return this.getTranslation("view.ApplicationView.title");
     }
 
     @Override
@@ -73,52 +69,52 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
         Binder<StudentDTO> binder = new Binder<>(StudentDTO.class);
 
         H2 title = new H2();
-        title.setText("Bewerbung zum " + advertisement.getTitle());
+        title.setText(this.getTranslation("view.ApplicationView.application.title", advertisement.getTitle()));
 
         TextField firstName = new TextField();
         firstName.setReadOnly(true);
-        firstName.setLabel("Vorname");
+        firstName.setLabel(this.getTranslation("view.ApplicationView.application.givenName"));
         binder.forField(firstName)
                 .bind(StudentDTO::getFirstName, null);
 
         TextField lastName = new TextField();
         lastName.setReadOnly(true);
-        lastName.setLabel("Nachname");
+        lastName.setLabel(this.getTranslation("view.ApplicationView.application.surname"));
         binder.forField(lastName)
                 .bind(StudentDTO::getLastName, null);
 
         TextField degreeProgramme = new TextField();
         degreeProgramme.setReadOnly(true);
-        degreeProgramme.setLabel("Studiengang");
+        degreeProgramme.setLabel(this.getTranslation("view.ApplicationView.application.degreeProgram"));
         binder.forField(degreeProgramme)
                 .bind(StudentDTO::getDegreeProgram, null);
 
         TextField email = new TextField();
         email.setReadOnly(true);
-        email.setLabel("Email");
+        email.setLabel(this.getTranslation("view.ApplicationView.application.email"));
         binder.forField(email)
                 .bind(StudentDTO::getEmail, null);
 
         TextField telephoneNumber = new TextField();
         telephoneNumber.setReadOnly(true);
-        telephoneNumber.setLabel("Telefonnummer");
+        telephoneNumber.setLabel(this.getTranslation("view.ApplicationView.application.phone"));
         binder.forField(telephoneNumber)
                 .bind(StudentDTO::getPhone_number, null);
 
         TextArea applicationLetter = new TextArea();
         applicationLetter.setRequired(true);
-        applicationLetter.setLabel("Bewerbungsschreiben");
+        applicationLetter.setLabel(this.getTranslation("view.ApplicationView.application.application"));
         applicationLetter.setWidth("100%");
 
         Button apply = new Button();
 
-        apply.setText("Bewerben");
+        apply.setText(this.getTranslation("view.ApplicationView.application.button.apply"));
         apply.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         apply.addClickListener(event -> {
             Set<ApplicationError> errors = this.applicationControl.apply((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER), advertisementID, applicationLetter.getValue(), null);
 
             if(errors.isEmpty()) {
-                var msg = String.format("Vielen Dank %s %s für ihre Bewerbung auf die Anzeige %s. Wir werden uns bei Ihnen melden.",  student.getFirstName(), student.getLastName(), advertisement.getTitle());
+                String msg = String.format(this.getTranslation("view.ApplicationView.application.message.success", student.getFirstName(), student.getLastName(), advertisement.getTitle()));
                 chatControl.sendMessage(msg, advertisement.getCompany().getUser(), chatControl.getPeerUser2(student.getUserId()));
                 UI.getCurrent().navigate(MainView.class);
                 return;
@@ -133,23 +129,13 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
                     UI.getCurrent().navigate(MainView.class);
                 }
 
-                if(error.equals(ApplicationError.Subject_IS_EMPTY)) {
-                    applicationLetter.setErrorMessage("Empty Subject");
-                    applicationLetter.setInvalid(true);
-                }
-
                 if(error.equals(ApplicationError.DESCRIPTION_IS_EMPTY)) {
-                    applicationLetter.setErrorMessage("Empty Description");
+                    applicationLetter.setErrorMessage(this.getTranslation("view.ApplicationView.application.error.noDescription"));
                     applicationLetter.setInvalid(true);
                 }
 
                 if(error.equals(ApplicationError.Already_Applied)) {
-                    applicationLetter.setErrorMessage("Already Applied");
-                    applicationLetter.setInvalid(true);
-                }
-
-                if(error.equals(ApplicationError.No_cV_found)) {
-                    applicationLetter.setErrorMessage("No cV found");
+                    applicationLetter.setErrorMessage(this.getTranslation("view.ApplicationView.application.error.alreadyApplied"));
                     applicationLetter.setInvalid(true);
                 }
             }
