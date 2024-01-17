@@ -1,6 +1,7 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company;
 
 import com.vaadin.flow.component.Composite;
+import com.vaadin.flow.component.html.*;
 import com.vaadin.flow.router.Route;
 
 import com.vaadin.flow.component.avatar.Avatar;
@@ -8,10 +9,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.*;
 
 
 import com.vaadin.flow.component.dependency.Uses;
-import com.vaadin.flow.component.html.H1;
-import com.vaadin.flow.component.html.H6;
-import com.vaadin.flow.component.html.Hr;
-import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -20,10 +17,36 @@ import com.vaadin.flow.theme.lumo.LumoUtility.Gap;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import com.vaadin.flow.component.details.Details;
-import com.vaadin.flow.component.html.Span;
-
-
-
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.avatar.Avatar;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.server.StreamResource;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
+import com.vaadin.flow.component.applayout.AppLayout;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.ChatView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.AppCompanyView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyMainView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.AppStudentView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.textfield.TextArea;
+import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.Route;
+import com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment;
 
 
 
@@ -37,6 +60,7 @@ public class CompanyProfil2View extends Composite<VerticalLayout> {
     VerticalLayout layoutColumn2 = new VerticalLayout();
     Avatar avatar = new Avatar(); // Bild vom Unternehmen
     H1 h1 = new H1();
+    H4 h4 = new  H4();
     H6 h6 = new H6();
     Hr hr = new Hr();
     Paragraph textMedium = new Paragraph();
@@ -86,13 +110,33 @@ public class CompanyProfil2View extends Composite<VerticalLayout> {
     //buttonSecondary.setText("Button");
     layoutColumn2.setAlignSelf(FlexComponent.Alignment.CENTER, details);
     details.setWidth("min-content");
-//Bewertung muss noch hinzugefügt werden
-    /*ratingStars = new Rating();
-    ratingStars.setMax(5); // Setzen Sie die maximale Anzahl von Sternen
-    add(ratingStars);*/
 
 
+    Image stern1 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
+    Image stern2 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
+    Image stern3 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
+    Image stern4 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
+    Image stern5 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
+    Image stern21 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
+    Image stern22 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
+    Image stern23 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
+    Image stern24 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
+    Image stern25 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
 
+    //DIE BEWERTUNG VON STERNEN
+    h4.setText("4.2");
+
+
+    HorizontalLayout header_buttons = new HorizontalLayout();
+    stern1.setWidth("35px");
+    stern2.setWidth("35px");
+    stern3.setWidth("35px");
+    stern4.setWidth("35px");
+    stern5.setWidth("35px");
+
+    header_buttons.add(stern1,stern2, stern3, stern4,  stern4,stern5, h4);
+    //header_buttons.setAlignItems(Alignment.END);
+    layoutColumn2.setAlignSelf(FlexComponent.Alignment.CENTER, header_buttons);
 
     layoutRow.setWidthFull();
     layoutColumn2.setFlexGrow(1.0, layoutRow);
@@ -116,8 +160,8 @@ public class CompanyProfil2View extends Composite<VerticalLayout> {
     layoutColumn2.add(layoutRow);
     layoutColumn2.add(hr2);
     layoutColumn2.add(layoutRow2);
+    layoutColumn2.add(header_buttons);
     layoutColumn2.add(hr5);
-
 
 
 
