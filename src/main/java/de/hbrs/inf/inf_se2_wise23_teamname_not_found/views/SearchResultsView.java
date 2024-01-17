@@ -18,18 +18,12 @@ import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.EmptySearchException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.AdvertisementDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneId;
-import java.time.temporal.ChronoUnit;
-import java.time.temporal.TemporalUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -84,7 +78,17 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         Grid<AdvertisementDTO> advertisementGrid = new Grid<>();
         advertisementGrid.setSelectionMode(Grid.SelectionMode.NONE);
 
-        advertisementGrid.addColumn(AdvertisementDTO::getAdvertisement_category_name).setHeader("Kategorie").setAutoWidth(true).setFlexGrow(0);
+        String[] categories = {this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"),
+                this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"),
+                this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis")
+        };
+
+        advertisementGrid.addColumn(advertisementDTO -> {
+            if(advertisementDTO.getAdvertisement_category_name() == 0) {
+                return categories[0];
+            }
+                return advertisementDTO.getAdvertisement_category_name() == 1 ? categories[1] : categories[2];
+        }).setHeader("Kategorie").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addColumn(AdvertisementDTO::getTitle).setHeader("Titel").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addColumn(advertisementDTO -> advertisementDTO.getCompany().getName()).setHeader("Unternehmen").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addColumn(AdvertisementDTO -> AdvertisementDTO.getCompany().getTown()).setHeader("Standort").setAutoWidth(true).setFlexGrow(0);
