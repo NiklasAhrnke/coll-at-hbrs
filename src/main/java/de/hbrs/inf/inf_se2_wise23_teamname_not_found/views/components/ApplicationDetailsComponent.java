@@ -6,19 +6,13 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.Label;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.RouteParameters;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.ChatView;
 
-import javax.validation.constraints.Email;
 import java.util.Objects;
-import java.util.UUID;
 
 public class ApplicationDetailsComponent {
 
@@ -107,7 +101,8 @@ public class ApplicationDetailsComponent {
         Button answer = new Button("Antworten");
         answer.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         answer.addClickListener(event -> {
-            UI.getCurrent().navigate("chat/" + application.getStudent().getUserId());
+            var param = new RouteParameters("peerUUID", String.valueOf(application.getStudent().getUserId()));
+            UI.getCurrent().navigate(ChatView.class, param);
             applicationDetails.close();
         });
 
