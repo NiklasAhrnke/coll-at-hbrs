@@ -112,30 +112,27 @@ public class CompanyProfil2View extends Composite<VerticalLayout> {
     details.setWidth("min-content");
 
 
-    Image stern1 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
-    Image stern2 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
-    Image stern3 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
-    Image stern4 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
-    Image stern5 = new Image("themes/my-theme/se.svg", "stern_ohne_füllung");
-    Image stern21 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
-    Image stern22 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
-    Image stern23 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
-    Image stern24 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
-    Image stern25 = new Image("themes/my-theme/se2.svg", "stern_mit_füllung");
+
 
     //DIE BEWERTUNG VON STERNEN
+
     h4.setText("4.2");
 
 
-    HorizontalLayout header_buttons = new HorizontalLayout();
-    stern1.setWidth("35px");
-    stern2.setWidth("35px");
-    stern3.setWidth("35px");
-    stern4.setWidth("35px");
-    stern5.setWidth("35px");
 
-    header_buttons.add(stern1,stern2, stern3, stern4,  stern4,stern5, h4);
-    //header_buttons.setAlignItems(Alignment.END);
+    HorizontalLayout header_buttons = new HorizontalLayout();
+    Image leer1 = new Image("themes/my-theme/star-o.svg", "star");
+    Image leer2 = new Image("themes/my-theme/star-o.svg", "star");
+    Image leer3 = new Image("themes/my-theme/star-o.svg", "star");
+    Image leer4 = new Image("themes/my-theme/star-o.svg", "star");
+    Image leer5 = new Image("themes/my-theme/star-o.svg", "star");
+    Image voll = new Image("themes/my-theme/star.svg", "star2");
+    Image halbvoll = new Image("themes/my-theme/star-half-left-o.svg", "star3");
+
+
+
+    header_buttons.add(leer1,leer2,leer3,leer4,leer5,h4);
+
     layoutColumn2.setAlignSelf(FlexComponent.Alignment.CENTER, header_buttons);
 
     layoutRow.setWidthFull();
