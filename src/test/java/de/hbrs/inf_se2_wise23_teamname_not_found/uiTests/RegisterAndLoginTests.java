@@ -1,7 +1,9 @@
 package de.hbrs.inf_se2_wise23_teamname_not_found.uiTests;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.InfSe2Wise23TeamnameNotFoundApplication;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import io.github.bonigarcia.seljup.SeleniumJupiter;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,6 +14,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -20,6 +23,7 @@ import java.security.SecureRandom;
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
 @ExtendWith(SeleniumJupiter.class)
@@ -34,11 +38,25 @@ public class RegisterAndLoginTests {
     protected String email = "";
     protected String password = "";
 
+    @Autowired
+    protected UserRepository userRepository;
+
     @BeforeEach
     public void setup() {
         username = "testUser" + random.nextInt(0, Integer.MAX_VALUE);
         email = username + "@h-brs.de";
         password = "test" + random.nextInt(0, Integer.MAX_VALUE) + "!";
+    }
+
+    @AfterEach
+    public void teardown() {
+        var user = userRepository.findUserByUsername(username);
+        user.setDeprecated(true);
+        userRepository.save(user);
+
+        username = "";
+        email = "";
+        password = "";
     }
 
     protected final WebDriver driver;
