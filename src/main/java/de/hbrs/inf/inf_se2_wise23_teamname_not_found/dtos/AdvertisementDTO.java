@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Data
@@ -14,9 +15,8 @@ import java.util.UUID;
 public class AdvertisementDTO {
     private UUID advertisementID;
     private String title;
-
-    private Instant creationDate;
-    private Instant startOffDate;
+    private LocalDate creationDate;
+    private LocalDate startOffDate;
     private ContactDTO contact;
     private AddressDTO address;
     private CompanyDTO company;
@@ -29,7 +29,7 @@ public class AdvertisementDTO {
 
     //EmploymentType Attributes
     private EmploymentTypeDTO employmentType;
-    private String employment_type_name;
+    private long employment_type_name;
     private UUID employment_type_id;
 
     //AdvertisementCategory Attributes

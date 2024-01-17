@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
 @Data
 @NoArgsConstructor
@@ -15,5 +16,5 @@ public class ApplicationDTO {
     private String applicationLetter;
     private AdvertisementDTO advertisement;
     private StudentDTO student;
-    private Instant creationDate;
+    private LocalDate creationDate;
 }

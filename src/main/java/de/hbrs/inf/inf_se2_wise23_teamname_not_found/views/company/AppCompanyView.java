@@ -26,6 +26,7 @@ import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
@@ -48,17 +49,18 @@ import java.util.Objects;
 public class AppCompanyView extends Composite<VerticalLayout> {
 
     private final ProfileControl profileControl;
-
+    private final ApplicationControl applicationControl;
     private final AuthenticationService authenticationService;
     private byte[] picture;
 
-    public AppCompanyView(ProfileControl profileControl, AuthenticationService authenticationService) {
+    public AppCompanyView(ProfileControl profileControl, AuthenticationService authenticationService, ApplicationControl applicationControl) {
         this.profileControl = profileControl;
         this.authenticationService = authenticationService;
-
+        this.applicationControl = applicationControl;
 
         CompanyDTO company = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
         List<ApplicationDTO> applicationDTOList = new ArrayList<>();
+        applicationDTOList = applicationControl.getApplicationsOfCompany(company.getCompanyID());
 
         // Tab: Profil
         VerticalLayout profileLayout = new VerticalLayout();

@@ -5,4 +5,5 @@ import lombok.NoArgsConstructor;
 public class SessionKeyStrings {
     public static final String CURRENT_USER = "current_user";
     public static final String USER_ROLE = "user_role";
+    public static final String EDIT_AD_ID = "editingAdWithID";
 }

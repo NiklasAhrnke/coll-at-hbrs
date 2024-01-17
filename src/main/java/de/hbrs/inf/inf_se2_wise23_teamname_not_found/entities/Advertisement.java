@@ -7,6 +7,7 @@ import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -29,10 +30,10 @@ public class Advertisement {
     private AdvertisementCategory advertisementCategory;
 
     @Column(nullable = false)
-    private Instant creationDate;
+    private LocalDate creationDate;
 
     @Column(nullable = false)
-    private Instant startOffDate;
+    private LocalDate startOffDate;
 
     @ManyToOne
     @JoinColumn(nullable = false)

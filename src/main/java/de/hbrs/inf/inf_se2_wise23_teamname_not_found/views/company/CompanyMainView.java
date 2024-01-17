@@ -34,7 +34,7 @@ public class CompanyMainView extends Composite<VerticalLayout> implements HasDyn
     }
 
     public CompanyMainView(AdvertisementControl advertisementControl) {
-
+        System.out.println("HALLO=?");
         //Title
         H2 title = new H2("Meine Anzeigen");
 
@@ -52,7 +52,8 @@ public class CompanyMainView extends Composite<VerticalLayout> implements HasDyn
         advertisementGrid.addComponentColumn(AdvertisementDTO -> {
             Button editButton = new Button("Edit");
             editButton.addClickListener(event -> {
-                //TODO: open EditAdvertismentView
+               UI.getCurrent().getSession().setAttribute(SessionKeyStrings.EDIT_AD_ID, AdvertisementDTO.getAdvertisementID());
+               UI.getCurrent().navigate(EditAdvertisement3View.class);
             });
             return editButton;
         }).setTextAlign(ColumnTextAlign.END);
