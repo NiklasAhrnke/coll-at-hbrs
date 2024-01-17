@@ -48,7 +48,7 @@ public class ReportControlTest {
     @DisplayName("ReportControl report returns empty error set if time between reports is greater then 1 day")
     public void testReportEmptyReportListTime() {
         List<Report> reports = List.of(new Report(null, reportee, reporter, LocalDateTime.now().minusDays(1)));
-        Mockito.when(reportRepository.findReportsByReporteeAndAndReporter(reportee.getUserId(), reporter.getUserId())).thenReturn(reports);
+        Mockito.when(reportRepository.findReportsByReportee_UserIdAndReporter_UserId(reportee.getUserId(), reporter.getUserId())).thenReturn(reports);
         Set<ReportError> errors = EnumSet.noneOf(ReportError.class);
         assertEquals(errors, reportControl.report(reportee, reporter));
     }
@@ -57,7 +57,7 @@ public class ReportControlTest {
     @DisplayName("ReportControl report returns error set containing ALREADY_REPORTED if time between reports is less than 1 day")
     public void testReportAlreadyReported() {
         List<Report> reports = List.of(new Report(null, reportee, reporter, LocalDateTime.now()));
-        Mockito.when(reportRepository.findReportsByReporteeAndAndReporter(reportee.getUserId(), reporter.getUserId())).thenReturn(reports);
+        Mockito.when(reportRepository.findReportsByReportee_UserIdAndReporter_UserId(reportee.getUserId(), reporter.getUserId())).thenReturn(reports);
         Set<ReportError> errors = EnumSet.noneOf(ReportError.class);
         errors.add(ReportError.ALREADY_REPORTED);
         assertEquals(errors, reportControl.report(reportee, reporter));
