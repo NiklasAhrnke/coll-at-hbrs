@@ -3,6 +3,7 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import net.bytebuddy.asm.Advice;
 import org.hibernate.annotations.Type;
 
 import javax.persistence.*;
@@ -41,5 +42,5 @@ public class Application {
     private Student student;
 
     @Column(nullable = false)
-    private Instant creationDate;
+    private LocalDate creationDate;
 }

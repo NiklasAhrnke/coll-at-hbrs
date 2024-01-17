@@ -24,6 +24,7 @@ import org.springframework.stereotype.Component;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -106,7 +107,7 @@ public class ApplicationControl {
             return errors;
         }
 
-        Application application = new Application(null, advertisement.getTitle(), curriculumVitae, applicationLetter, advertisement, student, Instant.now());
+        Application application = new Application(null, advertisement.getTitle(), curriculumVitae, applicationLetter, advertisement, student, LocalDate.now());
 
         this.applicationRepository.save(application);
 
