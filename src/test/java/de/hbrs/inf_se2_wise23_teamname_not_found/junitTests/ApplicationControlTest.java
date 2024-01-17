@@ -72,7 +72,7 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(false);
-        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
+        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), LocalDate.now(), LocalDate.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
         assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(curriculumVitaeRepository, times(1)).save(Mockito.any());
     }
@@ -84,7 +84,7 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(true);
-        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
+        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), LocalDate.now(), LocalDate.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
         assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(curriculumVitaeRepository, times(1)).findCurriculumVitaeByHash(Mockito.any());
     }
@@ -96,7 +96,7 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(true);
-        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
+        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), LocalDate.now(), LocalDate.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
         assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(applicationRepository, times(1)).save(Mockito.any());
     }
@@ -106,8 +106,8 @@ public class ApplicationControlTest {
     public void testGetApplicationsOfCompany(){
         List<ApplicationDTO> applicationDTOS = new ArrayList<>();
         List<Application> applications = new ArrayList<>();
-        Application application = new Application(new UUID(12,12),"", new CurriculumVitae(), "", new Advertisement(), new Student(new UUID(12,12), "", "",  "", LocalDate.now(), 1, new User(new UUID(12, 12), "", "", "", null, false, new Contact(), new Address()), new CurriculumVitae()), Instant.now());
-        application.setAdvertisement( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
+        Application application = new Application(new UUID(12,12),"", new CurriculumVitae(), "", new Advertisement(), new Student(new UUID(12,12), "", "",  "", LocalDate.now(), 1, new User(new UUID(12, 12), "", "", "", null, false, new Contact(), new Address()), new CurriculumVitae()), LocalDate.now());
+        application.setAdvertisement( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), LocalDate.now(), LocalDate.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
         ApplicationDTO applicationDTODTO =  ApplicationFactory.createApplicationDTO(application);
         applicationDTOS.add(applicationDTODTO);
         applications.add(application);

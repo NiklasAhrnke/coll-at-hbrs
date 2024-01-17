@@ -31,6 +31,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout
 
 import javax.annotation.security.RolesAllowed;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Route(value = "CreateAdvertisement", layout = MainLayout.class)
@@ -112,7 +113,7 @@ public class CreateAdvertisementView extends Composite<VerticalLayout> implement
 
         createAdvertisementButton.addClickListener(e -> {
             CompanyDTO currentUser = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
-            advertisementControl.createAdvertisement(currentUser, null, AdvertisementFactory.getIndex(categories,advertisementType), jobTitle.getValue(), LocalDateTime.now(), start_off_date.getValue(), qualifications.getValue(),
+            advertisementControl.createAdvertisement(currentUser, null, AdvertisementFactory.getIndex(categories,advertisementType), jobTitle.getValue(), LocalDate.now(), start_off_date.getValue(), qualifications.getValue(),
                     work_description.getValue(), benefits.getValue(), work_hours.getValue(), Double.parseDouble(min_salary.getValue()), Double.parseDouble(max_salary.getValue()), AdvertisementFactory.getIndex(employment_types,employmentType));
             UI.getCurrent().navigate(CompanyMainView.class);
         });

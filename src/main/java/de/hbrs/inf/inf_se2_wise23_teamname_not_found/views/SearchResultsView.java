@@ -26,7 +26,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -85,9 +88,9 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisementGrid.addColumn(AdvertisementDTO::getTitle).setHeader("Titel").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addColumn(advertisementDTO -> advertisementDTO.getCompany().getName()).setHeader("Unternehmen").setAutoWidth(true).setFlexGrow(0);
         advertisementGrid.addColumn(AdvertisementDTO -> AdvertisementDTO.getCompany().getTown()).setHeader("Standort").setAutoWidth(true).setFlexGrow(0);
-        advertisementGrid.addColumn(advertisementDTO -> {
-            return  "vor " + ChronoUnit.HOURS.between(advertisementDTO.getCreationDate(), Instant.now()) + " Stunden";
-        }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);
+        /*advertisementGrid.addColumn(advertisementDTO -> {
+            return  "vor " + ChronoUnit.HOURS.between(advertisementDTO.getCreationDate().atStartOfDay(ZoneId.systemDefault()), Instant.now()) + " Stunden";
+        }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);*/
 
 
         advertisementGrid.addComponentColumn(item -> {

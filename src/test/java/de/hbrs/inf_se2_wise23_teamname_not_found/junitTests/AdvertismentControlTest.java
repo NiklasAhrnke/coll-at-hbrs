@@ -80,7 +80,7 @@ public class AdvertismentControlTest {
         Company company1 = new Company( new UUID(12, 12), "test", "test", "test","test", "test", "test", "test", "test", (double)1, 1, new User());
         Mockito.when(advertisementCategoryRepository.findAdvertisementCategoriesByName(1)).thenReturn(advertisementCategory);
         Mockito.when(companyRepository.findCompanyByCompanyId(company.getCompanyID())).thenReturn(company1);
-        advertisementControl.createAdvertisement(company, new UUID(12, 12), 1, "test", LocalDateTime.now(), LocalDate.now(), "test", "test", "test", "test", 1, 1, 1);
+        advertisementControl.createAdvertisement(company, new UUID(12, 12), 1, "test", LocalDate.now(), LocalDate.now(), "test", "test", "test", "test", 1, 1, 1);
         verify(advertisementRepository, Mockito.times(1)).save(ArgumentMatchers.any(Advertisement.class));
     }
 

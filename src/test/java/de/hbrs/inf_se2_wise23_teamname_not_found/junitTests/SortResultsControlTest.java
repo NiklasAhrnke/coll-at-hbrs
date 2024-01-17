@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
+import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -38,13 +38,13 @@ public class SortResultsControlTest {
         unsortedAdvertisementDTOS.add(advertisementDTO4);
     }
 
-    @DisplayName("sortByAlphabeticalOrder sorts the given list by alphabetical order and returns sorted list when given sorted list")
+    @DisplayName("sortByCreationTime sorts the given list in order of creation and returns sorted list when given sorted list")
     @Test
     void testSortByCreationDate(){
-        advertisementDTO1.setCreationDate(Instant.now());
-        advertisementDTO2.setCreationDate(Instant.now().minusSeconds(1));
-        advertisementDTO3.setCreationDate(Instant.now().minusSeconds(2));
-        advertisementDTO4.setCreationDate(Instant.now().plusSeconds(1));
+        advertisementDTO1.setCreationDate(LocalDate.now().minusDays(1));
+        advertisementDTO2.setCreationDate(LocalDate.now().minusDays(2));
+        advertisementDTO3.setCreationDate(LocalDate.now().minusDays(3));
+        advertisementDTO4.setCreationDate(LocalDate.now());
         sortedAdvertisementDTOS.add(advertisementDTO4);
         sortedAdvertisementDTOS.add(advertisementDTO1);
         sortedAdvertisementDTOS.add(advertisementDTO2);
