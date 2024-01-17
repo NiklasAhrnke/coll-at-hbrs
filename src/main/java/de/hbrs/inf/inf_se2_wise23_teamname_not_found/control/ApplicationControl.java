@@ -44,16 +44,16 @@ public class ApplicationControl {
 
         Pattern pattern = Pattern.compile(PatternType.getUUID_PATTERN());
 
-        if(advertisementUUID == null || !pattern.matcher(advertisementUUID).matches()) {
+        if (advertisementUUID == null || !pattern.matcher(advertisementUUID).matches()) {
             errors.add(ApplicationError.INVALID_ADVERTISEMENT_ID);
             return errors;
         }
 
-        if(!this.advertisementRepository.existsByAdvertisementId(UUID.fromString(advertisementUUID))) {
+        if (!this.advertisementRepository.existsByAdvertisementId(UUID.fromString(advertisementUUID))) {
             errors.add(ApplicationError.Advertisement_Does_Not_Exist);
         }
 
-        if(this.applicationRepository.existsByAdvertisement_AdvertisementIdAndStudent_StudentId(UUID.fromString(advertisementUUID), studentDTO.getStudentId())) {
+        if (this.applicationRepository.existsByAdvertisement_AdvertisementIdAndStudent_StudentId(UUID.fromString(advertisementUUID), studentDTO.getStudentId())) {
             errors.add(ApplicationError.Already_Applied);
         }
 
@@ -63,20 +63,20 @@ public class ApplicationControl {
             errors.add(ApplicationError.Subject_IS_EMPTY);
         }*/
 
-        if(applicationLetter == null || applicationLetter.isEmpty()) {
+        if (applicationLetter == null || applicationLetter.isEmpty()) {
             errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
         }
 
-        if(!errors.isEmpty()) {
+        if (!errors.isEmpty()) {
             return errors;
         }
 
         CurriculumVitae curriculumVitae = null;
 
         //Check if cV was submitted, if not check if Global cV exists. If both Fail -> Error
-        if(cV == null) {
+        if (cV == null) {
             //Check if Global was uploaded
-            if(student.getCurriculumVitae() != null) {
+            if (student.getCurriculumVitae() != null) {
                 curriculumVitae = student.getCurriculumVitae();
             }
 
@@ -93,7 +93,7 @@ public class ApplicationControl {
             }
 
             //Check if same cV exists. If so use that to avoid duplicates in Database
-            if(!this.curriculumVitaeRepository.existsByHash(fileHash)) {
+            if (!this.curriculumVitaeRepository.existsByHash(fileHash)) {
                 CurriculumVitae tmpcV = new CurriculumVitae(null, fileHash, cV);
                 this.curriculumVitaeRepository.save(tmpcV);
                 curriculumVitae = tmpcV;
@@ -103,7 +103,7 @@ public class ApplicationControl {
             }
         }
 
-        if(!errors.isEmpty()) {
+        if (!errors.isEmpty()) {
             return errors;
         }
 
@@ -117,10 +117,11 @@ public class ApplicationControl {
 
     public List<ApplicationDTO> getApplicationsOfCompany(UUID companyID) {
         List<Application> applicationList = this.applicationRepository.findApplicationsByAdvertisement_Company_CompanyId(companyID);
-        List<ApplicationDTO> applicationDTOList = new ArrayList<>();
-        for (Application application : applicationList) {
-            applicationDTOList.add(ApplicationFactory.createApplicationDTO(application));
-        }
-        return applicationDTOList;
+        return ApplicationFactory.createMultipleApplicationDTO(applicationList);
+    }
+
+    public List<ApplicationDTO> getApplicationsOfStudent(UUID studentID) {
+        List<Application> applicationList = this.applicationRepository.findApplicationsByStudent_StudentId(studentID);
+        return ApplicationFactory.createMultipleApplicationDTO(applicationList);
     }
 }
