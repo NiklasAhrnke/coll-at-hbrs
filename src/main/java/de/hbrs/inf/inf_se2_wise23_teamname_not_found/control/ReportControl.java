@@ -3,6 +3,7 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Report;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ReportRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ReportError;
 
 import lombok.AllArgsConstructor;
@@ -17,6 +18,7 @@ import java.util.concurrent.TimeUnit;
 @AllArgsConstructor
 public class ReportControl {
 
+    private final UserRepository userRepository;
     private final ReportRepository reportRepository;
 
     public Set<ReportError> report(User reportee, User reporter) {
@@ -27,7 +29,7 @@ public class ReportControl {
 
         //Cooldown of min 1 Day
         if(!reports.isEmpty()) {
-            if(Duration.between(reports.get(reports.size() - 1), LocalDateTime.now()).toMillis() < TimeUnit.DAYS.toMillis(1)) {
+            if(Duration.between(reports.get(reports.size() - 1), LocalDateTime.now()).toMillis() < TimeUnit.SECONDS.toMillis(5)) {
                 errors.add(ReportError.ALREADY_REPORTED);
             }
         }
@@ -40,6 +42,12 @@ public class ReportControl {
         Report report = new Report(null, reportee, reporter, LocalDateTime.now());
         //Save Report Object to Database
         this.reportRepository.save(report);
+
+        //Check if sum of new Reports is 3 or greater
+        if(reports.size() >= 2) {
+            reportee.setDeprecated(true);
+            this.userRepository.save(reportee);
+        }
 
         return errors;
     }

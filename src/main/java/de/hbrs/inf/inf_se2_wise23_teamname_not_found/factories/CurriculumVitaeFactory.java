@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class CurriculumVitaeFactory {
     public static CurriculumVitae createCurriculumVitae(StudentDTO studentDTO) {
-        return new CurriculumVitae(
+        return studentDTO.getCurriculumVitaeData() == null ? null : new CurriculumVitae(
                 studentDTO.getCurriculumVitaeId(),
                 studentDTO.getHash(),
                 studentDTO.getCurriculumVitaeData()

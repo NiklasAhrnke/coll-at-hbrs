@@ -5,9 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Type;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import javax.persistence.*;
 import java.util.UUID;
 
 @Entity
@@ -19,6 +17,7 @@ public class Address {
     @Id
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID addressId;
 
     @Column(nullable = false, length = 256)

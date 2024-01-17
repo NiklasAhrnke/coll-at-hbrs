@@ -57,7 +57,10 @@ public class LoginControl {
         Address address = addressRepository.findAddressByAddressId(user.getAddress().getAddressId());
         if(this.studentRepository.existsByUserUserId(user.getUserId())) {
             Student student = studentRepository.findStudentByUser_UserId(user.getUserId());
-            CurriculumVitae curriculumVitae = curriculumVitaeRepository.findCurriculumVitaeByCurriculumVitaeId(student.getCurriculumVitae().getCurriculumVitaeId());
+            CurriculumVitae curriculumVitae = null;
+            if(student.getCurriculumVitae() != null) {
+                curriculumVitae = curriculumVitaeRepository.findCurriculumVitaeByCurriculumVitaeId(student.getCurriculumVitae().getCurriculumVitaeId());
+            }
             StudentDTO studentDTO = StudentFactory.createStudentDTO(student, user, contact, address, curriculumVitae);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.CURRENT_USER, studentDTO);
             UI.getCurrent().getSession().setAttribute(SessionKeyStrings.USER_ROLE, Roles.STUDENT);

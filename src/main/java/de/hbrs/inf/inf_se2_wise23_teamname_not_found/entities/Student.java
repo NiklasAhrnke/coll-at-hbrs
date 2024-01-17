@@ -18,6 +18,7 @@ public class Student {
     @Id
     @Column(nullable = false, unique = true)
     @Type(type = "uuid-char")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID studentId;
 
     @Column(nullable = false, length = 64)
@@ -35,11 +36,11 @@ public class Student {
     @Column(nullable = false, unique = true)
     private Integer registrationNumber;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(nullable = false)
     private User user;
 
-    @OneToOne(cascade = CascadeType.PERSIST)
-    @JoinColumn(nullable = false)
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn
     private CurriculumVitae curriculumVitae;
 }

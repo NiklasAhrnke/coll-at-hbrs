@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.registration;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
@@ -21,10 +21,10 @@ import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
-
-import java.util.Optional;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
 
 @Route("profile/create/student")
 @AnonymousAllowed
@@ -73,7 +73,6 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         matriculationNumber.setLabel(this.getTranslation("view.createStudentProfile.matriculationNumber.label"));
         matriculationNumber.setMaxLength(7);
         matriculationNumber.setRequired(true);
-        matriculationNumber.setPattern("^[0-9]{7}$");
         matriculationNumber.setId("matriculationNumberTextField");
 
         TextArea description = new TextArea();
@@ -138,7 +137,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         Upload uploadCV = new Upload(buffer2);
         uploadCV.setDropLabel(new Label(this.getTranslation("view.createStudentProfile.cV.label")));
         uploadCV.setAcceptedFileTypes("application/pdf");
-        uploadProfilePicture.setMaxFileSize(3 * 1024 * 1024);
+        uploadCV.setMaxFileSize(3 * 1024 * 1024);
         uploadCV.addSucceededListener(event -> {
             try {
                 if(buffer2.getInputStream() != null && buffer2.getInputStream().available() > 0) {
@@ -153,6 +152,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
         save.setText(this.getTranslation("view.createStudentProfile.save.text"));
         save.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         save.addClickListener(event -> {
+                    boolean failed = true;
                     try {
                         this.registrationControl.registerStudent(
                                 (ProvisionalUserDTO) UI.getCurrent().getSession().getAttribute("provisionalUserDTO"),
@@ -171,6 +171,7 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
                                 city.getValue(),
                                 cV
                         );
+                        failed = false;
                         this.navigateToMain();
                     } catch (FirstNameDoesNotMatchRegexException firstNameDoesNotMatchRegexException) {
                         firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.firstName"));
@@ -211,6 +212,10 @@ public class CreateStudentProfileView extends Composite<VerticalLayout> implemen
                     } catch (Exception exception) {
                         firstname.setErrorMessage(this.getTranslation("view.createStudentProfile.exception.default"));
                         firstname.setInvalid(true);
+                    } finally {
+                        if(failed) {
+                            NotificationComponent.createNotificationComponent("Registrieren fehlgeschlagen");
+                        }
                     }
         });
         save.setId("saveButton");

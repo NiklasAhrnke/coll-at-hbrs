@@ -19,14 +19,15 @@ public class Report {
     @Id
     @Column(unique = true, nullable = false)
     @Type(type = "uuid-char")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID reportId;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(unique = true, nullable = false, name = "Reportee")
+    @JoinColumn(nullable = false, name = "Reportee")
     private User reportee;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(unique = true, nullable = false, name = "Reporter")
+    @JoinColumn(nullable = false, name = "Reporter")
     private User reporter;
 
     @Column(nullable = false, name = "Timestamp")

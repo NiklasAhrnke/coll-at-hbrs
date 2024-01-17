@@ -1,7 +1,8 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Div;
@@ -12,15 +13,22 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
-
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.EmptySearchException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.SearchResultsView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.annotation.security.RolesAllowed;
+import java.util.List;
 
 @Route(value = "", layout = MainLayout.class)
-@RolesAllowed({Roles.COMPANY,Roles.STUDENT})
+@RolesAllowed({Roles.STUDENT})
 public class MainView extends Composite<VerticalLayout> implements HasDynamicTitle {
-
+    @Autowired
+    SearchControl sc;
     @Override
     public String getPageTitle() {
         return this.getTranslation("view.main.title");
@@ -44,6 +52,14 @@ public class MainView extends Composite<VerticalLayout> implements HasDynamicTit
         searchButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         searchButton.setWidth("10%");
         searchButton.addClickListener(event -> {
+            try {
+                List<AdvertisementDTO> advertisementDTOList = sc.searchResults(searchInput.getValue(), locationInput.getValue());
+                UI.getCurrent().getSession().setAttribute("searchResults", advertisementDTOList);
+                UI.getCurrent().navigate(SearchResultsView.class);
+            } catch (EmptySearchException e) {
+                throw new RuntimeException(e);
+            }
+
             //TODO
         });
         searchButton.setId("searchButton"); // Added ID to the search button

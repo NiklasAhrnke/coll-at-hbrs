@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Arrays;
 import java.util.UUID;
 
 @Data
@@ -11,5 +12,5 @@ import java.util.UUID;
 @AllArgsConstructor
 public class EmploymentTypeDTO {
     private UUID employment_type_id;
-    private String name;
+    private long name;
 }

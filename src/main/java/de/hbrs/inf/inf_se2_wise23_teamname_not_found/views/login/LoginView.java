@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
@@ -17,6 +17,9 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.PasswordD
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserDeprecatedException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.UserNotFoundException;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyMainView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.registration.RegisterView;
 import org.springframework.beans.factory.annotation.Value;
 
 @Route("login")
@@ -86,7 +89,11 @@ public class LoginView extends Composite<VerticalLayout> implements HasDynamicTi
     }
 
     private void navigateToMainPage() {
-        UI.getCurrent().navigate(MainView.class);
+        if(UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals("STUDENT")) {
+            UI.getCurrent().navigate(MainView.class);
+        } else {
+            UI.getCurrent().navigate(CompanyMainView.class);
+        }
     }
 
     private void navigateToRegisterPage() {

@@ -6,7 +6,7 @@ import com.vaadin.flow.spring.security.VaadinWebSecurity;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.DelegatingPasswordEncoderFactory;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.TranslationProvider;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.LoginView;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;

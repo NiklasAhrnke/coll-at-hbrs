@@ -1,4 +1,4 @@
-package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
+package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.registration;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.UI;
@@ -19,6 +19,7 @@ import com.vaadin.flow.server.auth.AnonymousAllowed;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ProvisionalUserDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RegistrationControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.login.LoginView;
 
 @Route("register")
 @AnonymousAllowed
@@ -54,7 +55,6 @@ public class RegisterView extends Composite<VerticalLayout> implements HasDynami
 
         PasswordField password = new PasswordField();
         password.setLabel(this.getTranslation("view.register.password.label"));
-        password.setPattern(this.getTranslation("view.register.password.pattern.regexp"));
         password.setMaxLength(512);
         password.setRequired(true);
         password.setId("passwordPasswordField"); // Added ID to the password
