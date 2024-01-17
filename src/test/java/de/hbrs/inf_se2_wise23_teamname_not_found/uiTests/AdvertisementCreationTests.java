@@ -8,7 +8,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
@@ -27,7 +26,7 @@ public class AdvertisementCreationTests extends RegisterAndLoginTests {
     @Order(1)
     public void testCreateJobAdvertisements() {
         // Register and login as a company
-        testRegisterAndLoginUnternehmen();
+        testRegisterCompany();
 
         // Create three job advertisements
         for (int i = 0; i < 3; i++) {

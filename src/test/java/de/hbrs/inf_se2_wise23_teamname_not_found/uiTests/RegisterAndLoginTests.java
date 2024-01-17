@@ -4,7 +4,6 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.InfSe2Wise23TeamnameNotFoun
 import io.github.bonigarcia.seljup.SeleniumJupiter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -57,7 +56,7 @@ public class RegisterAndLoginTests {
 
 
     @Order(1)
-    protected void testRegisterAndLoginStudent() {
+    protected void testRegisterStudent() {
         String host = getHost();
         driver.get(host + "/register");
 
@@ -121,7 +120,7 @@ public class RegisterAndLoginTests {
 
 
     @Order(2)
-    protected void testRegisterAndLoginUnternehmen() {
+    protected void testRegisterCompany() {
         String host = getHost();
         driver.get(host + "/register");
 
@@ -177,6 +176,68 @@ public class RegisterAndLoginTests {
         driver.findElement(By.xpath("//*[@id=\"socialMediaTikTokTextField\"]/input")).sendKeys("https://tiktok.com");
         // press submit button
         driver.findElement(By.xpath("//*[@id=\"saveButton\"]")).click();
+
+        // wait until main page is loaded
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("vaadin-icon[icon=\"lumo:bell\"]")));
+
+        assertEquals(host + "/companyMainView", driver.getCurrentUrl());
+    }
+
+    @Order(3)
+    protected void testLoginStudent() {
+        testRegisterStudent();
+
+        // logout
+        driver.findElement(By.cssSelector("vaadin-icon[icon=\"lumo:arrow-right\"]")).click();
+        // confirm modal
+        driver.findElement(By.xpath("//vaadin-dialog-overlay//vaadin-button[1]")).click();
+
+        String host = getHost();
+        driver.get(host + "/login");
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+        // wait until login form is loaded
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-password-field/input")));
+
+        // enter username
+        driver.findElement(By.xpath("//vaadin-text-field/input")).sendKeys(username);
+
+        // enter password
+        driver.findElement(By.xpath("//vaadin-password-field/input")).sendKeys(password);
+
+        // click login button
+        driver.findElement(By.xpath("//vaadin-button")).click();
+
+        // wait until main page is loaded
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("vaadin-icon[icon=\"lumo:bell\"]")));
+
+        assertEquals(host + "/", driver.getCurrentUrl());
+    }
+
+    @Order(4)
+    protected void testLoginCompany() {
+        testRegisterCompany();
+
+        // logout
+        driver.findElement(By.cssSelector("vaadin-icon[icon=\"lumo:arrow-right\"]")).click();
+        // confirm modal
+        driver.findElement(By.xpath("//vaadin-dialog-overlay//vaadin-button[1]")).click();
+
+        String host = getHost();
+        driver.get(host + "/login");
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
+        // wait until login form is loaded
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//vaadin-password-field/input")));
+
+        // enter username
+        driver.findElement(By.xpath("//vaadin-text-field/input")).sendKeys(username);
+
+        // enter password
+        driver.findElement(By.xpath("//vaadin-password-field/input")).sendKeys(password);
+
+        // click login button
+        driver.findElement(By.xpath("//vaadin-button")).click();
 
         // wait until main page is loaded
         wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("vaadin-icon[icon=\"lumo:bell\"]")));

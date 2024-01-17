@@ -21,8 +21,8 @@ public class RegisterAndLoginTestsImpl extends RegisterAndLoginTests {
 
     @Test
     @Override
-    protected void testRegisterAndLoginStudent() {
-        super.testRegisterAndLoginStudent();
+    protected void testRegisterStudent() {
+        super.testRegisterStudent();
 
         // Assert that a company with the given username exists in the database
         Assert.isTrue(studentRepository.findAll().stream()
@@ -32,12 +32,24 @@ public class RegisterAndLoginTestsImpl extends RegisterAndLoginTests {
 
     @Test
     @Override
-    protected void testRegisterAndLoginUnternehmen() {
-        super.testRegisterAndLoginUnternehmen();
+    protected void testRegisterCompany() {
+        super.testRegisterCompany();
 
         // Assert that a company with the given username exists in the database
         Assert.isTrue(companyRepository.findAll().stream()
                         .anyMatch(company -> company.getUser().getUsername().equals(username)),
                 "Company with username " + username + " does not exist in the database");
+    }
+
+    @Test
+    @Override
+    protected void testLoginStudent() {
+        super.testLoginStudent();
+    }
+
+    @Test
+    @Override
+    protected void testLoginCompany() {
+        super.testLoginCompany();
     }
 }
