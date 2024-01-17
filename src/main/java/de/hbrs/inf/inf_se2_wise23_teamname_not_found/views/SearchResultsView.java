@@ -20,6 +20,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.EmptySear
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.AdvertisementDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -87,45 +88,24 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisementGrid.addColumn(advertisementDTO -> {
             return  "vor " + ChronoUnit.HOURS.between(advertisementDTO.getCreationDate(), Instant.now()) + " Stunden";
         }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);
+
+
+        advertisementGrid.addComponentColumn(item -> {
+            Button editButton = new Button("mehr");
+            editButton.addClickListener(e -> {
+                AdvertisementDetailsComponent.createAdvertisementDetailsComponent(item);
+            });
+            return editButton;
+        }).setWidth("150px").setFlexGrow(0);
+
         advertisementGrid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
         advertisementGrid.setAllRowsVisible(true);
 
         advertisementGrid.getStyle().set("margin-top", "50px");
         advertisementGrid.getStyle().set("line-height", "50px");
 
-        advertisementGrid.addItemClickListener(item -> {
-            //example_dialog.open();
-            //TODO: open the respective dialog
-        });
-        AdvertisementDTO[] searchResultsGrid = new AdvertisementDTO [searchResults.size()];
-        int i = 0;
+        advertisementGrid.setItems(searchResults);
 
-            for (AdvertisementDTO advertisementDTO : searchResults) {
-                System.out.println(advertisementDTO.getTitle());
-                CompanyDTO company = new CompanyDTO();
-                company.setName(advertisementDTO.getCompany().getName());
-                company.setTown(advertisementDTO.getAddress().getTown());
-
-                AdvertisementDTO advertisement = new AdvertisementDTO();
-                Long l = (Long) advertisementDTO.getAdvertisementCategory().getName();
-                advertisement.setAdvertisement_category_name(Long.parseLong(l.toString()));
-                advertisement.setTitle(advertisementDTO.getTitle());
-                advertisement.setCompany(company);
-                advertisement.setCreationDate(advertisementDTO.getCreationDate().minusSeconds(3600));
-
-                searchResultsGrid[i++] = advertisement;
-            }
-
-        advertisementGrid.setItems(searchResultsGrid);
-
-
-
-        //TODO: Anzeigen entsprechend der Suche laden und mit .setItems dem Grid hinzufügen
-
-        advertisementGrid.addItemClickListener(item -> {
-           // AdvertisementDetailsComponent.createAdvertisementDetailsComponent(advertisement1);
-            //TODO: open the respective dialog
-        });
 
         //Layouts
         HorizontalLayout searchArea = new HorizontalLayout();

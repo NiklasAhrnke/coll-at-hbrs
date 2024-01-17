@@ -15,10 +15,9 @@ public class EmploymentTypeFactory {
     }
 
     public static EmploymentTypeDTO createEmploymentTypeDTO(EmploymentType employmentType){
-        EmploymentTypeDTO employmentTypeDTO = new EmploymentTypeDTO();
-        employmentTypeDTO.setName(employmentType.getName());
-        employmentTypeDTO.setEmployment_type_id(employmentType.getEmploymentTypeId());
-
-        return employmentTypeDTO;
+        return employmentType == null ? null : new EmploymentTypeDTO(
+                employmentType.getEmploymentTypeId(),
+                employmentType.getName()
+        );
     }
 }

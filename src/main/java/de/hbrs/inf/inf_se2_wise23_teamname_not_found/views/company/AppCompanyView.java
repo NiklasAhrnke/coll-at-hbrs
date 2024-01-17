@@ -1,10 +1,8 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company;
 
 import com.vaadin.flow.component.Composite;
-import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
-import com.vaadin.flow.component.avatar.AvatarVariant;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -17,7 +15,6 @@ import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.component.tabs.TabSheetVariant;
@@ -26,28 +23,23 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
-import com.vaadin.flow.data.provider.DataView;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ProfileControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.ApplicationDetailsComponent;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.NotificationComponent;
 
 import javax.annotation.security.RolesAllowed;
 import java.io.ByteArrayInputStream;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -68,11 +60,7 @@ public class AppCompanyView extends Composite<VerticalLayout> {
 
         CompanyDTO company = (CompanyDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER);
         List<ApplicationDTO> applicationDTOList = new ArrayList<>();
-        try {
-            applicationDTOList = this.applicationControl.getApplicationsOfCompany(company.getCompanyID());
-        } catch(Exception e) {
-            e.printStackTrace();
-        }
+        applicationDTOList = applicationControl.getApplicationsOfCompany(company.getCompanyID());
 
         // Tab: Profil
         VerticalLayout profileLayout = new VerticalLayout();
@@ -360,11 +348,11 @@ public class AppCompanyView extends Composite<VerticalLayout> {
             return creationDate.substring(8,10) + "." + creationDate.substring(5,7) + "." + creationDate.substring(0,4);
         }).setHeader("Eingangsdatum").setSortable(true);
         applicationGrid.addComponentColumn(applicationDTO -> {
-            Button editButton = new Button("Einsehen");
-            editButton.addClickListener(event -> {
-                //TODO: open EditAdvertismentView
+            Button viewButton = new Button("Einsehen");
+            viewButton.addClickListener(event -> {
+                ApplicationDetailsComponent.createApplicationDetailsComponent(applicationDTO);
             });
-            return editButton;
+            return viewButton;
         }).setTextAlign(ColumnTextAlign.CENTER);
         GridListDataView<ApplicationDTO> applicationDataView = applicationGrid.setItems(applicationDTOList);
 

@@ -34,6 +34,7 @@ public class AdvertisementFactory {
 
     public static AdvertisementDTO createAdvertisementDTO(Advertisement advertisement){
         AdvertisementDTO advertisementDTO = new AdvertisementDTO();
+        advertisementDTO.setAdvertisementID(advertisement.getAdvertisementId());
         advertisementDTO.setAdvertisementCategory(AdvertisementCategoryFactory.createAdvertisementCategoryDTO(advertisement.getAdvertisementCategory()));
         advertisementDTO.setAddress(AddressFactory.createAddressDTO(CompanyFactory.createCompanyDTO(advertisement.getCompany(), advertisement.getCompany().getUser(), advertisement.getContact(),advertisement.getAddress())));
         advertisementDTO.setBenefits(advertisement.getBenefits());

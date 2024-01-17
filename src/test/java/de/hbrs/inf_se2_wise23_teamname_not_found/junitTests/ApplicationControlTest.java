@@ -51,7 +51,7 @@ public class ApplicationControlTest {
     public void testApplyIDErrors() {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
         errors.add(ApplicationError.INVALID_ADVERTISEMENT_ID);
-        assertEquals(errors ,applicationControl.apply(new StudentDTO(), null, null, null, null));
+        assertEquals(errors ,applicationControl.apply(new StudentDTO(), null, null, null));
     }
 
     @DisplayName("Test apply method with invalid UUID returns Advertisement_Does_Not_Exist, Already_Applied, Subject_IS_EMPTY and DESCRIPTION_IS_EMPTY errors correctly")
@@ -61,21 +61,8 @@ public class ApplicationControlTest {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
         errors.add(ApplicationError.Advertisement_Does_Not_Exist);
         errors.add(ApplicationError.Already_Applied);
-        errors.add(ApplicationError.Subject_IS_EMPTY);
         errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
-        assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), null, null, null));
-    }
-
-    @DisplayName("Test apply method with no CV returns No_cV_found error")
-    @Test
-    public void testApplyNoCVError() {
-        Mockito.when(applicationRepository.existsByAdvertisement_AdvertisementIdAndStudent_StudentId(Mockito.any(), Mockito.any())).thenReturn(false);
-        Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
-        Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
-        Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
-        errors.add(ApplicationError.No_cV_found);
-        assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", null));
-
+        assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), null, null));
     }
 
     @DisplayName("Test apply method with no errors creates new cv if it does not exist already")
@@ -85,7 +72,8 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(false);
-        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", new byte[0]));
+        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
+        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(curriculumVitaeRepository, times(1)).save(Mockito.any());
     }
 
@@ -96,7 +84,8 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(true);
-        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", new byte[0]));
+        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
+        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(curriculumVitaeRepository, times(1)).findCurriculumVitaeByHash(Mockito.any());
     }
 
@@ -107,7 +96,8 @@ public class ApplicationControlTest {
         Mockito.when(advertisementRepository.existsByAdvertisementId(Mockito.any())).thenReturn(true);
         Mockito.when(studentRepository.findStudentByUser_UserId(Mockito.any())).thenReturn(new Student());
         Mockito.when(curriculumVitaeRepository.existsByHash(Mockito.any())).thenReturn(true);
-        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", "test", new byte[0]));
+        Mockito.when(advertisementRepository.findAdvertisementByAdvertisementId(Mockito.any())).thenReturn( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
+        assertEquals(EnumSet.noneOf(ApplicationError.class) ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), "test", new byte[0]));
         verify(applicationRepository, times(1)).save(Mockito.any());
     }
 
@@ -117,7 +107,7 @@ public class ApplicationControlTest {
         List<ApplicationDTO> applicationDTOS = new ArrayList<>();
         List<Application> applications = new ArrayList<>();
         Application application = new Application(new UUID(12,12),"", new CurriculumVitae(), "", new Advertisement(), new Student(new UUID(12,12), "", "",  "", LocalDate.now(), 1, new User(new UUID(12, 12), "", "", "", null, false, new Contact(), new Address()), new CurriculumVitae()), Instant.now());
-        application.setAdvertisement(new Advertisement(new UUID(12,12), "title", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(), "qualifications", "workDescription", "benefits", "workHours", 0.0, 0.0, new EmploymentType()));
+        application.setAdvertisement( new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType()));
         ApplicationDTO applicationDTODTO =  ApplicationFactory.createApplicationDTO(application);
         applicationDTOS.add(applicationDTODTO);
         applications.add(application);
