@@ -4,6 +4,10 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.EmploymentTypeDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.EmploymentType;
 import lombok.NoArgsConstructor;
 
+import java.util.LinkedList;
+import java.util.List;
+
+
 @NoArgsConstructor
 public class EmploymentTypeFactory {
     public static EmploymentType createEmploymentType(EmploymentTypeDTO employmentTypeDTO) {

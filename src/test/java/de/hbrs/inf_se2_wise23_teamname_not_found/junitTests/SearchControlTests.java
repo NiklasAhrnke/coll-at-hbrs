@@ -16,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -41,7 +42,7 @@ public class SearchControlTests {
     void setup(){
         advertisements = new LinkedList<>();
         advertisementDTOS = new ArrayList<>();
-        advertisement = new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), Instant.now(), Instant.now(), new Contact(), new Address(), new Company(
+        advertisement = new Advertisement(new UUID(12,12), "test", new AdvertisementCategory(), LocalDate.now(), LocalDate.now(), new Contact(), new Address(), new Company(
                 new UUID(12,12), "test", "test", "test", "test", "test", "test", "test", "test", 1.0,1, new User()
         ), "test", "test", "test", "test", 1.0, 1.0, new EmploymentType());
         AdvertisementDTO advertisementDTO = AdvertisementFactory.createAdvertisementDTO(advertisement);
