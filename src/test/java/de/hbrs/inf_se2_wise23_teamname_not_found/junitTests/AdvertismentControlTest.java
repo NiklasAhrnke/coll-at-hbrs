@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.UUID;
@@ -59,24 +58,10 @@ public class AdvertismentControlTest {
         assertEquals(nameList, advertisementControl.getNameList());
     }
 
-    @DisplayName("AdvertisementControl getEmployment returns all employment types")
-    @Test
-    public void testGetEmployment(){
-        List<EmploymentType> employmentList = new LinkedList<>();
-        EmploymentType testEmployment = new EmploymentType();
-        testEmployment.setName(-3);
-        employmentList.add(testEmployment);
-        List<String> employmentNameList = new LinkedList<>();
-        employmentNameList.add("test");
-        Mockito.when(employmentTypeRepository.findAll()).thenReturn(employmentList);
-
-    }
-
     @DisplayName("AdvertisementControl createAdvertisement creates an advertisement correctly")
     @Test
     public void testCreateAdvertisement() throws MaxSalaryInvalidException, DescriptionInvalidException, StartOffDateInvalidException, TitleInvalidException, QualificationsInvalidException, AdvertisementCategoryInvalidException, MinSalarayInvalidException, EmploymentTypeInvalidException, WorkHoursInvalidException {
         AdvertisementCategory advertisementCategory = new AdvertisementCategory(new UUID(12, 12), 1);
-        EmploymentType employmentType = new EmploymentType();
         CompanyDTO company = new CompanyDTO();
         Company company1 = new Company( new UUID(12, 12), "test", "test", "test","test", "test", "test", "test", "test", (double)1, 1, new User());
         Mockito.when(advertisementCategoryRepository.findAdvertisementCategoriesByName(1)).thenReturn(advertisementCategory);
