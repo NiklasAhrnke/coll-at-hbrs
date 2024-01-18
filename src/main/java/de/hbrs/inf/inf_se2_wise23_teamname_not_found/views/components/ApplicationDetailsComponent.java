@@ -5,13 +5,16 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.html.Anchor;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.RouteParameters;
+import com.vaadin.flow.server.StreamResource;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.ChatView;
 
+import java.io.ByteArrayInputStream;
 import java.util.Objects;
 
 public class ApplicationDetailsComponent {
@@ -71,15 +74,27 @@ public class ApplicationDetailsComponent {
         Label spacer = new Label("");
         spacer.setHeight("1em");
 
+        Anchor spaceDownload = new Anchor("", "Lebenslauf herunterladen");
+        spaceDownload.setVisible(false);
+
         //Seventh Row
-        Button downloadCurriculumVitae = new Button("Lebenslauf herunterladen");
+        Button downloadCurriculumVitae = new Button("Download-Link für Lebenslauf erstellen");
         downloadCurriculumVitae.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         downloadCurriculumVitae.addClickListener(event -> {
-            //TODO: Download Lebenslauf
+            StreamResource resource = new StreamResource("lebenslauf.pdf",
+                    () -> {
+                        var data = application.getCurriculumVitae().getCurriculumVitaeData();
+                        return new ByteArrayInputStream(data);
+                    });
+            resource.setContentType("application/pdf");
+            spaceDownload.setHref(resource);
+            spaceDownload.setId("space-link");
+            spaceDownload.setVisible(true);
         });
 
+
         FormLayout dialogLayout = new FormLayout();
-        dialogLayout.add(firstName, lastName, degreeProgram, dateOfBirth, postalCode, town, street, houseNumber, email, phone_number, applicationLetter, spacer, downloadCurriculumVitae);
+        dialogLayout.add(firstName, lastName, degreeProgram, dateOfBirth, postalCode, town, street, houseNumber, email, phone_number, applicationLetter, spacer, downloadCurriculumVitae, spaceDownload);
         dialogLayout.setColspan(firstName, 2);
         dialogLayout.setColspan(lastName, 2);
         dialogLayout.setColspan(degreeProgram, 2);
@@ -90,7 +105,7 @@ public class ApplicationDetailsComponent {
         dialogLayout.setColspan(houseNumber, 1);
         dialogLayout.setColspan(email, 2);
         dialogLayout.setColspan(phone_number, 2);
-        dialogLayout.setColspan(applicationLetter,4 );
+        dialogLayout.setColspan(applicationLetter, 4);
         dialogLayout.setColspan(downloadCurriculumVitae, 4);
         dialogLayout.setResponsiveSteps(new FormLayout.ResponsiveStep("500px", 4));
         dialogLayout.setSizeFull();
@@ -115,8 +130,5 @@ public class ApplicationDetailsComponent {
 
         applicationDetails.setMaxWidth("40%");
         applicationDetails.open();
-
-
     }
-
 }
