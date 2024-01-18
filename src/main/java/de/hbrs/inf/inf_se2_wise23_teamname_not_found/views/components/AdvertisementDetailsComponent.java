@@ -39,11 +39,13 @@ public class AdvertisementDetailsComponent {
         Dialog advertisementDetails = new Dialog();
         advertisementDetails.setHeaderTitle(advertisement.getTitle());
 
+        String[] categories = {"Vollzeit", "Teilzeit", "Minijob"};
+
         //Dialog Content
         //First Row
         HorizontalLayout firstRow = new HorizontalLayout();
         TextField employmentType = new TextField("Arbeitsverhältnis");
-        employmentType.setValue(String.valueOf(advertisement.getEmploymentType().getName()));
+        employmentType.setValue(categories[(int) advertisement.getEmploymentType().getName()]);
         employmentType.setReadOnly(true);
         TextField minSalary = new TextField("Minimum Gehalt");
         minSalary.setValue(advertisement.getMinSalary() == null ? "" : advertisement.getMinSalary().toString() + "€ pro Stunde");

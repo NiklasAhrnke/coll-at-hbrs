@@ -198,7 +198,10 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         }
 
         public boolean test(AdvertisementDTO advertisement) {
-            boolean matchesCategory = matches(Long.toString(advertisement.getAdvertisement_category_name()), category);
+            String[] categories = {"Praktikum", "Berufseinsteiger", "Abschlussarbeit"};
+            System.out.println(category);
+            System.out.println(categories[(int) advertisement.getAdvertisement_category_name()]);
+            boolean matchesCategory = matches(categories[(int) advertisement.getAdvertisement_category_name()], category);
             boolean matchesTitle = matches(advertisement.getTitle(), title);
             boolean matchesCompany = matches(advertisement.getCompany().getName(), company);
             boolean matchesLocation = matches(advertisement.getCompany().getTown(), location);
