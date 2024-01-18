@@ -134,7 +134,7 @@ public class MainLayout extends AppLayout {
         logout.addClassName("pointerClass");
 
         HorizontalLayout header_buttons = new HorizontalLayout();
-        header_buttons.add(avatarContainer, home, chat, notifications, logout);
+        header_buttons.add(home, avatarContainer, chat, notifications, logout);
         header_buttons.setAlignItems(FlexComponent.Alignment.CENTER);
         header_buttons.setId("headerButtonsLayout"); // Added ID to the header buttons layout
 
