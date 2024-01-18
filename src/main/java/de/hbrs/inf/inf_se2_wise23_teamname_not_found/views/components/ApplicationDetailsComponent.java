@@ -91,6 +91,9 @@ public class ApplicationDetailsComponent {
             spaceDownload.setId("space-link");
             spaceDownload.setVisible(true);
         });
+        if(application.getCurriculumVitae() == null) {
+           downloadCurriculumVitae.setVisible(false);
+        }
 
 
         FormLayout dialogLayout = new FormLayout();

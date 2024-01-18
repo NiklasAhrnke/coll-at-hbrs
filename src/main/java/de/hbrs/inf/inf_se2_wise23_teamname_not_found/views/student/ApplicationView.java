@@ -102,7 +102,7 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
                 .bind(StudentDTO::getPhone_number, null);
 
         TextArea applicationLetter = new TextArea();
-        applicationLetter.setRequired(true);
+        applicationLetter.setRequired(false);
         applicationLetter.setLabel(this.getTranslation("view.ApplicationView.application.application"));
         applicationLetter.setWidth("100%");
 
@@ -128,12 +128,7 @@ public class ApplicationView extends Composite<VerticalLayout> implements HasDyn
                 if(error.equals(ApplicationError.Advertisement_Does_Not_Exist)) {
                     UI.getCurrent().navigate(MainView.class);
                 }
-
-                if(error.equals(ApplicationError.DESCRIPTION_IS_EMPTY)) {
-                    applicationLetter.setErrorMessage(this.getTranslation("view.ApplicationView.application.error.noDescription"));
-                    applicationLetter.setInvalid(true);
-                }
-
+                
                 if(error.equals(ApplicationError.Already_Applied)) {
                     applicationLetter.setErrorMessage(this.getTranslation("view.ApplicationView.application.error.alreadyApplied"));
                     applicationLetter.setInvalid(true);
