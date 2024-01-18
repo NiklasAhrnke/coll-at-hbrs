@@ -29,6 +29,8 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.Advertisem
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 
 import javax.annotation.security.RolesAllowed;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -83,6 +85,9 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         Grid<AdvertisementDTO> advertisementGrid = new Grid<>();
         advertisementGrid.setSelectionMode(Grid.SelectionMode.NONE);
 
+        DateTimeFormatter dateTimeFormatterWithoutTime = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
         String[] categories = {this.getTranslation("view.CreateAdvertisementView.advertisementType.internship"),
                 this.getTranslation("view.CreateAdvertisementView.advertisementType.careerStarter"),
                 this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis")
@@ -97,9 +102,10 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         Grid.Column<AdvertisementDTO> titleColumn = advertisementGrid.addColumn(AdvertisementDTO::getTitle).setHeader("Titel").setAutoWidth(true).setFlexGrow(0).setSortable(true);
         Grid.Column<AdvertisementDTO> companyColumn = advertisementGrid.addColumn(advertisementDTO -> advertisementDTO.getCompany().getName()).setHeader("Unternehmen").setAutoWidth(true).setFlexGrow(0).setSortable(true);
         Grid.Column<AdvertisementDTO> locationColumn = advertisementGrid.addColumn(AdvertisementDTO -> AdvertisementDTO.getCompany().getTown()).setHeader("Standort").setAutoWidth(true).setFlexGrow(0).setSortable(true);
-        /*advertisementGrid.addColumn(advertisementDTO -> {
-            return  "vor " + ChronoUnit.HOURS.between(advertisementDTO.getCreationDate().atStartOfDay(ZoneId.systemDefault()), Instant.now()) + " Stunden";
-        }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);*/
+        advertisementGrid.addColumn(advertisement -> {
+            LocalDate localDate = LocalDate.parse(advertisement.getCreationDate().toString(), dateTimeFormatterWithoutTime);
+            return localDate.format(outputFormatter);
+        }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);
 
 
         advertisementGrid.addComponentColumn(item -> {

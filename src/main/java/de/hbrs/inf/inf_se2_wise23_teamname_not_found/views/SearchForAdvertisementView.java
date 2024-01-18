@@ -2,25 +2,34 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.orderedlayout.FlexComponent;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
 import com.vaadin.flow.component.checkbox.CheckboxGroupVariant;
-import com.vaadin.flow.router.Route;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
-import javax.annotation.security.RolesAllowed;
+import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.router.Route;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.SearchControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.EmptySearchException;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import javax.annotation.security.RolesAllowed;
+import java.util.List;
 
 @Route(value = "AnzeigeSuchen", layout = MainLayout.class)
 @RolesAllowed({Roles.COMPANY,Roles.STUDENT})
 public class SearchForAdvertisementView extends Composite<VerticalLayout>{
+    @Autowired
+    SearchControl sc;
  public SearchForAdvertisementView() {
    VerticalLayout layoutColumn2 = new VerticalLayout();
    HorizontalLayout layoutRow = new HorizontalLayout();
@@ -45,7 +54,13 @@ public class SearchForAdvertisementView extends Composite<VerticalLayout>{
    searchButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
    searchButton.setWidth("10%");
    searchButton.addClickListener(event -> {
-     //TODO
+       try {
+           List<AdvertisementDTO> advertisementDTOList = sc.searchResults(searchInput.getValue(), locationInput.getValue());
+           UI.getCurrent().getSession().setAttribute("searchResults", advertisementDTOList);
+           UI.getCurrent().navigate(SearchResultsView.class);
+       } catch (EmptySearchException e) {
+           throw new RuntimeException(e);
+       }
    });
    searchButton.setId("searchButton"); // Added ID to the search button
 
