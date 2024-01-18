@@ -1,8 +1,10 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.ChatMessage;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Notification;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ChatMessageRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.NotificationRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -19,6 +21,8 @@ public class ChatControl {
 
     @Autowired
     ChatMessageRepository chatMessageRepository;
+    @Autowired
+    NotificationRepository notificationRepository;
 
     public User getUserByUsername(String name) {
         return userRepository.findUserByUsername(name);
@@ -65,5 +69,19 @@ public class ChatControl {
         chatMessage.setText(text);
         chatMessage.setTimeStamp(LocalDateTime.now());
         chatMessageRepository.save(chatMessage);
+        createNotification(peer.getUserId(), "Neue Chatnachricht von " + sender.getUsername());
+    }
+
+    private void createNotification(UUID userID, String title) {
+        User user = userRepository.findUserByUserId(userID);
+        Notification notification = new Notification(
+                null,
+                user,
+                title,
+                false,
+                LocalDateTime.now(),
+                "chat"
+        );
+        notificationRepository.save(notification);
     }
 }
