@@ -24,6 +24,8 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ApplicationControl;
@@ -359,7 +361,7 @@ public class AppCompanyView extends Composite<VerticalLayout> {
 
 
         TextField applicationSearch = new TextField();
-        applicationSearch.setWidth("50%");
+        applicationSearch.setWidth("33%");
         applicationSearch.setPlaceholder("Suche");
         applicationSearch.setPrefixComponent(new Icon(VaadinIcon.SEARCH));
         applicationSearch.setValueChangeMode(ValueChangeMode.LAZY);
@@ -379,6 +381,7 @@ public class AppCompanyView extends Composite<VerticalLayout> {
         });
 
         applicationLayout.add(applicationSearch, applicationGrid);
+        applicationLayout.setSizeFull();
 
         /* - - - - - - - - - - - - - - - */
 

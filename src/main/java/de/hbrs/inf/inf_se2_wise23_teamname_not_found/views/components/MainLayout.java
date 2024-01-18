@@ -1,18 +1,28 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components;
 
+import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.GridVariant;
+import com.vaadin.flow.component.grid.dataview.GridListDataView;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.router.RouteParameters;
+import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.server.StreamResource;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.NotificationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Notification;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.H1;
@@ -27,13 +37,17 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.AppStudentVie
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
 
 import java.io.ByteArrayInputStream;
+import java.util.List;
+import java.util.UUID;
 
 public class MainLayout extends AppLayout {
 
     private final AuthenticationService authenticationService;
+    private final NotificationControl notificationControl;
 
-    public MainLayout(AuthenticationService authenticationService) {
+    public MainLayout(AuthenticationService authenticationService, NotificationControl notificationControl) {
         this.authenticationService = authenticationService;
+        this.notificationControl = notificationControl;
         createHeader();
     }
 
@@ -87,11 +101,15 @@ public class MainLayout extends AppLayout {
         notifications.setSize("50px");
         notifications.setColor("#808080");
         notifications.addClickListener(event -> {
-            if (UI.getCurrent().getSession().getAttribute(SessionKeyStrings.USER_ROLE).equals(Roles.STUDENT)) {
-                UI.getCurrent().navigate(MainView.class);
+            UUID userID;
+            if(role.equals(Roles.STUDENT)) {
+                StudentDTO user = (StudentDTO) currentUser;
+                userID = user.getUserId();
             } else {
-                UI.getCurrent().navigate(CompanyMainView.class);
+                CompanyDTO user = (CompanyDTO) currentUser;
+                userID = user.getUserId();
             }
+            showNotificationDialog(this.notificationControl.getAllUnreadNotifications(userID));
         });
         notifications.setId("notificationsIcon"); // Added ID to the notifications icon
         notifications.addClassName("pointerClass");
@@ -159,6 +177,43 @@ public class MainLayout extends AppLayout {
 
         dialogLayout.add(buttonDelete, buttonCancel);
         dialog.add(dialogLayout);
+        dialog.open();
+    }
+
+    private void showNotificationDialog(List<Notification> notificationList) {
+        Dialog dialog = new Dialog();
+        dialog.setCloseOnOutsideClick(false);
+        dialog.setWidth("40%");
+
+        Grid<Notification> notificationGrid = new Grid<>();
+        notificationGrid.setSelectionMode(Grid.SelectionMode.NONE);
+        notificationGrid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
+        notificationGrid.addColumn(Notification::getTitle).setAutoWidth(true);
+        notificationGrid.addColumn(notification -> notification.getDateTime().getDayOfMonth() + "." + notification.getDateTime().getMonthValue() + "." + notification.getDateTime().getYear()).setTextAlign(ColumnTextAlign.END);
+        notificationGrid.setItems(notificationList);
+
+        Button buttonCancel = new Button("Abbrechen");
+        buttonCancel.addClickListener(event -> {
+            if(!notificationList.isEmpty()) {
+                notificationControl.setNotificationListToRead(notificationList);
+            }
+            dialog.close();
+        });
+
+        if(notificationList.isEmpty()) {
+            VerticalLayout verticalLayout = new VerticalLayout();
+            Text text = new Text("Aktuell liegen keine Benachrichtigungen vor");
+            verticalLayout.add(text);
+            verticalLayout.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
+            verticalLayout.setAlignItems(FlexComponent.Alignment.CENTER);
+            dialog.add(verticalLayout);
+        } else {
+            dialog.add(notificationGrid);
+        }
+
+        dialog.add(buttonCancel);
+
+        buttonCancel.setWidthFull();
         dialog.open();
     }
 }
