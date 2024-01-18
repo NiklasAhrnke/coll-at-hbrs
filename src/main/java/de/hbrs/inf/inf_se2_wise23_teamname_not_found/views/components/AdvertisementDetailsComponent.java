@@ -41,10 +41,10 @@ public class AdvertisementDetailsComponent {
         employmentType.setValue(String.valueOf(advertisement.getEmploymentType().getName()));
         employmentType.setReadOnly(true);
         TextField minSalary = new TextField("Minimum Gehalt");
-        minSalary.setValue(advertisement.getMinSalary().toString() + "€ pro Stunde");
+        minSalary.setValue(advertisement.getMinSalary() == null ? "" : advertisement.getMinSalary().toString() + "€ pro Stunde");
         minSalary.setReadOnly(true);
         TextField maxSalary = new TextField("Maximum Gehalt");
-        maxSalary.setValue(advertisement.getMaxSalary().toString() + "€ pro Stunde");
+        maxSalary.setValue(advertisement.getMaxSalary() == null ? "" : advertisement.getMaxSalary().toString() + "€ pro Stunde");
         maxSalary.setReadOnly(true);
         TextField startOffDate = new TextField("Arbeitsbeginn");
         startOffDate.setValue(formatter.format(advertisement.getStartOffDate()));
@@ -61,7 +61,7 @@ public class AdvertisementDetailsComponent {
         workDescription.setReadOnly(true);
         workDescription.setWidthFull();
         TextArea benefits = new TextArea("Vorteile");
-        benefits.setValue(advertisement.getBenefits());
+        benefits.setValue(advertisement.getBenefits() == null ? "" : advertisement.getBenefits());
         benefits.setReadOnly(true);
         benefits.setWidthFull();
 
