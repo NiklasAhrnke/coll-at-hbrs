@@ -1,9 +1,14 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components;
 
+import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
@@ -105,6 +110,20 @@ public class AdvertisementDetailsComponent {
                 if(error.equals(ReportError.USER_ALREADY_DEPRECATED)) {
                     NotificationComponent.createNotificationComponent("Der User wurde bereits gesperrt");
                 }
+            }
+            if(errors.isEmpty()) {
+                Notification errorNotification = new Notification();
+                errorNotification.addThemeVariants(NotificationVariant.LUMO_SUCCESS);
+                Button closeButton = new Button(new Icon("lumo", "cross"));
+                closeButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
+                closeButton.getElement().setAttribute("aria-label", "Close");
+                closeButton.addClickListener(clickEvent -> {
+                    errorNotification.close();
+                });
+                errorNotification.add(new HorizontalLayout(new Div(new Text("Erfolgreich gemeldet"))), closeButton);
+                errorNotification.setPosition(Notification.Position.BOTTOM_END);
+                errorNotification.setDuration(3000);
+                errorNotification.open();
             }
         });
 
