@@ -9,4 +9,5 @@ import java.util.UUID;
 @Component
 public interface AddressRepository extends JpaRepository<Address, UUID> {
     Address findAddressByAddressId(UUID addressId);
+
 }

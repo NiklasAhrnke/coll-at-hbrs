@@ -2,6 +2,8 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company;
 
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.html.*;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.router.*;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
@@ -14,13 +16,18 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.router.Route;
 
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.RatingControl;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.RatingRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.PatternType;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.Roles;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.student.MainView;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import javax.annotation.security.RolesAllowed;
@@ -35,8 +42,13 @@ import java.util.regex.Pattern;
 public class CompanyProfil2View extends Composite<VerticalLayout> implements HasDynamicTitle, BeforeEnterObserver {
 
     private UUID advertisementId;
+    @Autowired
+    private RatingControl ratingControl;
+    private UUID companyId;
 
     private final CompanyRepository companyRepository;
+    @Autowired
+    private RatingRepository ratingRepository;
 
     public CompanyProfil2View(CompanyRepository companyRepository) {
         this.companyRepository = companyRepository;
@@ -84,7 +96,7 @@ public class CompanyProfil2View extends Composite<VerticalLayout> implements Has
         }
 
         H1 h1 = new H1();
-        H4 h4 = new H4();
+        H2 rating_h2 = new H2();
         H6 h6 = new H6();
         Hr hr = new Hr();
         Paragraph textMedium = new Paragraph();
@@ -133,26 +145,69 @@ public class CompanyProfil2View extends Composite<VerticalLayout> implements Has
         details.setWidth("min-content");
 
         //TODO Hier die Stern Icons hin
+        Icon stern1 = VaadinIcon.STAR.create();
+        Icon stern2 = VaadinIcon.STAR.create();
+        Icon stern3 = VaadinIcon.STAR.create();
+        Icon stern4 = VaadinIcon.STAR.create();
+        Icon stern5 = VaadinIcon.STAR.create();
+        stern1.setColor("grey");
+        stern2.setColor("grey");
+        stern3.setColor("grey");
+        stern4.setColor("grey");
+        stern5.setColor("grey");
+        Icon[] sternArray = {stern1, stern2, stern3, stern4, stern5};
         NumberFormat format = new DecimalFormat("#.##");
 
-        //DIE BEWERTUNG VON STERNEN
-        if(company.getRating() < 0) {
-            h4.setText(format.format(0));
+        stern1.addClickListener(iconClickEvent -> {
+            ratingControl.ratingStars(sternArray, 0, ((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER)).getStudentId(), (UUID) advertisementId);
+            rating_h2.setText(format.format(ratingControl.durchschnitt((UUID) advertisementId)));
+        });
+        stern2.addClickListener(iconClickEvent -> {
+            ratingControl.ratingStars(sternArray, 1, ((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER)).getStudentId(), (UUID) advertisementId);
+            rating_h2.setText(format.format(ratingControl.durchschnitt((UUID) advertisementId)));
+        });
+        stern3.addClickListener(iconClickEvent -> {
+            ratingControl.ratingStars(sternArray, 2, ((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER)).getStudentId(), (UUID) advertisementId);
+            rating_h2.setText(format.format(ratingControl.durchschnitt((UUID) advertisementId)));
+        });
+        stern4.addClickListener(iconClickEvent -> {
+            ratingControl.ratingStars(sternArray, 3, ((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER)).getStudentId(), (UUID) advertisementId);
+            rating_h2.setText(format.format(ratingControl.durchschnitt((UUID) advertisementId)));
+        });
+        stern5.addClickListener(iconClickEvent -> {
+            ratingControl.ratingStars(sternArray, 4, ((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER)).getStudentId(), (UUID) advertisementId);
+            rating_h2.setText(format.format(ratingControl.durchschnitt((UUID) advertisementId)));
+        });
 
-        } else {
-            h4.setText(format.format(company.getRating()));
-        }
+        ratingControl.setStars(sternArray, ((StudentDTO) UI.getCurrent().getSession().getAttribute(SessionKeyStrings.CURRENT_USER)).getStudentId(), (UUID) advertisementId);
+
+
+        //DIE BEWERTUNG VON STERNEN
+        rating_h2.setText(format.format(ratingControl.durchschnitt((UUID) advertisementId)));
+
 
         HorizontalLayout header_buttons = new HorizontalLayout();
 
-        /*stern1.setWidth("35px");
-        stern2.setWidth("35px");
-        stern3.setWidth("35px");
-        stern4.setWidth("35px");
-        stern5.setWidth("35px");
 
-        header_buttons.add(stern1, stern2, stern3, stern4, stern4, stern5, h4);*/
-        //header_buttons.setAlignItems(Alignment.END);
+
+
+        stern1.setSize("35px");
+        stern2.setSize("35px");
+        stern3.setSize("35px");
+        stern4.setSize("35px");
+        stern5.setSize("35px");
+
+
+
+
+
+
+
+        header_buttons.add(stern1, stern2, stern3, stern4, stern4, stern5);
+        VerticalLayout rating_section = new VerticalLayout();
+        rating_section.add(header_buttons, rating_h2);
+        rating_section.setAlignItems(FlexComponent.Alignment.CENTER);
+        header_buttons.setAlignItems(FlexComponent.Alignment.END);
         layoutColumn2.setAlignSelf(FlexComponent.Alignment.CENTER, header_buttons);
 
         layoutRow.setWidthFull();
@@ -177,7 +232,7 @@ public class CompanyProfil2View extends Composite<VerticalLayout> implements Has
         layoutColumn2.add(layoutRow);
         layoutColumn2.add(hr2);
         layoutColumn2.add(layoutRow2);
-        layoutColumn2.add(header_buttons);
+        layoutColumn2.add(rating_section);
         layoutColumn2.add(hr5);
     }
 }

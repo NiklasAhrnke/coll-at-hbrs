@@ -11,6 +11,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.RouteParameters;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ReportControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.company.CompanyProfil2View;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ReportError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
@@ -65,9 +66,13 @@ public class AdvertisementDetailsComponent {
         benefits.setWidthFull();
 
         //Third Row
-        TextField company = new TextField("Unternehmen");
-        company.setValue(advertisement.getCompany().getName());
-        company.setReadOnly(true);
+        Button company = new Button("Profil anzeigen von " + advertisement.getCompany().getName());
+        company.addClickListener(event -> {
+            var companyId = String.valueOf(advertisement.getCompany().getCompanyID());
+            UI.getCurrent().navigate(CompanyProfil2View.class, new RouteParameters("companyId", companyId));
+            advertisementDetails.close();
+        });
+
 
         VerticalLayout dialogLayout = new VerticalLayout();
         dialogLayout.add(firstRow, qualifications, workDescription, benefits, company);
@@ -106,5 +111,9 @@ public class AdvertisementDetailsComponent {
         advertisementDetails.getFooter().add(report, back, apply);
 
         advertisementDetails.open();
+
+
+
     }
+
 }
