@@ -28,7 +28,8 @@ public class InfSe2Wise23TeamnameNotFoundApplication extends SpringBootServletIn
 
     @Override
     public void configurePage(AppShellSettings settings) {
-        settings.addFavIcon("icon", "static/images/Logo.png", "1200x1200");
+        settings.addFavIcon("icon", "themes/my-theme/HBRS_Logo.svg", "44x44");
+        settings.addFavIcon("icon", "themes/my-theme/HBRS_logo.png", "1000x1000");
         AppShellConfigurator.super.configurePage(settings);
     }
 }

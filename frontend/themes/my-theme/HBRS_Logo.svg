@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+        version="1.1"
+        id="Ebene_1"
+        x="0px"
+        y="0px"
+        width="44"
+        height="44"
+        viewBox="0 0 44 44"
+        xml:space="preserve"
+        xmlns="http://www.w3.org/2000/svg">
+    <style
+            type="text/css"
+            id="style1">
+	.st0{fill:#FFFFFF;}
+	.st1{fill:#009EE0;}
+	.st2{fill:none;}
+</style>
+
+    <g
+            id="g2">
+	<circle
+            class="st1"
+            cx="33.599998"
+            cy="22"
+            r="8.3000002"
+            id="circle1"/>
+        <path
+                class="st1"
+                d="m 10.4,13.7 c -4.6,0 -8.3,3.7 -8.3,8.3 0,4.6 3.7,8.3 8.3,8.3 4.6,0 8.3,-3.7 8.3,-8.3 0,-4.6 -3.7,-8.3 -8.3,-8.3 z m 0.1,13.2 c -2.7,0 -4.9,-2.2 -4.9,-4.9 0,-2.7 2.2,-4.9 4.9,-4.9 2.7,0 4.9,2.2 4.9,4.9 0,2.7 -2.2,4.9 -4.9,4.9 z"
+                id="path1"/>
+        <circle
+                class="st2"
+                cx="10.5"
+                cy="22"
+                r="4.9000001"
+                id="circle2"
+                style="fill:none;fill-opacity:1"/>
+</g>
+</svg>

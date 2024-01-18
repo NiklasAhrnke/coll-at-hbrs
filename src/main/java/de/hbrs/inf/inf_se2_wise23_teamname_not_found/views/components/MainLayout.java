@@ -9,19 +9,15 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
-import com.vaadin.flow.component.grid.dataview.GridListDataView;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.router.RouteParameters;
-import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.server.StreamResource;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.NotificationControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Company;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Notification;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.AuthenticationService;
 import com.vaadin.flow.component.applayout.AppLayout;
@@ -58,7 +54,7 @@ public class MainLayout extends AppLayout {
         logo.addClassNames("text-l", "m-m");
         logo.setId("logoH1"); // Added ID to the logo
 
-        Image hbrs_logo = new Image("themes/my-theme/HBRS_logo.png", "HBRS_logo");
+        Image hbrs_logo = new Image("themes/my-theme/HBRS_Logo.svg", "HBRS_logo");
         hbrs_logo.setWidth("75px");
         hbrs_logo.setId("hbrsLogoImage"); // Added ID to the hbrs logo
         hbrs_logo.addClickListener(event -> {
@@ -128,9 +124,7 @@ public class MainLayout extends AppLayout {
         Icon chat = VaadinIcon.CHAT.create();
         chat.setSize("40px");
         chat.setColor("#808080");
-        chat.addClickListener(event -> {
-            UI.getCurrent().navigate(ChatView.class);
-        });
+        chat.addClickListener(event -> UI.getCurrent().navigate(ChatView.class));
 
         Icon logout = new Icon("lumo", "arrow-right");
         logout.setSize("50px");
@@ -165,14 +159,10 @@ public class MainLayout extends AppLayout {
         Button buttonDelete = new Button("Ausloggen");
         buttonDelete.addThemeVariants(ButtonVariant.LUMO_ERROR);
         buttonDelete.setWidthFull();
-        buttonDelete.addClickListener(event -> {
-            authenticationService.logout();
-        });
+        buttonDelete.addClickListener(event -> authenticationService.logout());
 
         Button buttonCancel = new Button("Abbrechen");
-        buttonCancel.addClickListener(event -> {
-            dialog.close();
-        });
+        buttonCancel.addClickListener(event -> dialog.close());
         buttonCancel.setWidthFull();
 
         dialogLayout.add(buttonDelete, buttonCancel);
