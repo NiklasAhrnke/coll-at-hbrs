@@ -2,8 +2,10 @@ package de.hbrs.inf_se2_wise23_teamname_not_found.junitTests;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ChatControl;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.ChatMessage;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Notification;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.User;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ChatMessageRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.NotificationRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -22,6 +24,9 @@ public class ChatControlTest {
 
     @Spy
     private ChatMessageRepository chatMessageRepository;
+
+    @Spy
+    NotificationRepository notificationRepository;
 
     @InjectMocks
     private ChatControl chatControl = new ChatControl();
@@ -108,10 +113,16 @@ public class ChatControlTest {
         assertEquals(users, chatControl.getPastChatPeers(user));
     }
 
+    @DisplayName("ChatControl sendMessage saves message and createsNotification")
     @Test
     public void testSendMessage() {
-        chatControl.sendMessage("test", new User(), new User());
+        User sender = new User();
+        User peer = new User(new UUID(12, 12), "test","test","test", new byte[0], false, null, null);
+        sender.setUsername("sender");
+        Mockito.when(userRepository.findUserByUserId(Mockito.any())).thenReturn(sender);
+        chatControl.sendMessage("test", sender, peer);
         Mockito.verify(chatMessageRepository, Mockito.times(1)).save(ArgumentMatchers.any(ChatMessage.class));
+        Mockito.verify(notificationRepository, Mockito.times(1)).save(ArgumentMatchers.any(Notification.class));
     }
 
 
