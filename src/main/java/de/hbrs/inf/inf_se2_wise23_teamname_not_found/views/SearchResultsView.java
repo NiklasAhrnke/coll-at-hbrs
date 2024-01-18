@@ -11,7 +11,6 @@ import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.grid.dataview.GridListDataView;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -48,7 +47,7 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
 
     public SearchResultsView(SearchControl searchControl, ReportControl reportControl) {
         this.searchControl = searchControl;
-        ArrayList<AdvertisementDTO> searchResults1 = (ArrayList<AdvertisementDTO>) UI.getCurrent().getSession().getAttribute("searchResults");
+        ArrayList<AdvertisementDTO> searchResults = (ArrayList<AdvertisementDTO>) UI.getCurrent().getSession().getAttribute("searchResults");
         this.reportControl = reportControl;
 
         //SearchField
@@ -121,10 +120,10 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisementGrid.getHeaderRows().clear();
         HeaderRow headerRow = advertisementGrid.appendHeaderRow();
 
-        headerRow.getCell(categoryColumn).setComponent(createFilterHeader("Kategorie", advertisementFilter::setCategory));
-        headerRow.getCell(titleColumn).setComponent(createFilterHeader("Titel", advertisementFilter::setTitle));
-        headerRow.getCell(companyColumn).setComponent(createFilterHeader("Unternehmen", advertisementFilter::setCompany));
-        headerRow.getCell(locationColumn).setComponent(createFilterHeader("Standort", advertisementFilter::setLocation));
+        headerRow.getCell(categoryColumn).setComponent(createFilterHeader(advertisementFilter::setCategory));
+        headerRow.getCell(titleColumn).setComponent(createFilterHeader(advertisementFilter::setTitle));
+        headerRow.getCell(companyColumn).setComponent(createFilterHeader(advertisementFilter::setCompany));
+        headerRow.getCell(locationColumn).setComponent(createFilterHeader(advertisementFilter::setLocation));
 
         //Layouts
         HorizontalLayout searchArea = new HorizontalLayout();
@@ -134,16 +133,16 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         searchArea.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
         searchArea.setId("searchAreaLayout"); // Added ID to the search area layout
 
-        HorizontalLayout searchResults = new HorizontalLayout();
-        searchResults.add(advertisementGrid);
-        searchResults.getStyle().set("align-self", "center");
+        HorizontalLayout searchResultsLayout = new HorizontalLayout();
+        searchResultsLayout.add(advertisementGrid);
+        searchResultsLayout.getStyle().set("align-self", "center");
 
         VerticalLayout layout = getContent();
-        layout.add(searchArea, searchResults);
+        layout.add(searchArea, searchResultsLayout);
         layout.setId("mainLayout"); // Added ID to the main layout
     }
 
-    private static Component createFilterHeader(String labelText, Consumer<String> filterChangeConsumer) {
+    private static Component createFilterHeader(Consumer<String> filterChangeConsumer) {
         TextField textField = new TextField();
         textField.setValueChangeMode(ValueChangeMode.EAGER);
         textField.setClearButtonVisible(true);
