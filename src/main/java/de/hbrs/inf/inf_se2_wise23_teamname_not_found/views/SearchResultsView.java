@@ -1,5 +1,6 @@
 package de.hbrs.inf.inf_se2_wise23_teamname_not_found.views;
 
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.UI;
@@ -7,12 +8,17 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
+import com.vaadin.flow.component.grid.HeaderRow;
+import com.vaadin.flow.component.grid.dataview.GridListDataView;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.textfield.TextFieldVariant;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.HasDynamicTitle;
 import com.vaadin.flow.router.Route;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.ReportControl;
@@ -26,6 +32,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.views.components.MainLayout
 import javax.annotation.security.RolesAllowed;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 @Route(value = "searchResults", layout = MainLayout.class)
 @RolesAllowed({Roles.STUDENT})
@@ -82,15 +89,15 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
                 this.getTranslation("view.CreateAdvertisementView.advertisementType.thesis")
         };
 
-        advertisementGrid.addColumn(advertisementDTO -> {
+        Grid.Column<AdvertisementDTO> categoryColumn = advertisementGrid.addColumn(advertisementDTO -> {
             if(advertisementDTO.getAdvertisement_category_name() == 0) {
                 return categories[0];
             }
                 return advertisementDTO.getAdvertisement_category_name() == 1 ? categories[1] : categories[2];
-        }).setHeader("Kategorie").setAutoWidth(true).setFlexGrow(0);
-        advertisementGrid.addColumn(AdvertisementDTO::getTitle).setHeader("Titel").setAutoWidth(true).setFlexGrow(0);
-        advertisementGrid.addColumn(advertisementDTO -> advertisementDTO.getCompany().getName()).setHeader("Unternehmen").setAutoWidth(true).setFlexGrow(0);
-        advertisementGrid.addColumn(AdvertisementDTO -> AdvertisementDTO.getCompany().getTown()).setHeader("Standort").setAutoWidth(true).setFlexGrow(0);
+        }).setHeader("Kategorie").setAutoWidth(true).setFlexGrow(0).setSortable(true);
+        Grid.Column<AdvertisementDTO> titleColumn = advertisementGrid.addColumn(AdvertisementDTO::getTitle).setHeader("Titel").setAutoWidth(true).setFlexGrow(0).setSortable(true);
+        Grid.Column<AdvertisementDTO> companyColumn = advertisementGrid.addColumn(advertisementDTO -> advertisementDTO.getCompany().getName()).setHeader("Unternehmen").setAutoWidth(true).setFlexGrow(0).setSortable(true);
+        Grid.Column<AdvertisementDTO> locationColumn = advertisementGrid.addColumn(AdvertisementDTO -> AdvertisementDTO.getCompany().getTown()).setHeader("Standort").setAutoWidth(true).setFlexGrow(0).setSortable(true);
         /*advertisementGrid.addColumn(advertisementDTO -> {
             return  "vor " + ChronoUnit.HOURS.between(advertisementDTO.getCreationDate().atStartOfDay(ZoneId.systemDefault()), Instant.now()) + " Stunden";
         }).setHeader("Erstellt").setAutoWidth(true).setFlexGrow(0).setSortable(true);*/
@@ -108,8 +115,16 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         advertisementGrid.getStyle().set("margin-top", "50px");
         advertisementGrid.getStyle().set("line-height", "50px");
 
-        advertisementGrid.setItems(searchResults1);
+        GridListDataView<AdvertisementDTO> dataView = advertisementGrid.setItems(searchResults);
+        AdvertisementFilter advertisementFilter = new AdvertisementFilter(dataView);
 
+        advertisementGrid.getHeaderRows().clear();
+        HeaderRow headerRow = advertisementGrid.appendHeaderRow();
+
+        headerRow.getCell(categoryColumn).setComponent(createFilterHeader("Kategorie", advertisementFilter::setCategory));
+        headerRow.getCell(titleColumn).setComponent(createFilterHeader("Titel", advertisementFilter::setTitle));
+        headerRow.getCell(companyColumn).setComponent(createFilterHeader("Unternehmen", advertisementFilter::setCompany));
+        headerRow.getCell(locationColumn).setComponent(createFilterHeader("Standort", advertisementFilter::setLocation));
 
         //Layouts
         HorizontalLayout searchArea = new HorizontalLayout();
@@ -126,5 +141,68 @@ public class SearchResultsView extends Composite<VerticalLayout> implements HasD
         VerticalLayout layout = getContent();
         layout.add(searchArea, searchResults);
         layout.setId("mainLayout"); // Added ID to the main layout
+    }
+
+    private static Component createFilterHeader(String labelText, Consumer<String> filterChangeConsumer) {
+        TextField textField = new TextField();
+        textField.setValueChangeMode(ValueChangeMode.EAGER);
+        textField.setClearButtonVisible(true);
+        textField.addThemeVariants(TextFieldVariant.LUMO_SMALL);
+        textField.setWidthFull();
+        textField.getStyle().set("max-width", "100%");
+        textField.addValueChangeListener(
+                e -> filterChangeConsumer.accept(e.getValue()));
+        VerticalLayout layout = new VerticalLayout(textField);
+        layout.getThemeList().clear();
+        layout.getThemeList().add("spacing-xs");
+
+        return layout;
+    }
+
+    private static class AdvertisementFilter {
+        private final GridListDataView<AdvertisementDTO> dataView;
+
+        private String category;
+        private String title;
+        private String company;
+        private String location;
+
+        public AdvertisementFilter(GridListDataView<AdvertisementDTO> dataView) {
+            this.dataView = dataView;
+            this.dataView.addFilter(this::test);
+        }
+
+        public void setCategory(String category) {
+            this.category = category;
+            this.dataView.refreshAll();
+        }
+
+        public void setTitle(String title) {
+            this.title = title;
+            this.dataView.refreshAll();
+        }
+
+        public void setCompany(String company) {
+            this.company = company;
+            this.dataView.refreshAll();
+        }
+
+        public void setLocation(String location) {
+            this.location = location;
+            this.dataView.refreshAll();
+        }
+
+        public boolean test(AdvertisementDTO advertisement) {
+            boolean matchesCategory = matches(Long.toString(advertisement.getAdvertisement_category_name()), category);
+            boolean matchesTitle = matches(advertisement.getTitle(), title);
+            boolean matchesCompany = matches(advertisement.getCompany().getName(), company);
+            boolean matchesLocation = matches(advertisement.getCompany().getTown(), location);
+
+            return matchesCategory && matchesTitle && matchesCompany && matchesLocation;
+        }
+
+        private boolean matches(String value, String searchTerm) {
+            return searchTerm == null || searchTerm.isEmpty() || value.toLowerCase().contains(searchTerm.toLowerCase());
+        }
     }
 }
