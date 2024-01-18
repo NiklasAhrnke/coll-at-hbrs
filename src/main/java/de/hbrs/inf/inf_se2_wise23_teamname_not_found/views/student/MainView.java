@@ -59,8 +59,6 @@ public class MainView extends Composite<VerticalLayout> implements HasDynamicTit
             } catch (EmptySearchException e) {
                 throw new RuntimeException(e);
             }
-
-            //TODO
         });
         searchButton.setId("searchButton"); // Added ID to the search button
 

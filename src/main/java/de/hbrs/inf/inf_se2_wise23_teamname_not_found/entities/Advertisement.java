@@ -66,6 +66,6 @@ public class Advertisement {
     private Double maxSalary;
 
     @ManyToOne
-    @JoinColumn
+    @JoinColumn(nullable = false)
     private EmploymentType employmentType;
 }

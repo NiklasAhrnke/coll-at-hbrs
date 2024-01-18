@@ -5,10 +5,7 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ApplicationFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CurriculumVitaeRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ApplicationError;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -17,7 +14,6 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.Spy;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -36,14 +32,17 @@ public class ApplicationControlTest {
     private CurriculumVitaeRepository curriculumVitaeRepository;
     @Mock
     private StudentRepository studentRepository;
-
-
+    @Mock
+    private NotificationRepository notificationRepository;
+    @Mock
+    private UserRepository userRepository;
+    @Mock
     private ApplicationControl applicationControl;
 
     @BeforeEach
     public void setUp() {
         openMocks(this);
-        this.applicationControl = new ApplicationControl(advertisementRepository, applicationRepository, curriculumVitaeRepository, studentRepository);
+        this.applicationControl = new ApplicationControl(advertisementRepository, applicationRepository, curriculumVitaeRepository, studentRepository, notificationRepository, userRepository);
     }
 
     @DisplayName("Test apply method with no UUID returns INVALID_ADVERTISEMENT_ID error")

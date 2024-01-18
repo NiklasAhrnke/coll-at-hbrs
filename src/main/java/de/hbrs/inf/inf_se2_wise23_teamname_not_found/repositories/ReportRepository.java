@@ -10,5 +10,5 @@ import java.util.UUID;
 @Component
 public interface ReportRepository extends JpaRepository<Report, UUID> {
 
-    List<Report> findReportsByReporteeAndAndReporter(UUID reportee, UUID reporter);
+    List<Report> findReportsByReportee_UserIdAndReporter_UserId(UUID reportee, UUID reporter);
 }

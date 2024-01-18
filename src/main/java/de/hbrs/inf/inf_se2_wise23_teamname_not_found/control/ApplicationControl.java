@@ -2,15 +2,9 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.ApplicationDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.StudentDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Advertisement;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Application;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.CurriculumVitae;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.Student;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.ApplicationFactory;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.ApplicationRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CurriculumVitaeRepository;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.StudentRepository;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.ApplicationError;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.PatternType;
 
@@ -25,6 +19,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -36,6 +31,8 @@ public class ApplicationControl {
     private final ApplicationRepository applicationRepository;
     private final CurriculumVitaeRepository curriculumVitaeRepository;
     private final StudentRepository studentRepository;
+    private final NotificationRepository notificationRepository;
+    private final UserRepository userRepository;
 
     public Set<ApplicationError> apply(@NonNull StudentDTO studentDTO, String advertisementUUID, String applicationLetter, byte[] cV) {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
@@ -106,8 +103,7 @@ public class ApplicationControl {
         Application application = new Application(null, advertisement.getTitle(), curriculumVitae, applicationLetter, advertisement, student, LocalDate.now());
 
         this.applicationRepository.save(application);
-
-        //TODO trigger Notification of Client of Successfully applying
+        createNotification(advertisement.getCompany().getUser().getUserId(), "Neue Bewerbung auf die Anzeige " + advertisement.getTitle());
         return errors;
     }
 
@@ -119,5 +115,18 @@ public class ApplicationControl {
     public List<ApplicationDTO> getApplicationsOfStudent(UUID studentID) {
         List<Application> applicationList = this.applicationRepository.findApplicationsByStudent_StudentId(studentID);
         return ApplicationFactory.createMultipleApplicationDTO(applicationList);
+    }
+
+    private void createNotification(UUID userID, String title) {
+        User user = userRepository.findUserByUserId(userID);
+        Notification notification = new Notification(
+                null,
+                user,
+                title,
+                false,
+                LocalDateTime.now(),
+                "application"
+        );
+        notificationRepository.save(notification);
     }
 }
