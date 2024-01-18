@@ -2,10 +2,10 @@ package de.hbrs.inf.inf_se2_wise23_teamname_not_found.control;
 
 
 import com.vaadin.flow.component.UI;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.control.exception.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementCategoryDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.AdvertisementDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.CompanyDTO;
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.dtos.EmploymentTypeDTO;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.entities.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.factories.*;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementCategoryRepository;
@@ -13,10 +13,11 @@ import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.AdvertisementR
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.CompanyRepository;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.repositories.EmploymentTypeRepository;
 
-import de.hbrs.inf.inf_se2_wise23_teamname_not_found.services.TranslationProvider;
+import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.PatternMatching;
 import de.hbrs.inf.inf_se2_wise23_teamname_not_found.utils.SessionKeyStrings;
 import lombok.AllArgsConstructor;
 
+import org.hibernate.jdbc.Work;
 import org.springframework.stereotype.Component;
 
 import java.time.*;
@@ -59,23 +60,52 @@ public class AdvertisementControl {
     }
 
 
-    public void createAdvertisement(CompanyDTO company, UUID advertisementId, long advertisementCategory, String title, LocalDate creationDate, LocalDate startOffDate, String qualifications,
-                                    String workDescription, String benefits, String workHours, double minSalary, double maxSalary, long employmentType) {
-        if(advertisementCategory < 0 || employmentType < 0){
-            return;
-        }
-        System.out.println("adCat: " + advertisementCategory + " ; "+ employmentType);
+    public void createAdvertisement(
+            CompanyDTO company,
+            UUID advertisementId,
+            long advertisementCategory,
+            String title,
+            LocalDate creationDate,
+            LocalDate startOffDate,
+            String qualifications,
+            String workDescription,
+            String benefits,
+            String workHours,
+            Double minSalary,
+            Double maxSalary,
+            long employmentType
+        ) throws MinSalarayInvalidException, MaxSalaryInvalidException, StartOffDateInvalidException, EmploymentTypeInvalidException, AdvertisementCategoryInvalidException, TitleInvalidException, DescriptionInvalidException, QualificationsInvalidException, WorkHoursInvalidException {
+        if(advertisementCategory < 0) throw new AdvertisementCategoryInvalidException();
+        if(employmentType < 0) throw new EmploymentTypeInvalidException();
+        if(minSalary != null && minSalary < 0) throw new MinSalarayInvalidException();
+        if(maxSalary != null && maxSalary < 0 || (maxSalary != null && minSalary != null && maxSalary < minSalary)) throw new MaxSalaryInvalidException();
+        if(startOffDate == null || startOffDate.isBefore(LocalDate.now())) throw new StartOffDateInvalidException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\d\\s]{1,256}", title)) throw new TitleInvalidException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\d\\s]{1,8192}", workDescription)) throw new DescriptionInvalidException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\d\\s]{1,8192}", qualifications)) throw new QualificationsInvalidException();
+        if(!PatternMatching.checkPattern("[a-zA-Z\\d\\s]{1,64}", workHours)) throw new WorkHoursInvalidException();
+
         AdvertisementCategory advertisementCategory1 = this.advertisementCategoryRepository.findAdvertisementCategoriesByName(advertisementCategory);
         EmploymentType employmentType1 = this.employmentRepo.findEmploymentTypeByName(employmentType);
-        System.out.println(advertisementCategory1);
-        System.out.println(employmentType1);
         Company company1 = this.companyRepo.findCompanyByCompanyId(company.getCompanyID());
 
-        Advertisement advertisement = new Advertisement(advertisementId, title, advertisementCategory1, creationDate, startOffDate,
-                company1.getUser().getContact(), company1.getUser().getAddress(), company1, qualifications, workDescription, benefits, workHours, minSalary, maxSalary, employmentType1);
-        System.out.println("---------------------------------------------------------");
-        System.out.println(advertisement.getAdvertisementCategory());
-        System.out.println(advertisement.getEmploymentType());
+        Advertisement advertisement = new Advertisement(
+                advertisementId,
+                title,
+                advertisementCategory1,
+                creationDate,
+                startOffDate,
+                company1.getUser().getContact(),
+                company1.getUser().getAddress(),
+                company1,
+                qualifications,
+                workDescription,
+                benefits,
+                workHours,
+                minSalary,
+                maxSalary,
+                employmentType1);
+
         this.advertisementRepository.save(advertisement);
     }
 
