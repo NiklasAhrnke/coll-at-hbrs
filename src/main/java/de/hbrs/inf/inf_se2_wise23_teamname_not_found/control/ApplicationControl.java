@@ -56,10 +56,6 @@ public class ApplicationControl {
 
         Advertisement advertisement = this.advertisementRepository.findAdvertisementByAdvertisementId(UUID.fromString(advertisementUUID));
 
-        if (applicationLetter == null || applicationLetter.isEmpty()) {
-            errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
-        }
-
         if (!errors.isEmpty()) {
             return errors;
         }
