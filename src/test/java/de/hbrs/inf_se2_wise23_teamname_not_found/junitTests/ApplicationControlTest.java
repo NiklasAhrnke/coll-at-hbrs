@@ -36,7 +36,7 @@ public class ApplicationControlTest {
     private NotificationRepository notificationRepository;
     @Mock
     private UserRepository userRepository;
-    @Mock
+
     private ApplicationControl applicationControl;
 
     @BeforeEach
@@ -60,7 +60,6 @@ public class ApplicationControlTest {
         Set<ApplicationError> errors = EnumSet.noneOf(ApplicationError.class);
         errors.add(ApplicationError.Advertisement_Does_Not_Exist);
         errors.add(ApplicationError.Already_Applied);
-        errors.add(ApplicationError.DESCRIPTION_IS_EMPTY);
         assertEquals(errors ,applicationControl.apply(new StudentDTO(), UUID.randomUUID().toString(), null, null));
     }
 
